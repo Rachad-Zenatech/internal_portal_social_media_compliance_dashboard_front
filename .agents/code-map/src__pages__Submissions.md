@@ -4,67 +4,67 @@
 
 Each symbol shows its start line (`L<n>`); read from there to the next symbol's line, not the whole file.
 
-## src/pages/Submissions/NewSubmissionPage.tsx (2294 lines) - new submission page (pages  submissions)
-- `SaveState` (type) L155
-- `timeOptions` (const) L162
-- `timeLabel` (function) L165 - 17:00" -> "5:00 PM".
-- `SentBackHeader` (function) L178 - Who sent the post back, their note, and when it is due back.
-- `SummaryRow` (function) L198
-- `NewSubmissionPage` (export function) L210
-    - `navigate` (fn) L212
-    - `queryClient` (fn) L217
-    - `optionsQuery` (fn) L219
-    - `reviewState` (fn) L287
-    - `checking` (fn) L300
-    - `markEdited` (fn) L321
-    - `accounts` (fn) L327
-    - `selectedAccounts` (fn) L332
-    - `brandAccounts` (fn) L336
-    - `scriptStage` (fn) L352
-    - `videoFootage` (fn) L356
-    - `duplicatesQuery` (fn) L361
-    - `refreshScript` (fn) L371
-    - `sentBack` (fn) L408
-    - `applyServer` (fn) L442
-    - `buildPayload` (fn) L515
-    - `save` (fn) L550 - Create the draft if needed, then save the current fields.
-    - `handler` (fn) L591
-    - `saveNow` (fn) L597
-    - `suggestRouting` (fn) L607
-    - `onBrandsChange` (fn) L621
-    - `onAccountsChange` (fn) L630
-    - `onAudiencesChange` (fn) L642
-    - `uploadFiles` (fn) L648
-    - `clearBatch` (fn) L675
-    - `removeFile` (fn) L713
-    - `replaceMain` (fn) L729 - Swap the main file for a new one (the revision workspace's "Replace video").
-    - `onCanvaImported` (fn) L753
-    - `reimportCanva` (fn) L761 - Bring in the linked design's latest revision; after changes were requested, optionally resubmit too.
-    - `atApprovalTime` (fn) L787 - Feedback deadline": the picked day at the chosen time, never after the publish time.
-    - `pickApproval` (fn) L788
-    - `isMissing` (fn) L815
-    - `errorFor` (fn) L817
-    - `titleOf` (fn) L829
-    - `detailsMissing` (fn) L831
-    - `toolView` (fn) L836
-    - `goToStep` (fn) L837
-    - `repostKey` (fn) L848
-    - `leaveDetails` (fn) L849
-    - `backToCaption` (fn) L884
-    - `openStep` (fn) L888
-    - `runComplianceCheck` (fn) L891
-    - `pendingRefresh` (fn) L951
-    - `sourceChecking` (fn) L954
-    - `submit` (fn) L969
-    - `exec` (fn) L1111
-    - `insertHashtag` (fn) L1119 - Adds a hashtag or cashtag at the end of the caption: on the tag line if there is one, else on a new line.
-    - `text` (fn) L1131
-    - `typedTail` (fn) L1136 - The cursor sits after any trailing spaces or line breaks already typed; only add what's missing.
-    - `removeHashtag` (fn) L1143 - Takes a hashtag or cashtag out of the caption (undo brings it back).
-    - `applySuggestedCaption` (fn) L1168 - A suggested caption, in place of whatever is in the editor (undo brings the old one back).
-    - `charLimit` (fn) L1184 - The main caption only has to fit the platforms that post it (not those with their own).
-    - `hashtagLibrary` (fn) L1192
-    - `onConfirmRepostDate` (fn) L1205
+## src/pages/Submissions/NewSubmissionPage.tsx (2290 lines) - new submission page (pages  submissions)
+- `SaveState` (type) L156
+- `timeOptions` (const) L163
+- `timeLabel` (function) L166 - 17:00" -> "5:00 PM".
+- `SentBackHeader` (function) L176 - Who sent the post back, their note, and when it is due back.
+- `SummaryRow` (function) L196
+- `NewSubmissionPage` (export function) L207
+    - `navigate` (fn) L209
+    - `queryClient` (fn) L214
+    - `optionsQuery` (fn) L216
+    - `reviewState` (fn) L275
+    - `checking` (fn) L288
+    - `markEdited` (fn) L309
+    - `accounts` (fn) L315
+    - `selectedAccounts` (fn) L320
+    - `brandAccounts` (fn) L324
+    - `scriptStage` (fn) L340
+    - `videoFootage` (fn) L344
+    - `duplicatesQuery` (fn) L349
+    - `refreshScript` (fn) L359
+    - `sentBack` (fn) L396
+    - `applyServer` (fn) L438
+    - `buildPayload` (fn) L511
+    - `save` (fn) L546 - Create the draft if needed, then save the current fields.
+    - `handler` (fn) L587
+    - `saveNow` (fn) L593
+    - `suggestRouting` (fn) L603
+    - `onBrandsChange` (fn) L617
+    - `onAccountsChange` (fn) L626
+    - `onAudiencesChange` (fn) L638
+    - `uploadFiles` (fn) L644
+    - `clearBatch` (fn) L671
+    - `removeFile` (fn) L709
+    - `replaceMain` (fn) L725 - Swap the main file for a new one (the revision workspace's "Replace video").
+    - `onCanvaImported` (fn) L749
+    - `reimportCanva` (fn) L757 - Bring in the linked design's latest revision; after changes were requested, optionally resubmit too.
+    - `atApprovalTime` (fn) L783 - Feedback deadline": the picked day at the chosen time, never after the publish time.
+    - `pickApproval` (fn) L784
+    - `isMissing` (fn) L811
+    - `errorFor` (fn) L813
+    - `titleOf` (fn) L825
+    - `detailsMissing` (fn) L827
+    - `toolView` (fn) L832
+    - `goToStep` (fn) L833
+    - `repostKey` (fn) L844
+    - `leaveDetails` (fn) L845
+    - `backToCaption` (fn) L880
+    - `openStep` (fn) L884
+    - `runComplianceCheck` (fn) L887
+    - `pendingRefresh` (fn) L947
+    - `sourceChecking` (fn) L950
+    - `submit` (fn) L965
+    - `exec` (fn) L1107
+    - `insertHashtag` (fn) L1115 - Adds a hashtag or cashtag at the end of the caption: on the tag line if there is one, else on a new line.
+    - `text` (fn) L1127
+    - `typedTail` (fn) L1132 - The cursor sits after any trailing spaces or line breaks already typed; only add what's missing.
+    - `removeHashtag` (fn) L1139 - Takes a hashtag or cashtag out of the caption (undo brings it back).
+    - `applySuggestedCaption` (fn) L1164 - A suggested caption, in place of whatever is in the editor (undo brings the old one back).
+    - `charLimit` (fn) L1180 - The main caption only has to fit the platforms that post it (not those with their own).
+    - `hashtagLibrary` (fn) L1188
+    - `onConfirmRepostDate` (fn) L1201
 
 ## src/pages/Submissions/PostRedirect.tsx (16 lines) - post redirect (pages  submissions)
 - `PostRedirect` (export function) L9 - Old and shared links to a post (/submissions/:id) land on the right page for who is looking: reviewers on the  Content screener, everyone...

@@ -27,10 +27,10 @@ export default function CommentThread({
   const hidden = long && !expanded ? replies.length - SHOWN_REPLIES : 0;
   const shown = hidden ? replies.slice(-SHOWN_REPLIES) : replies;
   return (
-    <div className="space-y-1.5">
+    <div className="space-y-3">
       {renderItem(root)}
       {replies.length > 0 && (
-        <div className="ml-3.5 space-y-1.5 border-l-2 border-border pl-3">
+        <div className="ml-4 space-y-3 border-l-2 border-blue-100 pl-3 dark:border-blue-900">
           {hidden > 0 && (
             <button type="button" onClick={onExpand} className="inline-flex items-center gap-1 text-[11px] font-semibold text-primary hover:underline">
               <Reply className="w-3 h-3" /> Show {hidden} earlier {hidden === 1 ? "reply" : "replies"}

@@ -4,8 +4,8 @@
 
 Each symbol shows its start line (`L<n>`); read from there to the next symbol's line, not the whole file.
 
-## src/components/submissions/SubmissionReviewUpdates.tsx (41 lines) - submission review updates (components submissions)
-- `IncomingChange` (function) L9
-- `Props` (interface) L16
-- `SubmissionReviewUpdates` (export function) L20
-- `ReviewTextUpdates` (function) L28
+## src/components/submissions/SubmissionReviewUpdates.tsx (37 lines) - submission review updates (components submissions)
+- `Props` (interface) L7
+- `SubmissionReviewUpdates` (export function) L10
+- `CreatorTextReview` (function) L18
+- `ReviewNextStep` (function) L30

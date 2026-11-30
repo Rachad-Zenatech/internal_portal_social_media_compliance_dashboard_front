@@ -1,3 +1,5 @@
+import { useTextSuggestions } from "@/hooks/useTextSuggestions";
+import { useOpenSuggestionComments } from "@/hooks/useSuggestionNavigation";
 import { FlaggedMoments } from "@/components/video/VideoCheckTimeline";
 import { timelineOf } from "@/lib/videoCheckTimeline";
 export { FlaggedMoments, timelineOf };
@@ -30,7 +32,6 @@ import {
   PanelLeftOpen,
   Search,
 } from "lucide-react";
-
 import {
   ActiveFilterChips,
   NO_FILTERS,
@@ -86,11 +87,9 @@ import type { ComplianceViolation } from "@/services/complianceService";
 import type { FlagReview, ReviewQueueItem } from "@/types/submission";
 import { useScreenerQueue } from "@/hooks/useScreenerQueue";
 import type { ScreenerTab } from "@/lib/screenerApprovalQueue";
-
 // ---------------------------------------------------------------------------
 // Queue: tabs, filters and the few facts each row needs
 // ---------------------------------------------------------------------------
-
 const TABS: { value: ScreenerTab; label: string }[] = [
   { value: "awaiting_feedback", label: "Awaiting feedback" },
   { value: "feedback_complete", label: "Feedback complete" },
@@ -460,9 +459,9 @@ function ReviewPanel({
   setActiveComment: (id: string | null) => void;
 }) {
   const { comments, selectComment } = useCaptionCommentSelection(s.id, activeComment, setActiveComment);
+  const suggestedEdits = useTextSuggestions(s.id).query.data?.pending_count ?? 0, discussionCount = comments.length + suggestedEdits;
   const showSentiment = s.content_type !== "TEXT_POST" && (s.content_type !== "VIDEO" || hasVideo);
   const { analysis: sentiment } = useSentiment(showSentiment ? s.id : null);
-  // A suggesting reviewer comments but doesn't decide.
   const { isSuggester } = useAuth(); const [sourceView, setSourceView] = useState<"checks" | "review">("review");
   const suggestions = usePostApprovalSuggestions(s, canReview || isSuggester), canComment = suggestions.canComment;
   // A flag picked on the post scrolls into view in the panel.
@@ -501,7 +500,6 @@ function ReviewPanel({
       ? { text: "Check before publishing", tone: "text-amber-700 dark:text-amber-400", ring: "border-amber-300 dark:border-amber-500/50" }
       : { text: "Ready to approve", tone: "text-emerald-700 dark:text-emerald-400", ring: "border-emerald-300 dark:border-emerald-500/50" };
 
-  // Each review section has the same visual weight; the transcript is a first-class section.
   const sentimentRead = sentiment?.status === "COMPLETED" && sentiment.result ? SENTIMENT_TILE[sentiment.result.overall_assessment] : null;
   const sentimentBusy = sentiment ? ["PENDING", "PROCESSING", "WAITING_TRANSCRIPT", "SCHEDULED"].includes(sentiment.status) : false;
   const scoreTone: GlanceTile["tone"] = check?.ai_unavailable || score == null ? "muted" : openCritical ? "bad" : score >= 80 ? "ok" : score >= 60 ? "warn" : "bad";
@@ -532,12 +530,12 @@ function ReviewPanel({
     {
       key: "comments",
       label: "Comments",
-      value: canComment ? (comments.length ? `Comments (${comments.length})` : "Comments") : comments.length ? String(comments.length) : "None",
+      value: canComment ? (discussionCount ? `Comments (${discussionCount})` : "Comments") : discussionCount ? String(discussionCount) : "None",
       sub: canComment
-        ? comments.length
+        ? discussionCount
           ? "Add more suggestions as needed"
           : "Add feedback for the creator"
-        : comments.length
+        : discussionCount
         ? "Left on this post"
         : "None were left",
       tone: "muted",
@@ -847,6 +845,7 @@ function Workspace({
   const suggestions = usePostApprovalSuggestions(s);
   const startTab: PanelTab = suggestions.canComment || s.status === "IN_REVIEW" && !s.review_decision_pending && (canReview || isSuggester) ? "comments" : "compliance";
   const [tab, setTab] = useState<PanelTab>(startTab);
+  useOpenSuggestionComments(s.id, () => setTab("comments"));
   const [seen, setSeen] = useState<Set<PanelTab>>(() => new Set<PanelTab>([startTab]));
   useEffect(() => {
     setSeen((prev) => (prev.has(tab) ? prev : new Set(prev).add(tab)));

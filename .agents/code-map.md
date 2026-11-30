@@ -16,7 +16,7 @@ to find the right file.
 | .agents/code-map/src__components__common.md | 5 | 1 KB |
 | .agents/code-map/src__components__compliance.md | 6 | 3 KB |
 | .agents/code-map/src__components__compliance__context.md | 9 | 3 KB |
-| .agents/code-map/src__components__compliance__screener.md | 16 | 4 KB |
+| .agents/code-map/src__components__compliance__screener.md | 17 | 5 KB |
 | .agents/code-map/src__components__dashboard.md | 8 | 6 KB |
 | .agents/code-map/src__components__script.md | 27 | 13 KB |
 | .agents/code-map/src__components__scriptdoc.md | 24 | 11 KB |
@@ -40,6 +40,7 @@ to find the right file.
 | .agents/code-map/src__components__submissions__ComplianceScoreSummary.md | 1 | 1 KB |
 | .agents/code-map/src__components__submissions__ComplianceStep.md | 1 | 1 KB |
 | .agents/code-map/src__components__submissions__ComplianceView.md | 1 | 1 KB |
+| .agents/code-map/src__components__submissions__ConfirmSuggestionRemoval.md | 1 | 1 KB |
 | .agents/code-map/src__components__submissions__ContextFeedbackCards.md | 1 | 1 KB |
 | .agents/code-map/src__components__submissions__ContextReferenceDetails.md | 1 | 1 KB |
 | .agents/code-map/src__components__submissions__ContextReportView.md | 1 | 1 KB |
@@ -47,6 +48,7 @@ to find the right file.
 | .agents/code-map/src__components__submissions__CreatorFlagOutcomes.md | 1 | 1 KB |
 | .agents/code-map/src__components__submissions__DelegateReview.md | 1 | 1 KB |
 | .agents/code-map/src__components__submissions__DeleteDraftDialog.md | 1 | 1 KB |
+| .agents/code-map/src__components__submissions__DraftTextSuggestions.md | 1 | 1 KB |
 | .agents/code-map/src__components__submissions__DuplicateNotice.md | 1 | 1 KB |
 | .agents/code-map/src__components__submissions__FinalPublishDate.md | 1 | 1 KB |
 | .agents/code-map/src__components__submissions__FindingExplanation.md | 1 | 1 KB |
@@ -126,8 +128,13 @@ to find the right file.
 | .agents/code-map/src__components__submissions__SubmissionSection.md | 1 | 1 KB |
 | .agents/code-map/src__components__submissions__SubmissionSendActions.md | 1 | 1 KB |
 | .agents/code-map/src__components__submissions__SubmissionStartAnotherButton.md | 1 | 1 KB |
+| .agents/code-map/src__components__submissions__SuggestionComments.md | 1 | 1 KB |
+| .agents/code-map/src__components__submissions__SuggestionDescription.md | 1 | 1 KB |
 | .agents/code-map/src__components__submissions__SyntheticMediaFixNote.md | 1 | 1 KB |
 | .agents/code-map/src__components__submissions__TextPostRevisionWorkspace.md | 1 | 1 KB |
+| .agents/code-map/src__components__submissions__TextSuggestionCard.md | 1 | 1 KB |
+| .agents/code-map/src__components__submissions__TextSuggestionThread.md | 1 | 1 KB |
+| .agents/code-map/src__components__submissions__TextSuggestions.md | 1 | 1 KB |
 | .agents/code-map/src__components__submissions__TopicTrend.md | 1 | 1 KB |
 | .agents/code-map/src__components__submissions__UnavailableCompliance.md | 1 | 1 KB |
 | .agents/code-map/src__components__submissions__UnmatchedSourceClaims.md | 1 | 1 KB |
@@ -143,7 +150,7 @@ to find the right file.
 | .agents/code-map/src__components__ui.md | 24 | 6 KB |
 | .agents/code-map/src__components__video.md | 4 | 2 KB |
 | .agents/code-map/src__context.md | 1 | 2 KB |
-| .agents/code-map/src__hooks.md | 56 | 16 KB |
+| .agents/code-map/src__hooks.md | 60 | 17 KB |
 | .agents/code-map/src__lib__AuthContext.md | 1 | 1 KB |
 | .agents/code-map/src__lib__GlobalProgressContext.md | 1 | 1 KB |
 | .agents/code-map/src__lib__brandReviewRouting.md | 1 | 1 KB |
@@ -189,6 +196,7 @@ to find the right file.
 | .agents/code-map/src__lib__rule18Presentation.md | 1 | 1 KB |
 | .agents/code-map/src__lib__ruleSetPolicy.md | 1 | 1 KB |
 | .agents/code-map/src__lib__sanitizeHtml.md | 1 | 1 KB |
+| .agents/code-map/src__lib__savedSuggestionDecorations.md | 1 | 1 KB |
 | .agents/code-map/src__lib__screenerApprovalQueue.md | 1 | 1 KB |
 | .agents/code-map/src__lib__screenerQueueLayout.md | 1 | 1 KB |
 | .agents/code-map/src__lib__screenerQueueOrder.md | 1 | 1 KB |
@@ -208,7 +216,12 @@ to find the right file.
 | .agents/code-map/src__lib__submissionRequiredFields.md | 1 | 1 KB |
 | .agents/code-map/src__lib__submissionRevisionSteps.md | 1 | 1 KB |
 | .agents/code-map/src__lib__submissionSchedule.md | 1 | 1 KB |
+| .agents/code-map/src__lib__suggestingDecorations.md | 1 | 1 KB |
+| .agents/code-map/src__lib__suggestionAlternatives.md | 1 | 1 KB |
+| .agents/code-map/src__lib__suggestionDocumentStyles.md | 1 | 1 KB |
+| .agents/code-map/src__lib__suggestionOperations.md | 1 | 1 KB |
 | .agents/code-map/src__lib__textFragment.md | 1 | 1 KB |
+| .agents/code-map/src__lib__textSuggestionMarkup.md | 1 | 1 KB |
 | .agents/code-map/src__lib__userDates.md | 1 | 2 KB |
 | .agents/code-map/src__lib__userDepartment.md | 1 | 1 KB |
 | .agents/code-map/src__lib__userTimezone.md | 1 | 1 KB |
@@ -229,5 +242,5 @@ to find the right file.
 | .agents/code-map/src__pages__Scripts.md | 4 | 1 KB |
 | .agents/code-map/src__pages__SocialMedia.md | 1 | 1 KB |
 | .agents/code-map/src__pages__Submissions.md | 5 | 7 KB |
-| .agents/code-map/src__services.md | 22 | 7 KB |
-| .agents/code-map/src__types.md | 36 | 18 KB |
+| .agents/code-map/src__services.md | 23 | 8 KB |
+| .agents/code-map/src__types.md | 37 | 18 KB |
