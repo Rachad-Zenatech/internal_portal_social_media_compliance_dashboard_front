@@ -127,11 +127,13 @@ to find the right file.
 | .agents/code-map/src__components__submissions__SubmissionSection.md | 1 | 1 KB |
 | .agents/code-map/src__components__submissions__SubmissionSendActions.md | 1 | 1 KB |
 | .agents/code-map/src__components__submissions__SubmissionStartAnotherButton.md | 1 | 1 KB |
+| .agents/code-map/src__components__submissions__SuggestionComments.md | 1 | 1 KB |
 | .agents/code-map/src__components__submissions__SuggestionDescription.md | 1 | 1 KB |
 | .agents/code-map/src__components__submissions__SyntheticMediaFixNote.md | 1 | 1 KB |
 | .agents/code-map/src__components__submissions__TextPostRevisionWorkspace.md | 1 | 1 KB |
 | .agents/code-map/src__components__submissions__TextSuggestionCard.md | 1 | 1 KB |
 | .agents/code-map/src__components__submissions__TextSuggestionThread.md | 1 | 1 KB |
+| .agents/code-map/src__components__submissions__TextSuggestions.md | 1 | 1 KB |
 | .agents/code-map/src__components__submissions__TopicTrend.md | 1 | 1 KB |
 | .agents/code-map/src__components__submissions__UnavailableCompliance.md | 1 | 1 KB |
 | .agents/code-map/src__components__submissions__UnmatchedSourceClaims.md | 1 | 1 KB |

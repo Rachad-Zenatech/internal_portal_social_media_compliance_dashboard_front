@@ -227,11 +227,13 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/components/submissions/SubmissionSection.tsx (17 lines) - submission section (components submissions)
 - src/components/submissions/SubmissionSendActions.tsx (62 lines) - submission send actions (components submissions)
 - src/components/submissions/SubmissionStartAnotherButton.tsx (12 lines) - submission start another button (components submissions)
+- src/components/submissions/SuggestionComments.tsx (31 lines) - suggestion comments (components submissions)
 - src/components/submissions/SuggestionDescription.tsx (8 lines) - suggestion description (components submissions)
 - src/components/submissions/SyntheticMediaFixNote.tsx (13 lines) - synthetic media fix note (components submissions)
 - src/components/submissions/TextPostRevisionWorkspace.tsx (18 lines) - text post revision workspace (components submissions)
 - src/components/submissions/TextSuggestionCard.tsx (41 lines) - text suggestion card (components submissions)
 - src/components/submissions/TextSuggestionThread.tsx (41 lines) - text suggestion thread (components submissions)
+- src/components/submissions/TextSuggestions.tsx (67 lines) - text suggestions (components submissions)
 - src/components/submissions/TopicTrend.tsx (490 lines) - topic trend (components submissions)
 - src/components/submissions/UnavailableCompliance.tsx (25 lines) - A note below the calculated score when some review stages did not finish.
 - src/components/submissions/UnmatchedSourceClaims.tsx (25 lines) - unmatched source claims (components submissions)
