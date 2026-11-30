@@ -24,6 +24,6 @@ export default function SubmissionReviewUpdates({ suggestions, textOnly, submiss
   return <div className="space-y-4">
     {noSuggestions && <div className="flex items-start gap-3 rounded-xl border border-green-300 bg-green-50 p-5 text-green-950 dark:bg-green-950 dark:text-green-100"><CheckCircle2 className="size-6 shrink-0" /><div><h2 className="text-lg font-semibold">Good to post!</h2><p className="text-sm">No suggestions or text edits. Your existing checks can be reused while the content stays unchanged. Confirm your publish date before publishing.</p></div></div>}
     {changes}
-    <StepFooter next={{ label: noSuggestions && onPublish ? "Continue to publish" : "Continue to make the changes", onClick: noSuggestions && onPublish ? onPublish : onContinue }} />
+    <StepFooter next={{ label: onPublish ? "Continue to publish (changes optional)" : "Review or edit post", onClick: onPublish ?? onContinue }} />
   </div>;
 }

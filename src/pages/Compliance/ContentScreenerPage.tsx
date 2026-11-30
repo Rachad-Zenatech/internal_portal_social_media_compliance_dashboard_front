@@ -889,7 +889,7 @@ function Workspace({
           onPlaying={setPlaying}
           seek={seek}
           onUploadScript={onUploadScript}
-          canComment={suggestions.canComment || ((canReview || isSuggester) && s.status === "IN_REVIEW" && !s.review_decision_pending)}
+          canComment={suggestions.canComment}
           activeCommentId={activeComment}
           onActiveComment={(id) => {
             setActiveComment(id);

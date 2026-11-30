@@ -188,7 +188,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/components/submissions/ReviewGlance.tsx (58 lines) - The one thing to know at a glance: a score, a verdict, a count.
 - src/components/submissions/ReviewerFindingDetails.tsx (36 lines) - Reviewers and creators read the same saved evidence and explanation.
 - src/components/submissions/ReviewerImageViewer.tsx (55 lines) - Reviewer image with comment annotations and an unobstructed full-size view.
-- src/components/submissions/ReviewerPicker.tsx (106 lines) - Already on the post, and staying on it.
+- src/components/submissions/ReviewerPicker.tsx (58 lines) - Already on the post, and staying on it.
 - src/components/submissions/ReviewerSentimentConcerns.tsx (71 lines) - reviewer sentiment concerns (components submissions)
 - src/components/submissions/ReviewerSentimentOverview.tsx (52 lines) - reviewer sentiment overview (components submissions)
 - src/components/submissions/ReviewerSentimentPanel.tsx (58 lines) - A short reviewer overview of the same saved sentiment analysis the creator sees.

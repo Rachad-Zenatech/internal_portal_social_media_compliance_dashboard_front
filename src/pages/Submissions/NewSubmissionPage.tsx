@@ -816,7 +816,7 @@ export default function NewSubmissionPage() {
     // Every post needs a caption: the score and the sentiment analysis read it first.
     caption: !scriptOnly && !caption.trim(),
     rule_sets: ruleSets.length === 0,
-    reviewer_ids: !publishAfterChanges && pickedApprovers.length === 0,
+    reviewer_ids: !publishAfterChanges && pickedReviewers.length === 0,
     approval_needed_by: !publishAfterChanges && !approvalBy,
     // Checked on submit (and by the server); comparing to "now" during render isn't stable.
     publish_at: publishAfterChanges && (!publishDate || !isValid(publishDate)),
@@ -1287,7 +1287,7 @@ export default function NewSubmissionPage() {
           }
         />
       )}
-      {(status === "APPROVED" || resubmitting) && <SubmissionReviewUpdates suggestions={onSuggestions} textOnly={contentType === "TEXT_POST"} submissionId={submissionId} version={storedSub?.current_version ?? 0} hasFeedback={reviewComments.length > 0 || Boolean(sentBack?.decision_notes?.trim())} onPublish={publishAfterChanges && recheck.compliance && recheck.sentiment ? () => goToStep("send") : undefined} onContinue={() => goToStep("details")} />}
+      {(status === "APPROVED" || resubmitting) && <SubmissionReviewUpdates suggestions={onSuggestions} textOnly={contentType === "TEXT_POST"} submissionId={submissionId} version={storedSub?.current_version ?? 0} hasFeedback={reviewComments.length > 0 || Boolean(sentBack?.decision_notes?.trim())} onPublish={publishAfterChanges ? () => goToStep("send") : undefined} onContinue={() => goToStep("details")} />}
       {resubmitting && onDetails && contentType !== "TEXT_POST" && <RevisionMediaReplace accept={ACCEPT_ALL} busy={replacingMain || uploading.length > 0} onReplace={replaceMain} />}
       {resubmitting && canvaMain && onDetails && (
         <CanvaReimportBar file={canvaMain} resubmitting busy={reimporting || submitting} onReimport={reimportCanva} />
