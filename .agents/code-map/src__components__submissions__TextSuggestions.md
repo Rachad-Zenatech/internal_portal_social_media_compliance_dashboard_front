@@ -4,7 +4,7 @@
 
 Each symbol shows its start line (`L<n>`); read from there to the next symbol's line, not the whole file.
 
-## src/components/submissions/TextSuggestions.tsx (67 lines) - text suggestions (components submissions)
+## src/components/submissions/TextSuggestions.tsx (71 lines) - text suggestions (components submissions)
 - `Props` (interface) L11
 - `TextSuggestions` (export function) L16
 - `TextSuggestionsForScope` (function) L22

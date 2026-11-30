@@ -23,10 +23,17 @@ import { createRoot } from 'react-dom/client';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import TextSuggestions from '../../src/components/submissions/TextSuggestions';
 import '../../src/index.css';
-const original='<p>First <strong>bold</strong> <a href="https://example.com">link</a>.</p><p>Second paragraph with enough words to compare wrapping across the available text width.</p><p><br></p><p>Third paragraph stays separate.</p>';
+const nbsp=String.fromCharCode(160);
+const original='<p>First <strong>bold</strong> <a href="https://example.com">link</a>.</p><p>'+nbsp+'</p><p>Second paragraph with enough words to compare wrapping across the available text width.</p><p><br></p><p>'+nbsp+'</p><p>Third paragraph stays separate.</p>';
 const at=Array.from(original.slice(0,original.indexOf('<p>Second'))).length;
 const item={id:'block',start:at,end:at,before_html:'',after_html:'<p><strong>hello</strong> <a href="https://example.com/more">read more</a></p>',before_text:'',after_text:'hello read more',formatting:true,applicable:true,can_withdraw:true,revision:'original',author_id:'alice',author_name:'Alice Reviewer',created_at:'2026-11-30T16:00:00Z',status:'PENDING',version:1,platform:null,replies:[]};
-let data={text:'First bold link.\n\nSecond paragraph with enough words to compare wrapping across the available text width.\n\n\n\nThird paragraph stays separate.',html:original,revision:'original',platform:null,platforms:['FACEBOOK'],can_suggest:true,can_resolve:false,can_reply:true,editing:null,pending_count:1,suggestions:[item]};
+const blankOne=original.indexOf(nbsp)+1,blankTwo=original.lastIndexOf(nbsp)+1;
+const additions=[
+ {...item,id:'blank-one',start:blankOne,end:blankOne,after_html:'hello',after_text:'hello',formatting:false},
+ {...item,id:'blank-two',start:blankTwo,end:blankTwo,after_html:'test',after_text:'test',formatting:false},
+ {...item,id:'last-replacement',start:original.indexOf('Third paragraph'),end:original.indexOf('Third paragraph')+'Third paragraph stays separate.'.length,before_html:'Third paragraph stays separate.',before_text:'Third paragraph stays separate.',after_html:'t',after_text:'t',formatting:false},
+];
+let data={text:'First bold link.\n\nSecond paragraph with enough words to compare wrapping across the available text width.\n\n\n\nThird paragraph stays separate.',html:original,revision:'original',platform:null,platforms:['FACEBOOK'],can_suggest:true,can_resolve:false,can_reply:true,editing:null,pending_count:4,suggestions:[item,...additions]};
 const client=new QueryClient({defaultOptions:{queries:{retry:false},mutations:{retry:false}}});
 const check=(condition,message)=>{if(!condition)throw Error(message)};
 const until=async(fn)=>{for(let i=0;i<300;i++){if(fn())return;await new Promise(r=>setTimeout(r,20))}throw Error('Timed out: '+fn)};
@@ -44,10 +51,14 @@ createRoot(document.getElementById('root')).render(<QueryClientProvider client={
  const preview=document.querySelector('[aria-label="Text with suggestions"]');
  const snapshot=node=>[...node.querySelectorAll('p')].map(p=>({text:p.textContent,x:p.getBoundingClientRect().x,width:p.getBoundingClientRect().width,height:p.getBoundingClientRect().height,margin:getComputedStyle(p).marginBottom,font:getComputedStyle(p).fontSize}));
  const before=snapshot(preview);
- check(before[1].text==='hello read more','Preview block missing');
+ check(before.some(p=>p.text==='hello read more'),'Preview block missing');
  button('Edit text').click();await until(()=>document.querySelector('.tiptap [aria-label="Saved suggested insertion"]'));
- const editor=document.querySelector('.tiptap'),widget=editor.querySelector('[aria-label="Saved suggested insertion"]');
+ const editor=document.querySelector('.tiptap'),widget=editor.querySelector('[data-suggestion-id="block"]');
  check(widget.tagName==='DIV'&&widget.parentElement===editor,'Paragraph suggestion was flattened into the following paragraph');
+ check(editor.querySelector('[data-suggestion-id="blank-one"]').closest('p').textContent===nbsp+'hello','Insertion at the end of a blank paragraph jumped into the next paragraph');
+ check(editor.querySelector('[data-suggestion-id="blank-two"]').closest('p').textContent===nbsp+'test','Second blank-paragraph insertion moved into the following replacement');
+ check(editor.querySelector('[data-suggestion-id="last-replacement"][aria-label="Saved suggested insertion"]').closest('p').textContent.endsWith('separate.t'),'Replacement moved to the wrong paragraph');
+
  check(widget.querySelector('strong').textContent==='hello','Suggested bold formatting lost');
  check(widget.querySelector('a').getAttribute('href')==='https://example.com/more','Suggested link lost');
  check(!editor.querySelector('p').textContent.includes('hello'),'Suggestion joined the preceding paragraph');

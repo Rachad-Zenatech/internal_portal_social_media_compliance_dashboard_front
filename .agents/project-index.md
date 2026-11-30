@@ -60,7 +60,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/components/compliance/screener/ReviewerPostText.tsx (28 lines) - reviewer post text (components compliance screener)
 - src/components/compliance/screener/ReviewerTextNotes.tsx (28 lines) - reviewer text notes (components compliance screener)
 - src/components/compliance/screener/ScriptReviewNotice.tsx (18 lines) - script review notice (components compliance screener)
-- src/components/compliance/screener/SuggestingTextEditor.tsx (58 lines) - suggesting text editor (components compliance screener)
+- src/components/compliance/screener/SuggestingTextEditor.tsx (60 lines) - suggesting text editor (components compliance screener)
 - src/components/dashboard/CreatorDashboard.tsx (447 lines) - creator dashboard (components dashboard)
 - src/components/dashboard/CreatorStats.tsx (96 lines) - creator stats (components dashboard)
 - src/components/dashboard/DashboardHeader.tsx (13 lines) - Page title with a one-line subtitle on the left and controls on the right (they wrap under the title on phones)
@@ -227,13 +227,13 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/components/submissions/SubmissionSection.tsx (17 lines) - submission section (components submissions)
 - src/components/submissions/SubmissionSendActions.tsx (62 lines) - submission send actions (components submissions)
 - src/components/submissions/SubmissionStartAnotherButton.tsx (12 lines) - submission start another button (components submissions)
-- src/components/submissions/SuggestionComments.tsx (31 lines) - suggestion comments (components submissions)
+- src/components/submissions/SuggestionComments.tsx (44 lines) - suggestion comments (components submissions)
 - src/components/submissions/SuggestionDescription.tsx (8 lines) - suggestion description (components submissions)
 - src/components/submissions/SyntheticMediaFixNote.tsx (13 lines) - synthetic media fix note (components submissions)
 - src/components/submissions/TextPostRevisionWorkspace.tsx (18 lines) - text post revision workspace (components submissions)
 - src/components/submissions/TextSuggestionCard.tsx (41 lines) - text suggestion card (components submissions)
 - src/components/submissions/TextSuggestionThread.tsx (41 lines) - text suggestion thread (components submissions)
-- src/components/submissions/TextSuggestions.tsx (67 lines) - text suggestions (components submissions)
+- src/components/submissions/TextSuggestions.tsx (71 lines) - text suggestions (components submissions)
 - src/components/submissions/TopicTrend.tsx (490 lines) - topic trend (components submissions)
 - src/components/submissions/UnavailableCompliance.tsx (25 lines) - A note below the calculated score when some review stages did not finish.
 - src/components/submissions/UnmatchedSourceClaims.tsx (25 lines) - unmatched source claims (components submissions)
@@ -284,7 +284,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/hooks/useCalendarSend.ts (16 lines) - Keep it open, so the panel shows it as scheduled rather than jumping to the next one.
 - src/hooks/useCaptionCommentSelection.ts (26 lines) - Keep caption highlights tied to comment selection, clearing text and image selection when clicking elsewhere.
 - src/hooks/useCaptionEdit.ts (41 lines) - Keep unsaved wording isolated while other reviewers' saved edits refresh in the background.
-- src/hooks/useCaptionNote.ts (57 lines) - A reviewer note on selected caption wording, saved through the shared comment API.
+- src/hooks/useCaptionNote.ts (61 lines) - A reviewer note on selected caption wording, saved through the shared comment API.
 - src/hooks/useCaptionSuggestions.ts (26 lines) - Caption suggestions for a draft, and how many are left today.
 - src/hooks/useComplianceRules.ts (13 lines) - Every compliance rule, fetched once and shared, for looking up a flag's rule text.
 - src/hooks/useCreatorReviewUpdates.ts (12 lines) - use creator review updates (hooks)
@@ -378,7 +378,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/lib/rule18Presentation.ts (27 lines) - Group evidence findings without changing the stored claims or their penalties.
 - src/lib/ruleSetPolicy.ts (30 lines) - Required rule sets follow the selected brand and target audience.
 - src/lib/sanitizeHtml.ts (59 lines) - Caption HTML sanitizer for the rich-text editor: keeps only the formatting the editor produces and drops everything else (scripts, event ...
-- src/lib/savedSuggestionDecorations.ts (83 lines) - saved suggestion decorations (lib)
+- src/lib/savedSuggestionDecorations.ts (68 lines) - saved suggestion decorations (lib)
 - src/lib/screenerApprovalQueue.ts (29 lines) - Approval alone leaves the post with its creator; only their scheduling confirmation moves it.
 - src/lib/screenerQueueLayout.ts (11 lines) - Keep the post and review controls visible on laptop-width screens.
 - src/lib/screenerQueueOrder.ts (22 lines) - Earliest deadlines first by default; missing dates always follow dated posts.
@@ -400,6 +400,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/lib/submissionSchedule.ts (26 lines) - An intended date alone does not mean the creator scheduled the post.
 - src/lib/suggestingDecorations.ts (24 lines) - One decoration pair for each actual editing operation, never one pair per word.
 - src/lib/suggestionAlternatives.ts (21 lines) - One visible proposal for a passage; comments let readers choose its alternatives.
+- src/lib/suggestionAnchors.ts (42 lines) - Map server HTML offsets through the editor's own parser, including empty blocks and hard breaks.
 - src/lib/suggestionDocumentStyles.ts (3 lines) - Shared typography and whitespace for reading and editing the same post.
 - src/lib/suggestionOperations.ts (65 lines) - suggestion operations (lib)
 - src/lib/textFragment.ts (25 lines) - A link that opens a page scrolled to (and highlighting) a piece of its text: a URL text fragment, `#:~:text=start,end`.
