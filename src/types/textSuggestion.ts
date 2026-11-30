@@ -9,6 +9,6 @@ export interface TextSuggestion {
 }
 export interface TextSuggestionState {
   text: string; html: string; revision: string; platform: string | null; platforms: string[];
-  can_suggest: boolean; can_resolve: boolean; can_reply: boolean; pending_count: number; suggestions: TextSuggestion[];
+  can_edit_text?: boolean; can_suggest: boolean; can_resolve: boolean; can_reply: boolean; pending_count: number; suggestions: TextSuggestion[];
   editing: { owner_id: string; owner_name: string; expires_at: string } | null;
 }

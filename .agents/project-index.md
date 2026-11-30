@@ -10,7 +10,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - scripts/verify_caption_substring_selection.py (80 lines) - verify caption substring selection
 - scripts/verify_caption_text_selection.py (79 lines) - verify caption text selection
 - scripts/verify_hosted_highlights.py (61 lines) - Verify that CloudFront serves this build's script-highlight assets after deployment.
-- scripts/verify_live_creator_review.py (73 lines) - verify live creator review
+- scripts/verify_live_creator_review.py (78 lines) - verify live creator review
 - scripts/verify_manager_teams.py (97 lines) - Browser regression for manager teams, access previews and independent creators.
 - src/App.tsx (205 lines) - app
 - src/components/AppShell/AiStatusBanner.tsx (108 lines) - ai status banner (components  app shell)
@@ -238,7 +238,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/components/submissions/TextPostRevisionWorkspace.tsx (18 lines) - text post revision workspace (components submissions)
 - src/components/submissions/TextSuggestionCard.tsx (41 lines) - text suggestion card (components submissions)
 - src/components/submissions/TextSuggestionThread.tsx (41 lines) - text suggestion thread (components submissions)
-- src/components/submissions/TextSuggestions.tsx (67 lines) - text suggestions (components submissions)
+- src/components/submissions/TextSuggestions.tsx (69 lines) - text suggestions (components submissions)
 - src/components/submissions/TopicTrend.tsx (490 lines) - topic trend (components submissions)
 - src/components/submissions/UnavailableCompliance.tsx (25 lines) - A note below the calculated score when some review stages did not finish.
 - src/components/submissions/UnmatchedSourceClaims.tsx (25 lines) - unmatched source claims (components submissions)
@@ -339,7 +339,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/hooks/useSubmitForReview.ts (53 lines) - Videos show up in the Content Screener queue; other content goes to review only.
 - src/hooks/useSuggestionNavigation.ts (57 lines) - use suggestion navigation (hooks)
 - src/hooks/useTextEditSession.ts (47 lines) - A tab owns its lease.
-- src/hooks/useTextSuggestions.ts (50 lines) - use text suggestions (hooks)
+- src/hooks/useTextSuggestions.ts (54 lines) - use text suggestions (hooks)
 - src/hooks/useUserBrandAccess.ts (26 lines) - use user brand access (hooks)
 - src/hooks/useUserTimezone.ts (7 lines) - use user timezone (hooks)
 - src/hooks/useVideoFootageDeclaration.ts (14 lines) - Keep an unsaved answer while polling, and send an explicit false as well as true.
@@ -510,7 +510,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/services/scriptDocService.ts (60 lines) - Scripts written from a template and reviewed live by several reviewers (see the backend's script_doc_service).
 - src/services/scriptService.ts (65 lines) - The script stage of video posts (see the backend's script_review_service).
 - src/services/submissionService.ts (398 lines) - submission service (services)
-- src/services/textSuggestionService.ts (17 lines) - text suggestion service (services)
+- src/services/textSuggestionService.ts (19 lines) - text suggestion service (services)
 - src/types/aiOverview.ts (152 lines) - ai overview (types)
 - src/types/approvalPath.ts (31 lines) - Who gives final approval for which content.
 - src/types/auth.ts (97 lines) - auth (types)

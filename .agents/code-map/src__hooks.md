@@ -228,7 +228,7 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 ## src/hooks/useTextEditSession.ts (47 lines) - A tab owns its lease.
 - `useTextEditSession` (export function) L6 - A tab owns its lease.
 
-## src/hooks/useTextSuggestions.ts (50 lines) - use text suggestions (hooks)
+## src/hooks/useTextSuggestions.ts (54 lines) - use text suggestions (hooks)
 - `Draft` (type) L9
 - `useTextSuggestions` (export function) L10
 

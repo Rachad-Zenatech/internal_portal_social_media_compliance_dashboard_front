@@ -131,6 +131,6 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 - `ScrapeStatus` (export interface) L49
 - `submissionService` (export const) L63
 
-## src/services/textSuggestionService.ts (17 lines) - text suggestion service (services)
+## src/services/textSuggestionService.ts (19 lines) - text suggestion service (services)
 - `path` (const) L4
 - `textSuggestionService` (export const) L5
