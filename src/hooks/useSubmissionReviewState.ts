@@ -12,7 +12,7 @@ export function useSubmissionReviewState(snapshot: Submission | null) {
     staleTime: 0,
     refetchOnWindowFocus: "always",
     refetchInterval: (query) =>
-      ["IN_REVIEW", "CHANGES_REQUESTED"].includes(query.state.data?.status ?? "") ? 10_000 : false,
+      query.state.data?.status === "IN_REVIEW" ? 2_000 : query.state.data?.status === "CHANGES_REQUESTED" ? 10_000 : false,
   });
   return data ?? snapshot;
 }

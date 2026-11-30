@@ -10,7 +10,7 @@ to find the right file.
 | Folder map | Files | Size |
 | --- | --- | --- |
 | .agents/code-map/_root.md | 1 | 1 KB |
-| .agents/code-map/scripts.md | 5 | 1 KB |
+| .agents/code-map/scripts.md | 6 | 1 KB |
 | .agents/code-map/src.md | 2 | 1 KB |
 | .agents/code-map/src__components__AppShell.md | 14 | 4 KB |
 | .agents/code-map/src__components__common.md | 5 | 1 KB |
@@ -46,6 +46,7 @@ to find the right file.
 | .agents/code-map/src__components__submissions__ContextReportView.md | 1 | 1 KB |
 | .agents/code-map/src__components__submissions__ConversationMedia.md | 1 | 1 KB |
 | .agents/code-map/src__components__submissions__CreatorFlagOutcomes.md | 1 | 1 KB |
+| .agents/code-map/src__components__submissions__CreatorLiveReview.md | 1 | 1 KB |
 | .agents/code-map/src__components__submissions__DelegateReview.md | 1 | 1 KB |
 | .agents/code-map/src__components__submissions__DeleteDraftDialog.md | 1 | 1 KB |
 | .agents/code-map/src__components__submissions__DraftTextSuggestions.md | 1 | 1 KB |
@@ -150,7 +151,7 @@ to find the right file.
 | .agents/code-map/src__components__ui.md | 24 | 6 KB |
 | .agents/code-map/src__components__video.md | 4 | 2 KB |
 | .agents/code-map/src__context.md | 1 | 2 KB |
-| .agents/code-map/src__hooks.md | 60 | 17 KB |
+| .agents/code-map/src__hooks.md | 61 | 17 KB |
 | .agents/code-map/src__lib__AuthContext.md | 1 | 1 KB |
 | .agents/code-map/src__lib__GlobalProgressContext.md | 1 | 1 KB |
 | .agents/code-map/src__lib__brandReviewRouting.md | 1 | 1 KB |

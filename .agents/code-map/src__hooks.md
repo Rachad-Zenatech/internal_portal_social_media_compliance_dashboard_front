@@ -43,6 +43,10 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 ## src/hooks/useComplianceRules.ts (13 lines) - Every compliance rule, fetched once and shared, for looking up a flag's rule text.
 - `useComplianceRules` (export function) L6 - Every compliance rule, fetched once and shared, for looking up a flag's rule text.
 
+## src/hooks/useCreatorReviewLifecycle.ts (22 lines) - Refresh the final editing form once at handoff, without overwriting later unsaved edits.
+- `isLiveReviewHandoff` (export function) L4
+- `useCreatorReviewLifecycle` (export function) L9 - Refresh the final editing form once at handoff, without overwriting later unsaved edits.
+
 ## src/hooks/useCreatorReviewUpdates.ts (12 lines) - use creator review updates (hooks)
 - `useCreatorReviewUpdates` (export function) L6
 

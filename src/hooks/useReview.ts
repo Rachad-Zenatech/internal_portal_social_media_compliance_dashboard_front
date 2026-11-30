@@ -44,7 +44,7 @@ export function useReviewComments(submissionId?: string | null) {
     enabled: Boolean(submissionId),
     staleTime: 0,
     // Reviewer and creator may be looking at the same item; keep comments reasonably fresh.
-    refetchInterval: 30_000,
+    refetchInterval: 2_000,
   });
   const refresh = () => queryClient.invalidateQueries({ queryKey: key });
 

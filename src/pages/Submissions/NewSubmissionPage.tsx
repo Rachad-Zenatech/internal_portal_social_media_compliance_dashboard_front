@@ -9,6 +9,8 @@ import { preparationCheckState } from "@/lib/preparationFreshness";
 import SubmissionReviewStatus from "@/components/submissions/SubmissionReviewStatus";
 import SubmissionReviewUpdates from "@/components/submissions/SubmissionReviewUpdates";
 import { useCreatorTextSuggestionSync } from "@/hooks/useCreatorTextSuggestionSync";
+import { useCreatorReviewLifecycle } from "@/hooks/useCreatorReviewLifecycle";
+import CreatorLiveReview from "@/components/submissions/CreatorLiveReview";
 import { SUBMISSION_REQUIRED_LABELS as MISSING_LABEL } from "@/lib/submissionRequiredFields";
 import { resolveRuleSets, ruleSetOptions } from "@/lib/ruleSetPolicy";
 import { hasPostImages, imageProvenanceAnswer, imageProvenancePayload } from "@/lib/imageProvenance";
@@ -277,11 +279,6 @@ export default function NewSubmissionPage() {
   // Sent for review: every step can be looked at, nothing can be changed or run again.
   const [serverReadOnly, setReadOnly] = useState(false);
   const readOnly = creatorContentReadOnly(status, serverReadOnly);
-  useEffect(() => {
-    if (!reviewState) return;
-    setStatus(reviewState.status);
-    setReadOnly(!reviewState.can_edit);
-  }, [reviewState]);
   const [sentAt, setSentAt] = useState<string | null>(null);
   const [requestChecking, setChecking] = useState(false);
   const checkController = useRef<AbortController | null>(null);
@@ -444,6 +441,11 @@ export default function NewSubmissionPage() {
     setFiles(s.files);
     setCheckedSub(s);
   }, []);
+  useCreatorReviewLifecycle(reviewState, setStatus, setReadOnly, (post) => {
+    applyServer(post); setCaption(post.caption_text || "");
+    setPlatformCaptions(post.platform_captions ?? {}); setLockedReviewerIds(post.reviewer_ids ?? []);
+    pendingCaptionHtml.current = post.caption_html || "";
+  });
 
   useEffect(() => {
     if (!routeId || routeId === createdIdRef.current) return;
@@ -506,7 +508,7 @@ export default function NewSubmissionPage() {
       editorRef.current.innerHTML = sanitizeCaptionHtml(pendingCaptionHtml.current);
       pendingCaptionHtml.current = null;
     }
-  }, [loadingExisting]);
+  }, [loadingExisting, status]);
 
   const buildPayload = (): SubmissionUpdate => {
     const clear: SubmissionUpdate["clear_fields"] = [];
@@ -1207,6 +1209,7 @@ export default function NewSubmissionPage() {
   };
 
   if (loadingExisting) return <LoadingSubmission />;
+  if (reviewState?.status === "IN_REVIEW" && reviewState.can_join_live_review) return <CreatorLiveReview post={reviewState} />;
 
   if (reviewState?.status === "APPROVED" && !reviewState.review_decision_pending) return <ApprovedCreatorPost post={reviewState} />;
 

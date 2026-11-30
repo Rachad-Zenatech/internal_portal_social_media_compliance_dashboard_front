@@ -10,6 +10,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - scripts/verify_caption_substring_selection.py (80 lines) - verify caption substring selection
 - scripts/verify_caption_text_selection.py (79 lines) - verify caption text selection
 - scripts/verify_hosted_highlights.py (61 lines) - Verify that CloudFront serves this build's script-highlight assets after deployment.
+- scripts/verify_live_creator_review.py (73 lines) - verify live creator review
 - src/App.tsx (205 lines) - app
 - src/components/AppShell/AiStatusBanner.tsx (108 lines) - ai status banner (components  app shell)
 - src/components/AppShell/AppShell.tsx (65 lines) - Matches the `laptop` breakpoint in index.css: below it the sidebar is an overlay drawer.
@@ -147,6 +148,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/components/submissions/ContextReportView.tsx (57 lines) - context report view (components submissions)
 - src/components/submissions/ConversationMedia.tsx (129 lines) - The post's image with each comment's area marked, and thumbnails (with their open-comment counts) for a carousel.
 - src/components/submissions/CreatorFlagOutcomes.tsx (50 lines) - creator flag outcomes (components submissions)
+- src/components/submissions/CreatorLiveReview.tsx (25 lines) - Compose existing collaboration tools without opening media or submission settings for editing.
 - src/components/submissions/DelegateReview.tsx (157 lines) - delegate review (components submissions)
 - src/components/submissions/DeleteDraftDialog.tsx (96 lines) - delete draft dialog (components submissions)
 - src/components/submissions/DraftTextSuggestions.tsx (14 lines) - draft text suggestions (components submissions)
@@ -194,7 +196,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/components/submissions/ReviewCaptionPreview.tsx (23 lines) - Full caption text, shared by the creator's conversation and revision workspace.
 - src/components/submissions/ReviewChecksHeader.tsx (9 lines) - review checks header (components submissions)
 - src/components/submissions/ReviewCommentsPanel.tsx (180 lines) - What other pages import from here.
-- src/components/submissions/ReviewConversation.tsx (114 lines) - Sent back: the creator can reply.
+- src/components/submissions/ReviewConversation.tsx (116 lines) - review conversation (components submissions)
 - src/components/submissions/ReviewDecisionBar.tsx (38 lines) - review decision bar (components submissions)
 - src/components/submissions/ReviewDecisionPanel.tsx (83 lines) - False when final approval is with someone else (see approver_names).
 - src/components/submissions/ReviewGlance.tsx (58 lines) - The one thing to know at a glance: a score, a verdict, a count.
@@ -290,6 +292,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/hooks/useCaptionNote.ts (57 lines) - A reviewer note on selected caption wording, saved through the shared comment API.
 - src/hooks/useCaptionSuggestions.ts (26 lines) - Caption suggestions for a draft, and how many are left today.
 - src/hooks/useComplianceRules.ts (13 lines) - Every compliance rule, fetched once and shared, for looking up a flag's rule text.
+- src/hooks/useCreatorReviewLifecycle.ts (22 lines) - Refresh the final editing form once at handoff, without overwriting later unsaved edits.
 - src/hooks/useCreatorReviewUpdates.ts (12 lines) - use creator review updates (hooks)
 - src/hooks/useCreatorTextSuggestionSync.ts (15 lines) - use creator text suggestion sync (hooks)
 - src/hooks/useDashboardSummary.ts (16 lines) - Returning from a workflow action must show its activity; polling catches other sessions too.
@@ -438,7 +441,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/pages/Configurations/RuleTrainingTable.tsx (257 lines) - rule training table (pages  configurations)
 - src/pages/Configurations/TrainingContentQuickOpen.tsx (217 lines) - training content quick open (pages  configurations)
 - src/pages/Configurations/TrainingDataPage.tsx (123 lines) - training data page (pages  configurations)
-- src/pages/Configurations/UserRoleAssignment.tsx (477 lines) - A user's brand access, with every active brand to choose from.
+- src/pages/Configurations/UserRoleAssignment.tsx (391 lines) - A person can hold several roles; what they can do is everything those roles allow together.
 - src/pages/Configurations/Users.tsx (692 lines) - users (pages  configurations)
 - src/pages/Configurations/aiStatus/AiCoresGrid.tsx (78 lines) - ai cores grid (pages  configurations ai status)
 - src/pages/Configurations/aiStatus/AiErrorsDialog.tsx (110 lines) - ai errors dialog (pages  configurations ai status)
@@ -469,11 +472,11 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/pages/Scripts/ScriptReviewPage.tsx (26 lines) - script review page (pages  scripts)
 - src/pages/Scripts/ScriptReviewScriptPage.tsx (55 lines) - script review script page (pages  scripts)
 - src/pages/SocialMedia/SocialMediaPage.tsx (832 lines) - social media page (pages  social media)
-- src/pages/Submissions/NewSubmissionPage.tsx (2290 lines) - new submission page (pages  submissions)
+- src/pages/Submissions/NewSubmissionPage.tsx (2293 lines) - new submission page (pages  submissions)
 - src/pages/Submissions/PostRedirect.tsx (16 lines) - post redirect (pages  submissions)
 - src/pages/Submissions/ScriptChangesPage.tsx (557 lines) - script changes page (pages  submissions)
 - src/pages/Submissions/SubmissionsLayout.tsx (11 lines) - One content area: the portal and the new-submission form.
-- src/pages/Submissions/SubmissionsListPage.tsx (1558 lines) - submissions list page (pages  submissions)
+- src/pages/Submissions/SubmissionsListPage.tsx (1555 lines) - submissions list page (pages  submissions)
 - src/services/apiClient.ts (355 lines) - api client (services)
 - src/services/approvalPathService.ts (11 lines) - approval path service (services)
 - src/services/backgroundScriptChecks.ts (61 lines) - Own the promise outside React: unmounting a page only unsubscribes its display.
@@ -512,7 +515,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/types/flagReview.ts (45 lines) - A reviewer's dismissal of an automated compliance flag on one version.
 - src/types/imageProvenance.ts (16 lines) - Saved answer to the post's required AI-image disclosure question.
 - src/types/performance.ts (124 lines) - Post performance: how live posts are doing on each platform, and whether the reaction is still positive.
-- src/types/postApprovalSuggestions.ts (12 lines) - post approval suggestions (types)
+- src/types/postApprovalSuggestions.ts (13 lines) - post approval suggestions (types)
 - src/types/postTextReview.ts (28 lines) - post text review (types)
 - src/types/publicMood.ts (202 lines) - Public mood: how people online currently feel about the topics a post touches (social listening).
 - src/types/reviewQueue.ts (61 lines) - Video posts with a script stage: where the script is (to link to it).

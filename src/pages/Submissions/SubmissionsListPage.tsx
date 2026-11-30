@@ -721,12 +721,9 @@ function ReviewCard({
       : "It's on the content calendar. Reschedule it or reopen it if something changes.";
     actions = mine ? null : <ApprovalActions target={sub ?? summary} buttonClassName="h-9 text-xs font-semibold gap-1.5" />;
   } else if (summary.status === "IN_REVIEW") {
-    footerTitle = "In review";
-    footerNote = sub?.approver_names?.length
-      ? `Waiting for feedback from: ${sub.approver_names.join(", ")}.`
-      : mine
-      ? "Waiting for a reviewer. You'll be notified when it's decided."
-      : "Waiting for a reviewer.";
+    footerTitle = mine ? "Live text review" : "In review";
+    footerNote = mine ? "Read and discuss feedback, suggest text changes, and apply corrections while reviewers continue. Media stays locked until the deadline." : "Feedback remains open until the deadline.";
+    if (mine) actions = <Button size="sm" onClick={() => navigate(`/submissions/new?id=${summary.id}`)}>Open live text review</Button>;
   } else if (summary.status === "CHANGES_REQUESTED") {
     footerNote = "Waiting for the creator to make changes and resubmit.";
   }

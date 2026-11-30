@@ -18,6 +18,7 @@ export default function ReviewConversation({
   canReply,
   header,
   emptyText,
+  textContent,
 }: {
   submissionId: string;
   files: SubmissionFile[];
@@ -26,6 +27,7 @@ export default function ReviewConversation({
   canReply: boolean;
   header?: ReactNode;
   emptyText?: string;
+  textContent?: ReactNode;
 }) {
   const images = files.filter((f) => (f.kind === "MAIN" || f.kind === "IMAGE") && f.mime_type.startsWith("image/"));
   const video = files.find((f) => f.kind === "MAIN" && f.mime_type.startsWith("video/"));
@@ -54,7 +56,7 @@ export default function ReviewConversation({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [active]);
 
-  const hasContent = Boolean(image || video || caption.trim());
+  const hasContent = Boolean(image || video || caption.trim() || textContent);
 
   const list = (
     <ReviewCommentsPanel
@@ -101,7 +103,7 @@ export default function ReviewConversation({
                 }}
               />
             ) : null}
-            <ReviewCaptionPreview submissionId={submissionId} caption={caption} />
+            {textContent ?? <ReviewCaptionPreview submissionId={submissionId} caption={caption} />}
           </div>
 
           {/* The comments */}
