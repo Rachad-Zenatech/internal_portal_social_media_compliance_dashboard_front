@@ -6,6 +6,7 @@ Scan this index first to locate the right file and description without loading s
 For function and route definitions with their line numbers, grep `.agents/code-map/` (listed in `.agents/code-map.md`).
 
 - scripts/verify_caption_comment_highlight.py (105 lines) - verify caption comment highlight
+- scripts/verify_caption_substring_selection.py (80 lines) - verify caption substring selection
 - scripts/verify_caption_text_selection.py (79 lines) - verify caption text selection
 - scripts/verify_hosted_highlights.py (61 lines) - Verify that CloudFront serves this build's script-highlight assets after deployment.
 - src/App.tsx (205 lines) - app
@@ -48,7 +49,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/components/compliance/screener/CaptionEditHistory.tsx (40 lines) - caption edit history (components compliance screener)
 - src/components/compliance/screener/CaptionEditor.tsx (25 lines) - caption editor (components compliance screener)
 - src/components/compliance/screener/CaptionNoteDialog.tsx (32 lines) - caption note dialog (components compliance screener)
-- src/components/compliance/screener/MarkedReviewerCaption.tsx (33 lines) - Show saved caption paragraphs and lists, retaining clickable rule highlights.
+- src/components/compliance/screener/MarkedReviewerCaption.tsx (34 lines) - Show saved caption paragraphs and lists, retaining clickable rule highlights.
 - src/components/compliance/screener/QueueFilters.tsx (196 lines) - Brand codes and platforms to show; none picked means all.
 - src/components/compliance/screener/QueueThumbnail.tsx (36 lines) - A simple, recognizable icon for posts without media.
 - src/components/compliance/screener/ReviewRichTextEditor.tsx (38 lines) - Review the actual formatted caption, preserving links, emphasis and whitespace while editing.
@@ -358,7 +359,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/lib/rule18Presentation.ts (27 lines) - Group evidence findings without changing the stored claims or their penalties.
 - src/lib/ruleSetPolicy.ts (30 lines) - Required rule sets follow the selected brand and target audience.
 - src/lib/sanitizeHtml.ts (59 lines) - Caption HTML sanitizer for the rich-text editor: keeps only the formatting the editor produces and drops everything else (scripts, event ...
-- src/lib/screenerApprovalQueue.ts (21 lines) - Approval alone leaves the post with its creator; only their scheduling confirmation moves it.
+- src/lib/screenerApprovalQueue.ts (29 lines) - Approval alone leaves the post with its creator; only their scheduling confirmation moves it.
 - src/lib/screenerQueueLayout.ts (11 lines) - Keep the post and review controls visible on laptop-width screens.
 - src/lib/screenerQueueOrder.ts (22 lines) - Earliest deadlines first by default; missing dates always follow dated posts.
 - src/lib/scriptComplianceEligibility.ts (10 lines) - Only a completed check for the current saved inputs can be reused.
@@ -390,7 +391,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/pages/Auth/PendingAccess.tsx (62 lines) - If user somehow gets another role, maybe redirect them to home
 - src/pages/Auth/TestLoginAccounts.tsx (32 lines) - test login accounts (pages  auth)
 - src/pages/Compliance/ComplianceRulesPage.tsx (1703 lines) - compliance rules page (pages  compliance)
-- src/pages/Compliance/ContentScreenerPage.tsx (1239 lines) - content screener page (pages  compliance)
+- src/pages/Compliance/ContentScreenerPage.tsx (1237 lines) - content screener page (pages  compliance)
 - src/pages/Compliance/MessagingContextPage.tsx (87 lines) - messaging context page (pages  compliance)
 - src/pages/Compliance/VideoComplianceScannerPage.tsx (2858 lines) - video compliance scanner page (pages  compliance)
 - src/pages/Configurations/AiStatusPage.tsx (85 lines) - ai status page (pages  configurations)
@@ -443,7 +444,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/pages/Submissions/PostRedirect.tsx (16 lines) - post redirect (pages  submissions)
 - src/pages/Submissions/ScriptChangesPage.tsx (557 lines) - script changes page (pages  submissions)
 - src/pages/Submissions/SubmissionsLayout.tsx (11 lines) - One content area: the portal and the new-submission form.
-- src/pages/Submissions/SubmissionsListPage.tsx (1586 lines) - submissions list page (pages  submissions)
+- src/pages/Submissions/SubmissionsListPage.tsx (1558 lines) - submissions list page (pages  submissions)
 - src/services/apiClient.ts (355 lines) - api client (services)
 - src/services/approvalPathService.ts (11 lines) - approval path service (services)
 - src/services/backgroundScriptChecks.ts (61 lines) - Own the promise outside React: unmounting a page only unsubscribes its display.
@@ -464,7 +465,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/services/scriptBatchService.ts (41 lines) - Scripts uploaded together, reviewed together (see the backend's script_batch_service).
 - src/services/scriptDocService.ts (60 lines) - Scripts written from a template and reviewed live by several reviewers (see the backend's script_doc_service).
 - src/services/scriptService.ts (65 lines) - The script stage of video posts (see the backend's script_review_service).
-- src/services/submissionService.ts (390 lines) - submission service (services)
+- src/services/submissionService.ts (391 lines) - submission service (services)
 - src/types/aiOverview.ts (152 lines) - ai overview (types)
 - src/types/approvalPath.ts (31 lines) - Who gives final approval for which content.
 - src/types/auth.ts (97 lines) - auth (types)
@@ -482,7 +483,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/types/postApprovalSuggestions.ts (12 lines) - post approval suggestions (types)
 - src/types/postTextReview.ts (28 lines) - post text review (types)
 - src/types/publicMood.ts (202 lines) - Public mood: how people online currently feel about the topics a post touches (social listening).
-- src/types/reviewQueue.ts (60 lines) - Video posts with a script stage: where the script is (to link to it).
+- src/types/reviewQueue.ts (61 lines) - Video posts with a script stage: where the script is (to link to it).
 - src/types/reviewScore.ts (6 lines) - Effective score after dismissed flags, and the minimum required for approval.
 - src/types/script.ts (152 lines) - Where a video post's script is: not sent yet, with a reviewer, back with the reviewer's edits, sent back with a
 - src/types/scriptBatch.ts (98 lines) - Several scripts uploaded in one document, reviewed together; each approved one becomes a post (see the backend's script_batch_service).

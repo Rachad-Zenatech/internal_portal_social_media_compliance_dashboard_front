@@ -94,53 +94,52 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 ## src/pages/Submissions/SubmissionsLayout.tsx (11 lines) - One content area: the portal and the new-submission form.
 - `SubmissionsLayout` (export function) L4 - One content area: the portal and the new-submission form.
 
-## src/pages/Submissions/SubmissionsListPage.tsx (1586 lines) - submissions list page (pages  submissions)
-- `tabOf` (function) L112 - The tab a post is counted under.
-- `SortBy` (type) L139
-- `Prefs` (type) L150
-- `loadPrefs` (function) L153
-- `savePrefs` (function) L162
-- `platformName` (const) L170
-- `sortItems` (function) L172
-    - `time` (fn) L174
-- `accountsOf` (const) L183 - Every account it posts through; older data may only have the single primary one.
-- `isVideo` (const) L185
-- `submitLabel` (const) L186
-- `useIsWide` (function) L191
-    - `onChange` (fn) L195
-- `Labels` (interface) L203 - Names for brand and audience codes, from the same options New Submission uses.
-- `StagePill` (function) L213
-- `DueLine` (function) L225 - Deadline text, coloured by who it's waiting on: blue for a reviewer, amber for the creator, red once overdue.
-- `whenText` (function) L237 - When it goes out (or was last touched), with "past due" when a planned time passed without approval.
-- `SubmissionCard` (function) L250
-- `friendlyDate` (function) L342 - Today", "Tomorrow", a weekday within the week ahead, otherwise the date.
-- `statusLine` (function) L353 - One line saying where the post stands, coloured by whose turn it is: amber/red when the creator has to act,  grey when it's waiting on so...
-- `PlatformBadges` (function) L393 - The platforms a post goes to, as their own marks.
-- `EmptyTile` (function) L407 - Text posts have their own tile; media posts show which upload is still missing.
-- `ScoreRing` (function) L422 - The compliance score as a clean meter: the number, and a thin bar showing how close it is to 100.
-- `progressText` (function) L453 - 3 of 5 steps done", or where a sent post is.
-- `PostRow` (function) L457
-- `ReviewCard` (function) L566
-    - `navigate` (fn) L584
-    - `queryClient` (fn) L585
-    - `runCheck` (fn) L600
-    - `openInScreener` (fn) L625
-- `SubmissionsListPage` (export function) L986
-    - `navigate` (fn) L999
-    - `isWide` (fn) L1000
-    - `submit` (fn) L1001
-    - `openPost` (fn) L1010
-    - `openStep` (fn) L1025
-    - `setPrefs` (fn) L1031
-    - `data` (fn) L1049
-    - `inMonth` (fn) L1069
-    - `stageCounts` (fn) L1072
-    - `platformsInList` (fn) L1088 - Platform options come from what's actually in the list.
-    - `audiencesInList` (fn) L1090 - The audiences that are actually in the list.
-    - `brandsInList` (fn) L1093 - older content, so it can be found.
-    - `managed` (fn) L1094
-    - `visible` (fn) L1099
-    - `paged` (fn) L1118 - 25 to a page; a new filter, search or sort starts again from the first page.
-    - `pager` (fn) L1119
-    - `clearFilters` (fn) L1139
-    - `panel` (fn) L1148
+## src/pages/Submissions/SubmissionsListPage.tsx (1558 lines) - submissions list page (pages  submissions)
+- `SortBy` (type) L117
+- `Prefs` (type) L128
+- `loadPrefs` (function) L131
+- `savePrefs` (function) L140
+- `platformName` (const) L148
+- `sortItems` (function) L150
+    - `time` (fn) L152
+- `accountsOf` (const) L161 - Every account it posts through; older data may only have the single primary one.
+- `isVideo` (const) L163
+- `submitLabel` (const) L164
+- `useIsWide` (function) L169
+    - `onChange` (fn) L173
+- `Labels` (interface) L181 - Names for brand and audience codes, from the same options New Submission uses.
+- `StagePill` (function) L191
+- `DueLine` (function) L203 - Deadline text, coloured by who it's waiting on: blue for a reviewer, amber for the creator, red once overdue.
+- `whenText` (function) L215 - When it goes out (or was last touched), with "past due" when a planned time passed without approval.
+- `SubmissionCard` (function) L228
+- `friendlyDate` (function) L320 - Today", "Tomorrow", a weekday within the week ahead, otherwise the date.
+- `statusLine` (function) L331 - One line saying where the post stands, coloured by whose turn it is: amber/red when the creator has to act,  grey when it's waiting on so...
+- `PlatformBadges` (function) L371 - The platforms a post goes to, as their own marks.
+- `EmptyTile` (function) L385 - Text posts have their own tile; media posts show which upload is still missing.
+- `ScoreRing` (function) L400 - The compliance score as a clean meter: the number, and a thin bar showing how close it is to 100.
+- `progressText` (function) L431 - 3 of 5 steps done", or where a sent post is.
+- `PostRow` (function) L435
+- `ReviewCard` (function) L544
+    - `navigate` (fn) L562
+    - `queryClient` (fn) L563
+    - `runCheck` (fn) L578
+    - `openInScreener` (fn) L603
+- `SubmissionsListPage` (export function) L964
+    - `navigate` (fn) L977
+    - `isWide` (fn) L978
+    - `submit` (fn) L979
+    - `openPost` (fn) L988
+    - `openStep` (fn) L1003
+    - `setPrefs` (fn) L1009
+    - `data` (fn) L1027
+    - `inMonth` (fn) L1046
+    - `stageCounts` (fn) L1049
+    - `platformsInList` (fn) L1060 - Platform options come from what's actually in the list.
+    - `audiencesInList` (fn) L1062 - The audiences that are actually in the list.
+    - `brandsInList` (fn) L1065 - older content, so it can be found.
+    - `managed` (fn) L1066
+    - `visible` (fn) L1071
+    - `paged` (fn) L1090 - 25 to a page; a new filter, search or sort starts again from the first page.
+    - `pager` (fn) L1091
+    - `clearFilters` (fn) L1111
+    - `panel` (fn) L1120

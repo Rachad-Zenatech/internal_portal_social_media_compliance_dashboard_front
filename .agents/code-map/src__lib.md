@@ -283,9 +283,10 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 - `copyClean` (function) L22
 - `sanitizeCaptionHtml` (export function) L52 - The HTML with only safe formatting left, as a string for innerHTML or insertHTML.
 
-## src/lib/screenerApprovalQueue.ts (21 lines) - Approval alone leaves the post with its creator; only their scheduling confirmation moves it.
+## src/lib/screenerApprovalQueue.ts (29 lines) - Approval alone leaves the post with its creator; only their scheduling confirmation moves it.
 - `ScreenerTab` (export type) L5
 - `splitApprovedQueue` (export function) L8 - Approval alone leaves the post with its creator; only their scheduling confirmation moves it.
+- `splitFeedbackQueue` (export function) L23 - Keep completed feedback visible until the creator confirms scheduling.
 
 ## src/lib/screenerQueueLayout.ts (11 lines) - Keep the post and review controls visible on laptop-width screens.
 - `queueStartsCollapsed` (export function) L2 - Keep the post and review controls visible on laptop-width screens.

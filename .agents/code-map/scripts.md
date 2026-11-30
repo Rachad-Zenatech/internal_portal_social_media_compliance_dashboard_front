@@ -6,6 +6,8 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 
 ## scripts/verify_caption_comment_highlight.py (105 lines) - verify caption comment highlight
 
+## scripts/verify_caption_substring_selection.py (80 lines) - verify caption substring selection
+
 ## scripts/verify_caption_text_selection.py (79 lines) - verify caption text selection
 
 ## scripts/verify_hosted_highlights.py (61 lines) - Verify that CloudFront serves this build's script-highlight assets after deployment.

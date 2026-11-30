@@ -136,8 +136,9 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 - `NavScrapeTrack` (export interface) L183
 - `NavPublicMoodResponse` (export interface) L194
 
-## src/types/reviewQueue.ts (60 lines) - Video posts with a script stage: where the script is (to link to it).
+## src/types/reviewQueue.ts (61 lines) - Video posts with a script stage: where the script is (to link to it).
 - `ReviewQueueItem` (export interface) L6
+- `FeedbackQueueTab` (export type) L60
 
 ## src/types/reviewScore.ts (6 lines) - Effective score after dismissed flags, and the minimum required for approval.
 - `ReviewScoreFields` (export interface) L2 - Effective score after dismissed flags, and the minimum required for approval.
@@ -230,29 +231,29 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 - `SourceConfirmationRequest` (export interface) L35 - One call: with a claim, does it match the page (null takes it back); without, is the page a good source.
 
 ## src/types/submission.ts (520 lines) - submission (types)
-- `SubmissionOptions` (export interface) L18
-- `ReviewerOption` (export interface) L29 - Someone a creator can send content to for review: a reviewer or a super admin.
-- `DueKind` (export type) L39 - Who has to act next: the reviewer (REVIEW) or the creator after changes were requested (REVISION).
-- `TranscriptStatus` (export type) L41
-- `TranscriptSegment` (export interface) L43
-- `SubmissionFile` (export interface) L51
-- `SegmentFlag` (export interface) L76 - Which transcript segments contain flagged wording (same matcher as the check).
-- `StoredCheck` (export type) L87 - The server's rulebook check: title, caption, and (once ready) the video transcript and the text in its images.
-- `AnalysisStep` (export interface) L121 - One part of the post still being read before the rulebook check can score it.
-- `AnalysisProgress` (export interface) L133 - While the check is still reading the post: what's left and when the score is expected.
-- `Submission` (export interface) L143
-- `SubmissionSummary` (export interface) L215
-- `SubmissionVersion` (export interface) L285
-- `ReviewJob` (export interface) L307
-- `ReviewDecisionType` (export type) L325
-- `ReviewDecisionRequest` (export interface) L327
-- `ReviewCommentCategory` (export type) L345
-- `ReviewComment` (export interface) L347
-- `ReviewCommentCreate` (export interface) L375
-- `SubmissionEvent` (export interface) L390
-- `SubmissionHistory` (export interface) L399
-- `VersionView` (export interface) L408 - One submitted version as it was: what was sent, its video, its automated check and its decision.
-- `QueueTab` (export type) L428 - The Content Screener's tabs: waiting on a reviewer, waiting on the creator, decided (last 30 days).
+- `SubmissionOptions` (export interface) L19
+- `ReviewerOption` (export interface) L30 - Someone a creator can send content to for review: a reviewer or a super admin.
+- `DueKind` (export type) L40 - Who has to act next: the reviewer (REVIEW) or the creator after changes were requested (REVISION).
+- `TranscriptStatus` (export type) L42
+- `TranscriptSegment` (export interface) L44
+- `SubmissionFile` (export interface) L52
+- `SegmentFlag` (export interface) L77 - Which transcript segments contain flagged wording (same matcher as the check).
+- `StoredCheck` (export type) L88 - The server's rulebook check: title, caption, and (once ready) the video transcript and the text in its images.
+- `AnalysisStep` (export interface) L122 - One part of the post still being read before the rulebook check can score it.
+- `AnalysisProgress` (export interface) L134 - While the check is still reading the post: what's left and when the score is expected.
+- `Submission` (export interface) L144
+- `SubmissionSummary` (export interface) L216
+- `SubmissionVersion` (export interface) L286
+- `ReviewJob` (export interface) L308
+- `ReviewDecisionType` (export type) L326
+- `ReviewDecisionRequest` (export interface) L328
+- `ReviewCommentCategory` (export type) L346
+- `ReviewComment` (export interface) L348
+- `ReviewCommentCreate` (export interface) L376
+- `SubmissionEvent` (export interface) L391
+- `SubmissionHistory` (export interface) L400
+- `VersionView` (export interface) L409 - One submitted version as it was: what was sent, its video, its automated check and its decision.
+- `QueueTab` (export type) L428
 - `ReviewQueueCounts` (export type) L431 - Posts in each Screener tab, plus scripts waiting for a reviewer.
 - `DashboardSummary` (export interface) L434 - The dashboard's activity feed and last-30-days insights (GET /api/submissions/dashboard).
 - `SubmitResult` (export interface) L456

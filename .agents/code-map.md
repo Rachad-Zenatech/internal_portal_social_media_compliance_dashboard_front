@@ -10,7 +10,7 @@ to find the right file.
 | Folder map | Files | Size |
 | --- | --- | --- |
 | .agents/code-map/_root.md | 1 | 1 KB |
-| .agents/code-map/scripts.md | 3 | 1 KB |
+| .agents/code-map/scripts.md | 4 | 1 KB |
 | .agents/code-map/src.md | 2 | 1 KB |
 | .agents/code-map/src__components__AppShell.md | 14 | 4 KB |
 | .agents/code-map/src__components__common.md | 5 | 1 KB |
@@ -154,4 +154,4 @@ to find the right file.
 | .agents/code-map/src__pages__SocialMedia.md | 1 | 1 KB |
 | .agents/code-map/src__pages__Submissions.md | 5 | 7 KB |
 | .agents/code-map/src__services.md | 21 | 7 KB |
-| .agents/code-map/src__types.md | 34 | 18 KB |
+| .agents/code-map/src__types.md | 34 | 17 KB |

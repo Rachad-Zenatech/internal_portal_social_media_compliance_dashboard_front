@@ -21,7 +21,7 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 ## src/components/compliance/screener/CaptionNoteDialog.tsx (32 lines) - caption note dialog (components compliance screener)
 - `CaptionNoteDialog` (export function) L5
 
-## src/components/compliance/screener/MarkedReviewerCaption.tsx (33 lines) - Show saved caption paragraphs and lists, retaining clickable rule highlights.
+## src/components/compliance/screener/MarkedReviewerCaption.tsx (34 lines) - Show saved caption paragraphs and lists, retaining clickable rule highlights.
 - `escapePattern` (const) L5
 - `MarkedReviewerCaption` (export function) L8 - Show saved caption paragraphs and lists, retaining clickable rule highlights.
 
