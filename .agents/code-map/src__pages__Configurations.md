@@ -76,6 +76,9 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
     - `togglePermission` (fn) L209
     - `handleRoleSelect` (fn) L219
 
+## src/pages/Configurations/RoleAssignmentPage.tsx (23 lines) - role assignment page (pages  configurations)
+- `RoleAssignmentPage` (export function) L6
+
 ## src/pages/Configurations/RoleGroupPermissions.tsx (488 lines) - role group permissions (pages  configurations)
 - `PermissionGroup` (type) L14
 - `PermissionModule` (type) L21

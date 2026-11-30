@@ -159,8 +159,8 @@ jobs:
           set -euxo pipefail
           npm ci
 
-      - name: Verify script flag navigation and feedback filters
-        run: node --experimental-strip-types --test tests/scriptFlagNavigation.test.mjs tests/feedbackFilters.test.mjs
+      - name: Verify review navigation, feedback filters and manager teams
+        run: node --experimental-strip-types --test tests/scriptFlagNavigation.test.mjs tests/feedbackFilters.test.mjs tests/managerTeams.test.mjs
 
       - name: Build the app
         shell: bash

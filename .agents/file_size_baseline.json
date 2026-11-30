@@ -34,7 +34,7 @@
       "reason": "Over the limit when the check was introduced; split it when you next work on it."
     },
     "src/pages/Compliance/ContentScreenerPage.tsx": {
-      "max_lines": 1236,
+      "max_lines": 1235,
       "reason": "Over the limit when the check was introduced; split it when you next work on it."
     },
     "src/pages/Compliance/VideoComplianceScannerPage.tsx": {
@@ -66,7 +66,7 @@
       "reason": "Over the limit when the check was introduced; split it when you next work on it."
     },
     "src/pages/Submissions/NewSubmissionPage.tsx": {
-      "max_lines": 2293,
+      "max_lines": 2292,
       "reason": "Over the limit when the check was introduced; split it when you next work on it."
     },
     "src/pages/Submissions/ScriptChangesPage.tsx": {
@@ -74,7 +74,7 @@
       "reason": "Over the limit when the check was introduced; split it when you next work on it."
     },
     "src/pages/Submissions/SubmissionsListPage.tsx": {
-      "max_lines": 1557,
+      "max_lines": 1554,
       "reason": "Over the limit when the check was introduced; split it when you next work on it."
     },
     "src/types/submission.ts": {
@@ -256,7 +256,7 @@
       "kind": "jsx_return"
     },
     "src/pages/Configurations/UserRoleAssignment.tsx#UserRoleAssignment": {
-      "max_lines": 195,
+      "max_lines": 134,
       "kind": "jsx_return"
     },
     "src/pages/Configurations/Users.tsx#Users": {

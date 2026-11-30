@@ -75,6 +75,9 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 - `imageSlides` (export function) L5 - Main carousel slides first, followed by extra images; preserve the upload order within each kind.
 - `useImageSlideshow` (export function) L10
 
+## src/hooks/useManagerTeams.ts (42 lines) - use manager teams (hooks)
+- `useManagerTeams` (export function) L8
+
 ## src/hooks/useMessagingContext.ts (137 lines) - The brand, audience and platform names the pickers and "Applies to" lines use.
 - `nameOf` (const) L13
 - `useScopeOptions` (function) L16 - The brand, audience and platform names the pickers and "Applies to" lines use.
@@ -228,6 +231,9 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 ## src/hooks/useTextSuggestions.ts (50 lines) - use text suggestions (hooks)
 - `Draft` (type) L9
 - `useTextSuggestions` (export function) L10
+
+## src/hooks/useUserBrandAccess.ts (26 lines) - use user brand access (hooks)
+- `useUserBrandAccess` (export function) L6
 
 ## src/hooks/useUserTimezone.ts (7 lines) - use user timezone (hooks)
 - `useUserTimezone` (export function) L4

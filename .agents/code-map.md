@@ -10,7 +10,7 @@ to find the right file.
 | Folder map | Files | Size |
 | --- | --- | --- |
 | .agents/code-map/_root.md | 1 | 1 KB |
-| .agents/code-map/scripts.md | 6 | 1 KB |
+| .agents/code-map/scripts.md | 7 | 1 KB |
 | .agents/code-map/src.md | 2 | 1 KB |
 | .agents/code-map/src__components__AppShell.md | 14 | 4 KB |
 | .agents/code-map/src__components__common.md | 5 | 1 KB |
@@ -151,7 +151,7 @@ to find the right file.
 | .agents/code-map/src__components__ui.md | 24 | 6 KB |
 | .agents/code-map/src__components__video.md | 4 | 2 KB |
 | .agents/code-map/src__context.md | 1 | 2 KB |
-| .agents/code-map/src__hooks.md | 61 | 17 KB |
+| .agents/code-map/src__hooks.md | 63 | 17 KB |
 | .agents/code-map/src__lib__AuthContext.md | 1 | 1 KB |
 | .agents/code-map/src__lib__GlobalProgressContext.md | 1 | 1 KB |
 | .agents/code-map/src__lib__brandReviewRouting.md | 1 | 1 KB |
@@ -179,6 +179,7 @@ to find the right file.
 | .agents/code-map/src__lib__incompleteCheck.md | 1 | 1 KB |
 | .agents/code-map/src__lib__linkToken.md | 1 | 1 KB |
 | .agents/code-map/src__lib__locateOnPage.md | 1 | 1 KB |
+| .agents/code-map/src__lib__managerTeams.md | 1 | 1 KB |
 | .agents/code-map/src__lib__mediaFreshness.md | 1 | 1 KB |
 | .agents/code-map/src__lib__mergeSourceChecks.md | 1 | 1 KB |
 | .agents/code-map/src__lib__pendingCheckProgress.md | 1 | 1 KB |
@@ -232,8 +233,9 @@ to find the right file.
 | .agents/code-map/src__lib__wordDiff.md | 1 | 1 KB |
 | .agents/code-map/src__pages__Auth.md | 3 | 1 KB |
 | .agents/code-map/src__pages__Compliance.md | 4 | 7 KB |
-| .agents/code-map/src__pages__Configurations.md | 17 | 7 KB |
+| .agents/code-map/src__pages__Configurations.md | 18 | 7 KB |
 | .agents/code-map/src__pages__Configurations__aiStatus.md | 6 | 2 KB |
+| .agents/code-map/src__pages__Configurations__managerTeams.md | 5 | 1 KB |
 | .agents/code-map/src__pages__ContentCalendar.md | 7 | 3 KB |
 | .agents/code-map/src__pages__Dashboard.md | 1 | 1 KB |
 | .agents/code-map/src__pages__Delegations.md | 1 | 1 KB |
@@ -243,5 +245,5 @@ to find the right file.
 | .agents/code-map/src__pages__Scripts.md | 4 | 1 KB |
 | .agents/code-map/src__pages__SocialMedia.md | 1 | 1 KB |
 | .agents/code-map/src__pages__Submissions.md | 5 | 7 KB |
-| .agents/code-map/src__services.md | 23 | 8 KB |
-| .agents/code-map/src__types.md | 37 | 18 KB |
+| .agents/code-map/src__services.md | 24 | 8 KB |
+| .agents/code-map/src__types.md | 38 | 18 KB |

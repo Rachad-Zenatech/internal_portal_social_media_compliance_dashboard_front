@@ -17,3 +17,5 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 - `main` (def) L17
 
 ## scripts/verify_live_creator_review.py (73 lines) - verify live creator review
+
+## scripts/verify_manager_teams.py (97 lines) - Browser regression for manager teams, access previews and independent creators.
