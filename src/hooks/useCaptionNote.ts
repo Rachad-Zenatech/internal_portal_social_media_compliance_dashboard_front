@@ -13,9 +13,9 @@ export function useCaptionNote(submissionId: string, canComment: boolean, onSave
   const [open, setOpen] = useState(false);
   const { add } = useReviewComments(submissionId);
   useEffect(() => {
-    if (!canComment || !selectedRange || !contentRef.current) return;
+    if (!open || !canComment || !selectedRange || !contentRef.current) return;
     return holdDraftTextHighlight(contentRef.current, selectedRange);
-  }, [canComment, selectedRange]);
+  }, [open, canComment, selectedRange]);
   const captureSelection = () => {
     if (!canComment || open) return;
     const selection = window.getSelection();

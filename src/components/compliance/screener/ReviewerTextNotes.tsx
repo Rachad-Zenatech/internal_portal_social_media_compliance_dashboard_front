@@ -13,7 +13,7 @@ export default function ReviewerTextNotes({ submissionId, canComment, textOnly, 
     <div className="space-y-2">
       <div ref={note.contentRef} id={textOnly ? captionTextId(submissionId) : undefined}
         onMouseUp={note.captureSelection} onKeyUp={note.captureSelection}
-        onTouchEnd={note.captureSelection} onClick={note.onCaptionClick}>
+        onTouchEnd={note.captureSelection} onClickCapture={note.onCaptionClick}>
         {children}
       </div>
       {canComment && <Button type="button" variant="outline" size="sm" className="gap-1.5"

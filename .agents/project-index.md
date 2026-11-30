@@ -6,6 +6,7 @@ Scan this index first to locate the right file and description without loading s
 For function and route definitions with their line numbers, grep `.agents/code-map/` (listed in `.agents/code-map.md`).
 
 - scripts/verify_caption_comment_highlight.py (105 lines) - verify caption comment highlight
+- scripts/verify_caption_text_selection.py (79 lines) - verify caption text selection
 - scripts/verify_hosted_highlights.py (61 lines) - Verify that CloudFront serves this build's script-highlight assets after deployment.
 - src/App.tsx (205 lines) - app
 - src/components/AppShell/AiStatusBanner.tsx (108 lines) - ai status banner (components  app shell)
