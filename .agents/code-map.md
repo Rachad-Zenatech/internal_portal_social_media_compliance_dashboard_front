@@ -16,7 +16,7 @@ to find the right file.
 | .agents/code-map/src__components__common.md | 5 | 1 KB |
 | .agents/code-map/src__components__compliance.md | 6 | 3 KB |
 | .agents/code-map/src__components__compliance__context.md | 9 | 3 KB |
-| .agents/code-map/src__components__compliance__screener.md | 16 | 4 KB |
+| .agents/code-map/src__components__compliance__screener.md | 17 | 5 KB |
 | .agents/code-map/src__components__dashboard.md | 8 | 6 KB |
 | .agents/code-map/src__components__script.md | 27 | 13 KB |
 | .agents/code-map/src__components__scriptdoc.md | 24 | 11 KB |
@@ -187,6 +187,7 @@ to find the right file.
 | .agents/code-map/src__lib__rule18Presentation.md | 1 | 1 KB |
 | .agents/code-map/src__lib__ruleSetPolicy.md | 1 | 1 KB |
 | .agents/code-map/src__lib__sanitizeHtml.md | 1 | 1 KB |
+| .agents/code-map/src__lib__savedSuggestionDecorations.md | 1 | 1 KB |
 | .agents/code-map/src__lib__screenerApprovalQueue.md | 1 | 1 KB |
 | .agents/code-map/src__lib__screenerQueueLayout.md | 1 | 1 KB |
 | .agents/code-map/src__lib__screenerQueueOrder.md | 1 | 1 KB |
@@ -208,6 +209,7 @@ to find the right file.
 | .agents/code-map/src__lib__submissionSchedule.md | 1 | 1 KB |
 | .agents/code-map/src__lib__suggestingDecorations.md | 1 | 1 KB |
 | .agents/code-map/src__lib__suggestionAlternatives.md | 1 | 1 KB |
+| .agents/code-map/src__lib__suggestionDocumentStyles.md | 1 | 1 KB |
 | .agents/code-map/src__lib__suggestionOperations.md | 1 | 1 KB |
 | .agents/code-map/src__lib__textFragment.md | 1 | 1 KB |
 | .agents/code-map/src__lib__textSuggestionMarkup.md | 1 | 1 KB |

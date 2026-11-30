@@ -60,6 +60,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/components/compliance/screener/ReviewerPostText.tsx (28 lines) - reviewer post text (components compliance screener)
 - src/components/compliance/screener/ReviewerTextNotes.tsx (28 lines) - reviewer text notes (components compliance screener)
 - src/components/compliance/screener/ScriptReviewNotice.tsx (18 lines) - script review notice (components compliance screener)
+- src/components/compliance/screener/SuggestingTextEditor.tsx (58 lines) - suggesting text editor (components compliance screener)
 - src/components/dashboard/CreatorDashboard.tsx (447 lines) - creator dashboard (components dashboard)
 - src/components/dashboard/CreatorStats.tsx (96 lines) - creator stats (components dashboard)
 - src/components/dashboard/DashboardHeader.tsx (13 lines) - Page title with a one-line subtitle on the left and controls on the right (they wrap under the title on phones)
@@ -369,6 +370,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/lib/rule18Presentation.ts (27 lines) - Group evidence findings without changing the stored claims or their penalties.
 - src/lib/ruleSetPolicy.ts (30 lines) - Required rule sets follow the selected brand and target audience.
 - src/lib/sanitizeHtml.ts (59 lines) - Caption HTML sanitizer for the rich-text editor: keeps only the formatting the editor produces and drops everything else (scripts, event ...
+- src/lib/savedSuggestionDecorations.ts (83 lines) - saved suggestion decorations (lib)
 - src/lib/screenerApprovalQueue.ts (29 lines) - Approval alone leaves the post with its creator; only their scheduling confirmation moves it.
 - src/lib/screenerQueueLayout.ts (11 lines) - Keep the post and review controls visible on laptop-width screens.
 - src/lib/screenerQueueOrder.ts (22 lines) - Earliest deadlines first by default; missing dates always follow dated posts.
@@ -390,6 +392,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/lib/submissionSchedule.ts (26 lines) - An intended date alone does not mean the creator scheduled the post.
 - src/lib/suggestingDecorations.ts (24 lines) - One decoration pair for each actual editing operation, never one pair per word.
 - src/lib/suggestionAlternatives.ts (21 lines) - One visible proposal for a passage; comments let readers choose its alternatives.
+- src/lib/suggestionDocumentStyles.ts (3 lines) - Shared typography and whitespace for reading and editing the same post.
 - src/lib/suggestionOperations.ts (65 lines) - suggestion operations (lib)
 - src/lib/textFragment.ts (25 lines) - A link that opens a page scrolled to (and highlighting) a piece of its text: a URL text fragment, `#:~:text=start,end`.
 - src/lib/textSuggestionMarkup.ts (30 lines) - Render one alternative per overlapping passage; selecting its comment switches the redline.
