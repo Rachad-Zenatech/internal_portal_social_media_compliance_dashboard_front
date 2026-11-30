@@ -153,21 +153,19 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 - `useLinkToken` (export function) L41 - The link token, re-rendering when it changes (e.g.
 - `withLinkToken` (export function) L52 - A media URL with the link token added, for <img>, <video> and similar.
 
-## src/lib/locateOnPage.ts (170 lines) - Find wording anywhere on the page, scroll to it and flash it: the "Read in context" jump for screens without a script viewer of their own.
-- `LOCATE_SKIP_ATTR` (export const) L11 - Wording inside an element with this attribute (the finding cards themselves) is never a match.
-- `HighlightRegistry` (type) L13
-- `registry` (const) L14
-- `norm` (const) L21 - Lowercase, plain quotes and dashes, single spaces: so the AI's quote matches what's on screen.
-- `collapse` (function) L29 - Text with whitespace runs collapsed, and where each kept character came from.
-- `cleanTerm` (const) L49
-- `shown` (const) L51
-- `skipped` (const) L53
-- `Hit` (type) L56
-- `textHits` (function) L58
-- `locateInElement` (export function) L98 - Highlight quoted wording within a specific text area until the returned cleanup runs.
-- `fieldHits` (function) L106
-- `flashRange` (function) L127
-- `locateOnPage` (export function) L152 - Go to the wording on the page (the next place it appears each time).
+## src/lib/locateOnPage.ts (150 lines) - Find wording anywhere on the page, scroll to it and keep it highlighted: the "Read in context" jump for screens without a script viewer o...
+- `LOCATE_SKIP_ATTR` (export const) L9 - Wording inside an element with this attribute (the finding cards themselves) is never a match.
+- `norm` (const) L15 - Lowercase, plain quotes and dashes, single spaces: so the AI's quote matches what's on screen.
+- `collapse` (function) L23 - Text with whitespace runs collapsed, and where each kept character came from.
+- `cleanTerm` (const) L43
+- `shown` (const) L45
+- `skipped` (const) L47
+- `Hit` (type) L50
+- `textHits` (function) L52
+- `locateInElement` (export function) L92 - Highlight quoted wording within a specific text area until the returned cleanup runs.
+- `fieldHits` (function) L100
+- `flashRange` (function) L121
+- `locateOnPage` (export function) L130 - Go to the wording on the page (the next place it appears each time).
 
 ## src/lib/mediaFreshness.ts (26 lines) - Supporting documents and extraction updates do not replace the post's media.
 - `mediaKey` (export function) L4 - Supporting documents and extraction updates do not replace the post's media.

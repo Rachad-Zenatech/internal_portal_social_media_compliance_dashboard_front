@@ -1,20 +1,14 @@
 /**
- * Find wording anywhere on the page, scroll to it and flash it: the "Read in context" jump for screens without a
+ * Find wording anywhere on the page, scroll to it and keep it highlighted: the "Read in context" jump for screens without a
  * script viewer of their own. Each call for the same wording goes to the next place it appears.
  */
 
 import { holdTextHighlight } from "@/lib/selectedTextHighlight";
 
-const FLASH_NAME = "page-locate-flash";
-const FLASH_COLOR = "#fb923c";
 /** Wording inside an element with this attribute (the finding cards themselves) is never a match. */
 export const LOCATE_SKIP_ATTR = "data-locate-skip";
 
-type HighlightRegistry = { set: (name: string, h: unknown) => void; delete: (name: string) => void };
-const registry = (): HighlightRegistry | null =>
-  (globalThis as unknown as { CSS?: { highlights?: HighlightRegistry } }).CSS?.highlights ?? null;
-
-let flashTimer: number | undefined;
+let clearLocatedHighlight: (() => void) | undefined;
 const visits = new Map<string, number>();
 
 /** Lowercase, plain quotes and dashes, single spaces: so the AI's quote matches what's on screen. */
@@ -125,23 +119,7 @@ function fieldHits(needle: string): Hit[] {
 }
 
 function flashRange(r: Range) {
-  const el = r.startContainer instanceof Element ? r.startContainer : r.startContainer.parentElement;
-  el?.scrollIntoView({ behavior: "smooth", block: "center" });
-  const reg = registry();
-  if (reg) {
-    if (!document.getElementById(FLASH_NAME)) {
-      const style = document.createElement("style");
-      style.id = FLASH_NAME;
-      style.textContent = `::highlight(${FLASH_NAME}){background-color:${FLASH_COLOR}99;color:inherit;}`;
-      document.head.appendChild(style);
-    }
-    const Ctor = (globalThis as unknown as { Highlight: new (...r: Range[]) => unknown }).Highlight;
-    reg.set(FLASH_NAME, new Ctor(r));
-    window.clearTimeout(flashTimer);
-    flashTimer = window.setTimeout(() => reg.delete(FLASH_NAME), 1800);
-  } else {
-    el?.animate?.([{ backgroundColor: "rgba(251, 146, 60, 0.5)" }, { backgroundColor: "transparent" }], { duration: 1800 });
-  }
+  clearLocatedHighlight = holdTextHighlight(r);
 }
 
 /**
@@ -162,6 +140,8 @@ export function locateOnPage(term: string, skip?: Element | null): boolean {
     if (!hits.length) continue;
     const n = visits.get(full) ?? 0;
     visits.set(full, n + 1);
+    clearLocatedHighlight?.();
+    clearLocatedHighlight = undefined;
     hits[n % hits.length].flash();
     return true;
   }

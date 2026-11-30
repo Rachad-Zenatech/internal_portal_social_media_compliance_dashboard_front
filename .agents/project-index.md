@@ -335,7 +335,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/lib/imageProvenance.ts (14 lines) - image provenance (lib)
 - src/lib/incompleteCheck.ts (29 lines) - Read explicit diagnostics, with conservative explanations for previously saved checks.
 - src/lib/linkToken.ts (55 lines) - The current link token, if signed in.
-- src/lib/locateOnPage.ts (170 lines) - Find wording anywhere on the page, scroll to it and flash it: the "Read in context" jump for screens without a script viewer of their own.
+- src/lib/locateOnPage.ts (150 lines) - Find wording anywhere on the page, scroll to it and keep it highlighted: the "Read in context" jump for screens without a script viewer o...
 - src/lib/mediaFreshness.ts (26 lines) - Supporting documents and extraction updates do not replace the post's media.
 - src/lib/mergeSourceChecks.ts (66 lines) - Normalize known aliases without conflating different pages or meaningful query parameters.
 - src/lib/pendingCheckProgress.ts (21 lines) - Saved pending counts describe the earlier check; current file states describe the work still running.
