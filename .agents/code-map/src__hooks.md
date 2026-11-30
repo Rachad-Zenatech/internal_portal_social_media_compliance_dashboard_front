@@ -25,8 +25,8 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 ## src/hooks/useCalendarSend.ts (16 lines) - Keep it open, so the panel shows it as scheduled rather than jumping to the next one.
 - `useCalendarSend` (export function) L7
 
-## src/hooks/useCaptionCommentSelection.ts (29 lines) - Keep caption highlights tied to comment selection, including outside-click and unmount cleanup.
-- `useCaptionCommentSelection` (export function) L7 - Keep caption highlights tied to comment selection, including outside-click and unmount cleanup.
+## src/hooks/useCaptionCommentSelection.ts (21 lines) - Keep caption highlights tied to comment selection, persisting until another comment is selected or the view closes.
+- `useCaptionCommentSelection` (export function) L7 - Keep caption highlights tied to comment selection, persisting until another comment is selected or the view closes.
 
 ## src/hooks/useCaptionEdit.ts (41 lines) - Keep unsaved wording isolated while other reviewers' saved edits refresh in the background.
 - `useCaptionEdit` (export function) L8 - Keep unsaved wording isolated while other reviewers' saved edits refresh in the background.
