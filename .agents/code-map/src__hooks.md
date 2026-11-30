@@ -43,6 +43,9 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 ## src/hooks/useCreatorReviewUpdates.ts (12 lines) - use creator review updates (hooks)
 - `useCreatorReviewUpdates` (export function) L6
 
+## src/hooks/useCreatorTextSuggestionSync.ts (15 lines) - use creator text suggestion sync (hooks)
+- `useCreatorTextSuggestionSync` (export function) L3
+
 ## src/hooks/useDashboardSummary.ts (16 lines) - Returning from a workflow action must show its activity; polling catches other sessions too.
 - `useDashboardSummary` (export function) L5 - Returning from a workflow action must show its activity; polling catches other sessions too.
 

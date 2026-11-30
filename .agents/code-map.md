@@ -149,7 +149,7 @@ to find the right file.
 | .agents/code-map/src__components__ui.md | 24 | 6 KB |
 | .agents/code-map/src__components__video.md | 4 | 2 KB |
 | .agents/code-map/src__context.md | 1 | 2 KB |
-| .agents/code-map/src__hooks.md | 58 | 16 KB |
+| .agents/code-map/src__hooks.md | 59 | 17 KB |
 | .agents/code-map/src__lib__AuthContext.md | 1 | 1 KB |
 | .agents/code-map/src__lib__GlobalProgressContext.md | 1 | 1 KB |
 | .agents/code-map/src__lib__captionChanges.md | 1 | 1 KB |
