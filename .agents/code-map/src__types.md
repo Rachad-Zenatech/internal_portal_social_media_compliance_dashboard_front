@@ -85,6 +85,9 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 - `BrandVoiceInput` (export interface) L125 - What can be edited by hand.
 - `BrandVoice` (export interface) L136 - A brand's voice, read from its brand manual (PDF) or written by hand.
 
+## src/types/flagOutcome.ts (11 lines) - flag outcome (types)
+- `FlagOutcome` (export interface) L1
+
 ## src/types/flagReview.ts (45 lines) - A reviewer's dismissal of an automated compliance flag on one version.
 - `FlagDismissReason` (export type) L1
 - `FlagReview` (export interface) L4 - A reviewer's dismissal of an automated compliance flag on one version.
@@ -92,7 +95,7 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 - `FlagVerdict` (export interface) L24 - A reviewer's call on a flag, kept as an example for the check: it was right, or a false alarm.
 - `RuleFlagStats` (export interface) L37 - Per rule: how many submitted versions it flagged and how many of those flags reviewers dismissed.
 
-## src/types/imageProvenance.ts (14 lines) - Saved answer to the post's required AI-image disclosure question.
+## src/types/imageProvenance.ts (16 lines) - Saved answer to the post's required AI-image disclosure question.
 - `ImageProvenance` (export interface) L2 - Saved answer to the post's required AI-image disclosure question.
 
 ## src/types/performance.ts (124 lines) - Post performance: how live posts are doing on each platform, and whether the reaction is still positive.

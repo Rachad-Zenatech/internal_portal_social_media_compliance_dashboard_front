@@ -121,7 +121,8 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/components/scriptdoc/scriptNoteMarks.ts (163 lines) - What an editor's plugins read when they draw: always the latest notes, without rebuilding the editor.
 - src/components/submissions/AnalysisRunControls.tsx (29 lines) - Consistent run and stop actions for the post's analysis panels.
 - src/components/submissions/ApprovalActions.tsx (146 lines) - The submission fields these actions need (a full Submission or a Content Portal summary).
-- src/components/submissions/ApprovedPostChecks.tsx (16 lines) - approved post checks (components submissions)
+- src/components/submissions/ApprovedCreatorPost.tsx (38 lines) - A clean approval permits scheduling, not changes to the approved content.
+- src/components/submissions/ApprovedPostChecks.tsx (11 lines) - approved post checks (components submissions)
 - src/components/submissions/ApprovedPostPublishing.tsx (21 lines) - approved post publishing (components submissions)
 - src/components/submissions/ApprovedPublishActions.tsx (58 lines) - Confirm the creator's final timing before leaving an approved post to publish.
 - src/components/submissions/CanvaImportDialog.tsx (246 lines) - Which content types a design can be the main file of (mirrors the server's allowed file types).
@@ -142,6 +143,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/components/submissions/ContextReferenceDetails.tsx (33 lines) - context reference details (components submissions)
 - src/components/submissions/ContextReportView.tsx (57 lines) - context report view (components submissions)
 - src/components/submissions/ConversationMedia.tsx (129 lines) - The post's image with each comment's area marked, and thumbnails (with their open-comment counts) for a carousel.
+- src/components/submissions/CreatorFlagOutcomes.tsx (50 lines) - creator flag outcomes (components submissions)
 - src/components/submissions/DelegateReview.tsx (157 lines) - delegate review (components submissions)
 - src/components/submissions/DeleteDraftDialog.tsx (96 lines) - delete draft dialog (components submissions)
 - src/components/submissions/DuplicateNotice.tsx (104 lines) - Each dropdown: what both posts share, and what only this post adds.
@@ -153,15 +155,16 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/components/submissions/FlaggedVideo.tsx (44 lines) - Video frame with the compliance checker’s yellow finding boxes.
 - src/components/submissions/FormFields.tsx (160 lines) - Select-style box that holds removable chips; options open in a popover.
 - src/components/submissions/FormattedCaptionPreview.tsx (15 lines) - Preserve editor paragraphs, emphasis and links without treating HTML source wrapping as line breaks.
-- src/components/submissions/GroupedComplianceFindings.tsx (37 lines) - grouped compliance findings (components submissions)
+- src/components/submissions/GroupedComplianceFindings.tsx (46 lines) - grouped compliance findings (components submissions)
 - src/components/submissions/HashtagPicker.tsx (88 lines) - hashtag picker (components submissions)
 - src/components/submissions/ImageAnnotator.tsx (261 lines) - A box drawn on the image, as fractions (0 to 1) of its width and height.
-- src/components/submissions/ImagePersonField.tsx (141 lines) - image person field (components submissions)
+- src/components/submissions/ImagePersonField.tsx (216 lines) - image person field (components submissions)
 - src/components/submissions/ImageProvenanceField.tsx (35 lines) - image provenance field (components submissions)
+- src/components/submissions/IncomingTextComparison.tsx (25 lines) - incoming text comparison (components submissions)
 - src/components/submissions/LegacyApprovedSuggestions.tsx (16 lines) - legacy approved suggestions (components submissions)
 - src/components/submissions/ManuallyCheckedClaims.tsx (39 lines) - manually checked claims (components submissions)
 - src/components/submissions/MarkedUpImageSlideshow.tsx (89 lines) - marked up image slideshow (components submissions)
-- src/components/submissions/MediaDeclarationFields.tsx (36 lines) - Image/person and mixed-video declarations share the media details area.
+- src/components/submissions/MediaDeclarationFields.tsx (115 lines) - Image/person and mixed-video declarations share the media details area.
 - src/components/submissions/MediaFindingOverlay.tsx (84 lines) - Only measured regions are shown; never place a finding in an arbitrary area.
 - src/components/submissions/MoodVisuals.tsx (46 lines) - Mentions per day over the window, as a tiny line.
 - src/components/submissions/PanelComposer.tsx (85 lines) - The comment box under the comments: write a note, file it under a category (reviewers), pin it to a moment, reply.
@@ -215,8 +218,9 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/components/submissions/SourceTrustBar.tsx (50 lines) - source trust bar (components submissions)
 - src/components/submissions/StageTabs.tsx (48 lines) - The row of status pills above a list, each with its count; click the chosen one again to clear it.
 - src/components/submissions/StaleComplianceNotice.tsx (8 lines) - stale compliance notice (components submissions)
+- src/components/submissions/SubmissionPageHeader.tsx (15 lines) - submission page header (components submissions)
 - src/components/submissions/SubmissionReviewStatus.tsx (23 lines) - Keep the suggestion countdown on the creator's current post page.
-- src/components/submissions/SubmissionReviewUpdates.tsx (30 lines) - submission review updates (components submissions)
+- src/components/submissions/SubmissionReviewUpdates.tsx (41 lines) - submission review updates (components submissions)
 - src/components/submissions/SubmissionSection.tsx (17 lines) - submission section (components submissions)
 - src/components/submissions/SubmissionSendActions.tsx (62 lines) - submission send actions (components submissions)
 - src/components/submissions/SubmissionStartAnotherButton.tsx (12 lines) - submission start another button (components submissions)
@@ -280,6 +284,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/hooks/useDocumentScriptChecks.ts (49 lines) - use document script checks (hooks)
 - src/hooks/useEmailTimezone.ts (19 lines) - Refresh on app entry and focus so travel or a device time-zone change is picked up.
 - src/hooks/useFinalPublishDate.ts (28 lines) - Keep the creator's final timing separate from the approved, intended date.
+- src/hooks/useFlagOutcomes.ts (12 lines) - use flag outcomes (hooks)
 - src/hooks/useHashtagLibrary.ts (14 lines) - The hashtag library for a post's brand, audience, region, platforms and rule sets.
 - src/hooks/useImageSlideshow.ts (22 lines) - Main carousel slides first, followed by extra images; preserve the upload order within each kind.
 - src/hooks/useMessagingContext.ts (137 lines) - The brand, audience and platform names the pickers and "Applies to" lines use.
@@ -292,7 +297,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/hooks/usePostTextReview.ts (58 lines) - use post text review (hooks)
 - src/hooks/usePostTypeChange.ts (53 lines) - Remove saved attachments before switching to another post type.
 - src/hooks/usePublicMood.ts (166 lines) - This GET runs analysis; focus, mount, invalidation and edits must never invoke it.
-- src/hooks/useReview.ts (209 lines) - The comment being replied to, per post.
+- src/hooks/useReview.ts (210 lines) - The comment being replied to, per post.
 - src/hooks/useReviewRichTextEditor.ts (44 lines) - Seed once without emitting a change; typing never replaces the DOM or resets the caret.
 - src/hooks/useReviewSendScore.ts (16 lines) - Share the creator-request cache so sending updates immediately after a request is saved.
 - src/hooks/useReviewerComplianceCheck.ts (28 lines) - Share the request state between reviewer text and compliance actions.
@@ -331,7 +336,8 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/lib/contextFeedback.ts (49 lines) - context feedback (lib)
 - src/lib/contextSourceFacts.ts (37 lines) - Read the actual compliance source comparisons, including the newsroom, without inventing new checks.
 - src/lib/creatorFeedbackFilters.ts (25 lines) - Feedback filters describe whose turn it is without changing stored post or script statuses.
-- src/lib/creatorReviewUpdates.ts (22 lines) - Compare each platform's submitted text with the final incoming revision, retaining attribution.
+- src/lib/creatorPostAccess.ts (5 lines) - A creator's saved edit permission never overrides a locked workflow status.
+- src/lib/creatorReviewUpdates.ts (26 lines) - Compare each platform's submitted text with the final incoming revision, retaining attribution.
 - src/lib/desktopNotification.ts (39 lines) - A desktop (Windows) notification, when the user allowed them.
 - src/lib/draftTextHighlight.ts (51 lines) - Keep the exact selected occurrence visible while the comment field has focus.
 - src/lib/findingCopy.ts (41 lines) - Simplify saved boilerplate without changing the evidence, decision or confidence.
@@ -441,7 +447,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/pages/Scripts/ScriptReviewPage.tsx (26 lines) - script review page (pages  scripts)
 - src/pages/Scripts/ScriptReviewScriptPage.tsx (55 lines) - script review script page (pages  scripts)
 - src/pages/SocialMedia/SocialMediaPage.tsx (832 lines) - social media page (pages  social media)
-- src/pages/Submissions/NewSubmissionPage.tsx (2314 lines) - new submission page (pages  submissions)
+- src/pages/Submissions/NewSubmissionPage.tsx (2308 lines) - new submission page (pages  submissions)
 - src/pages/Submissions/PostRedirect.tsx (16 lines) - post redirect (pages  submissions)
 - src/pages/Submissions/ScriptChangesPage.tsx (557 lines) - script changes page (pages  submissions)
 - src/pages/Submissions/SubmissionsLayout.tsx (11 lines) - One content area: the portal and the new-submission form.
@@ -456,6 +462,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/services/documentScriptChecks.ts (31 lines) - Share in-flight work and re-read saved inputs before spending credits.
 - src/services/emailTimezoneService.ts (28 lines) - Browser detection seeds a new account; the API preserves a manual preference.
 - src/services/errorReporting.ts (75 lines) - error reporting (services)
+- src/services/flagOutcomeService.ts (7 lines) - flag outcome service (services)
 - src/services/helper.ts (56 lines) - Raw `detail` from the response: a string, an object such as `{ message, missing }`, or FastAPI's validation list.
 - src/services/oauthService.ts (165 lines) - oauth service (services)
 - src/services/pendingCheckPolling.ts (33 lines) - One status request at a time; late responses cannot update a closed or superseded check.
@@ -478,8 +485,9 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/types/checkAttempt.ts (16 lines) - One model attempt, including its optional document-reading progress.
 - src/types/checkDiagnostics.ts (6 lines) - check diagnostics (types)
 - src/types/context.ts (152 lines) - Kinds of Messaging Context the content analysis is given.
+- src/types/flagOutcome.ts (11 lines) - flag outcome (types)
 - src/types/flagReview.ts (45 lines) - A reviewer's dismissal of an automated compliance flag on one version.
-- src/types/imageProvenance.ts (14 lines) - Saved answer to the post's required AI-image disclosure question.
+- src/types/imageProvenance.ts (16 lines) - Saved answer to the post's required AI-image disclosure question.
 - src/types/performance.ts (124 lines) - Post performance: how live posts are doing on each platform, and whether the reaction is still positive.
 - src/types/postApprovalSuggestions.ts (12 lines) - post approval suggestions (types)
 - src/types/postTextReview.ts (28 lines) - post text review (types)
