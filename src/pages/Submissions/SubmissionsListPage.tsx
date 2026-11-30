@@ -383,7 +383,7 @@ function statusLine(s: SubmissionSummary): { text: string; tone: string } {
     return { text: `Waiting on reviewer · sent ${format(new Date(s.submitted_at ?? s.updated_at), "MMM d")}`, tone: muted };
   }
   if (stage === "SCHEDULED") return { text: `Scheduled · goes out ${friendlyDate(s.publish_at!)}`, tone: muted };
-  if (approvedForFinalEdits(s)) return { text: s.status === "IN_REVIEW" ? "Approved - Suggestions are still open" : "Approved - Review suggestions, then publish", tone: muted };
+  if (approvedForFinalEdits(s)) return { text: s.status === "IN_REVIEW" ? "Suggestions are still open" : "Feedback complete - suggestions are optional", tone: muted };
   if (stage === "APPROVED")
     return { text: s.publish_at ? `Approved \u00b7 planned for ${friendlyDate(s.publish_at)}` : "Approved", tone: muted };
   return { text: STAGES[stage]?.label ?? s.status, tone: muted };
@@ -739,13 +739,13 @@ function ReviewCard({
   } else if (summary.status === "APPROVED" && (mine || summary.can_manage_approval)) {
     footerTitle = stage === "SCHEDULED" ? "Scheduled" : "Approved";
     footerNote = stage === "SCHEDULED" ? `Your post is scheduled for ${friendlyDate(summary.publish_at!)}. View it on the calendar below.` : mine
-      ? "Your post is approved! You can now publish it directly to your channels or view it on the calendar."
+      ? "The feedback window is complete. Review any suggestions and publish when ready."
       : "It's on the content calendar. Reschedule it or reopen it if something changes.";
     actions = mine ? null : <ApprovalActions target={sub ?? summary} buttonClassName="h-9 text-xs font-semibold gap-1.5" />;
   } else if (summary.status === "IN_REVIEW") {
     footerTitle = "In review";
     footerNote = sub?.approver_names?.length
-      ? `Waiting for a reviewer. Final approval: ${sub.approver_names.join(", ")}.`
+      ? `Waiting for feedback from: ${sub.approver_names.join(", ")}.`
       : mine
       ? "Waiting for a reviewer. You'll be notified when it's decided."
       : "Waiting for a reviewer.";
@@ -1167,7 +1167,7 @@ export default function SubmissionsListPage() {
           <h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-[28px]">{scope === "all" ? "All posts" : "My posts"}</h1>
           <p className="mt-1 text-sm text-muted-foreground">
             {isReviewer
-              ? "Review submitted content, run compliance checks, and manage approvals."
+              ? "Read submitted content and leave suggestions before the feedback deadline."
               : scope === "all"
               ? "Everyone's posts on your brands, with what needs action first."
               : "Everything you've made, and how far each post has got."}

@@ -184,7 +184,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/components/submissions/ReviewCommentsPanel.tsx (167 lines) - What other pages import from here.
 - src/components/submissions/ReviewConversation.tsx (114 lines) - Sent back: the creator can reply.
 - src/components/submissions/ReviewDecisionBar.tsx (38 lines) - review decision bar (components submissions)
-- src/components/submissions/ReviewDecisionPanel.tsx (353 lines) - The submission fields the review controls need (works for a full Submission or a queue item).
+- src/components/submissions/ReviewDecisionPanel.tsx (83 lines) - False when final approval is with someone else (see approver_names).
 - src/components/submissions/ReviewGlance.tsx (58 lines) - The one thing to know at a glance: a score, a verdict, a count.
 - src/components/submissions/ReviewerFindingDetails.tsx (36 lines) - Reviewers and creators read the same saved evidence and explanation.
 - src/components/submissions/ReviewerImageViewer.tsx (55 lines) - Reviewer image with comment annotations and an unobstructed full-size view.
@@ -211,7 +211,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/components/submissions/SourceTrustBar.tsx (50 lines) - source trust bar (components submissions)
 - src/components/submissions/StageTabs.tsx (48 lines) - The row of status pills above a list, each with its count; click the chosen one again to clear it.
 - src/components/submissions/StaleComplianceNotice.tsx (8 lines) - stale compliance notice (components submissions)
-- src/components/submissions/SubmissionReviewStatus.tsx (24 lines) - Keep the suggestion countdown on the creator's current post page.
+- src/components/submissions/SubmissionReviewStatus.tsx (23 lines) - Keep the suggestion countdown on the creator's current post page.
 - src/components/submissions/SubmissionReviewUpdates.tsx (30 lines) - submission review updates (components submissions)
 - src/components/submissions/SubmissionSection.tsx (17 lines) - submission section (components submissions)
 - src/components/submissions/SubmissionSendActions.tsx (62 lines) - submission send actions (components submissions)
@@ -338,7 +338,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/lib/mediaFreshness.ts (26 lines) - Supporting documents and extraction updates do not replace the post's media.
 - src/lib/mergeSourceChecks.ts (66 lines) - Normalize known aliases without conflating different pages or meaningful query parameters.
 - src/lib/pendingCheckProgress.ts (21 lines) - Saved pending counts describe the earlier check; current file states describe the work still running.
-- src/lib/postApprovalSuggestions.ts (26 lines) - post approval suggestions (lib)
+- src/lib/postApprovalSuggestions.ts (25 lines) - post approval suggestions (lib)
 - src/lib/postContentTypes.ts (115 lines) - Static presentation config (allowed values themselves come from the API)
 - src/lib/postSignals.ts (39 lines) - Cashtags, hashtags and @mentions in a caption, read live as the writer types.
 - src/lib/postSteps.ts (107 lines) - post steps (lib)

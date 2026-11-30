@@ -44,7 +44,7 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
     - `replaceMain` (fn) L738 - Swap the main file for a new one (the revision workspace's "Replace video").
     - `onCanvaImported` (fn) L762
     - `reimportCanva` (fn) L770 - Bring in the linked design's latest revision; after changes were requested, optionally resubmit too.
-    - `atApprovalTime` (fn) L796 - Need approval by": the picked day at the chosen time, never after the publish time.
+    - `atApprovalTime` (fn) L796 - Feedback deadline": the picked day at the chosen time, never after the publish time.
     - `pickApproval` (fn) L797
     - `isMissing` (fn) L824
     - `errorFor` (fn) L826

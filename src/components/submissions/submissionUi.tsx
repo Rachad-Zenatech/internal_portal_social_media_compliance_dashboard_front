@@ -216,8 +216,8 @@ export function authedFileUrl(url: string) {
 const STATUS_STYLES: Record<string, { label: string; className: string }> = {
   DRAFT: { label: "Draft", className: "bg-muted text-foreground border-border" },
   IN_REVIEW: { label: "In review", className: "bg-blue-500/10 text-blue-700 dark:text-blue-300 border-blue-500/30" },
-  CHANGES_REQUESTED: { label: "Changes requested", className: "bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/30" },
-  APPROVED: { label: "Approved", className: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/30" },
+  CHANGES_REQUESTED: { label: "Ready to publish", className: "bg-amber-500/10 text-amber-700 dark:text-amber-300 border-amber-500/30" },
+  APPROVED: { label: "Publishing ready", className: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/30" },
   REJECTED: { label: "Rejected", className: "bg-red-500/10 text-red-700 dark:text-red-300 border-red-500/30" },
 };
 

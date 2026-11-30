@@ -12,7 +12,7 @@ export function usePostApprovalSuggestions(post: SuggestionPost | null | undefin
     const timer = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(timer);
   }, [running]);
-  return { ...state, canComment: state.canComment || (mayCommentInReview && post?.status === "IN_REVIEW" && !state.pending) };
+  return { ...state, canComment: state.canComment || (mayCommentInReview && state.reviewing && state.open) };
 }
 
 export function useApprovedPostAccess(submissionId?: string | null) {

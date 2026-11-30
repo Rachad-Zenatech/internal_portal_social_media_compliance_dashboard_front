@@ -152,7 +152,7 @@ const CHAR_LIMITS: Partial<Record<string, number>> = {
 
 type SaveState = "idle" | "dirty" | "saving" | "saved" | "error";
 
-/** "Need approval by" falls at this time of day unless the creator picks another. */
+/** "Feedback deadline" falls at this time of day unless the creator picks another. */
 const DEFAULT_APPROVAL_TIME = "17:00";
 
 /** Every half hour of the day as "HH:mm", plus the current value if it's off the half hour (an older draft). */
@@ -792,7 +792,7 @@ export default function NewSubmissionPage() {
     }
   };
 
-  // "Need approval by": the picked day at the chosen time, never after the publish time.
+  // "Feedback deadline": the picked day at the chosen time, never after the publish time.
   const atApprovalTime = (d: Date) => withTime(d, approvalBy ? format(approvalBy, "HH:mm") : approvalTime);
   const pickApproval = (d: Date | undefined) => {
     setApprovalBy(d && publishDate && d > publishDate ? new Date(publishDate) : d);
@@ -987,7 +987,7 @@ export default function NewSubmissionPage() {
     if (!publishAfterChanges && !missingNow.length && approvalBy && publishDate && approvalBy > publishDate) {
       setServerMissing(["approval_needed_by"]);
       setShowErrors(true);
-      toast.error("The \"need approval by\" date has to be on or before the publish date.");
+      toast.error("The \"feedback deadline\" date has to be on or before the publish date.");
       return;
     }
     if (missingNow.length) {
@@ -1231,7 +1231,7 @@ export default function NewSubmissionPage() {
     <div className="w-full max-w-[1440px] mx-auto space-y-4 sm:space-y-5 pb-6 animate-in fade-in duration-300 min-[112.5rem]:max-w-[1800px]">
       <DashboardHeader
         title={referenceCode ? "Edit Submission" : "New Submission"}
-        subtitle={referenceCode ? `${referenceCode} · Create a new content submission for compliance review and approval.` : "Create a new content submission for compliance review and approval."}
+        subtitle={referenceCode ? `${referenceCode} · Create a new content submission for feedback and optional suggestions.` : "Create a new content submission for feedback and optional suggestions."}
         actions={submissionId ? <SubmissionStartAnotherButton /> : undefined}
       />
 
@@ -1270,7 +1270,7 @@ export default function NewSubmissionPage() {
           submissionId={submissionId} caption={caption}
           files={files}
           canReply={status === "CHANGES_REQUESTED"}
-          emptyText="No reviewer comments on this post."
+          emptyText="No suggestions were left. You can continue to publishing without changes."
           header={
             status === "APPROVED" ? (
               <div>
@@ -1282,7 +1282,7 @@ export default function NewSubmissionPage() {
                 </p>
               </div>
             ) : (
-              publishAfterChanges ? <div><h2 className="text-base font-bold">Approved! Check the suggestions</h2>{sentBack?.decision_notes && <p className="text-sm text-muted-foreground">{sentBack.decision_notes}</p>}</div> : <SentBackHeader reviewer={sentBack?.decided_by_name} note={sentBack?.decision_notes} dueAt={dueAt} />
+              publishAfterChanges ? <div><h2 className="text-base font-bold">Feedback complete: suggestions are optional</h2>{sentBack?.decision_notes && <p className="text-sm text-muted-foreground">{sentBack.decision_notes}</p>}</div> : <SentBackHeader reviewer={sentBack?.decided_by_name} note={sentBack?.decision_notes} dueAt={dueAt} />
             )
           }
         />
@@ -1504,7 +1504,7 @@ export default function NewSubmissionPage() {
                       </Popover>
                     </Field>
                     <Field
-                      label="Need approval by"
+                      label="Feedback deadline"
                       required
                       error={errorFor(
                         "approval_needed_by",
@@ -2263,7 +2263,7 @@ export default function NewSubmissionPage() {
               <SummaryRow icon={CalendarDays} label="Intended Publish Date">
                 {publishDate ? format(publishDate, "MMM d, yyyy") : <span className="text-muted-foreground">—</span>}
               </SummaryRow>
-              <SummaryRow icon={CalendarCheck} label="Need approval by">
+              <SummaryRow icon={CalendarCheck} label="Feedback deadline">
                 {approvalBy ? format(approvalBy, "MMM d, h:mm a") : <span className="text-muted-foreground">—</span>}
               </SummaryRow>
               <SummaryRow icon={Globe2} label="Market Sentiment">

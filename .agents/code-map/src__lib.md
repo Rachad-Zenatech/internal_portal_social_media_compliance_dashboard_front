@@ -185,10 +185,10 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 - `finished` (const) L3
 - `pendingCheckProgress` (export function) L6 - Saved pending counts describe the earlier check; current file states describe the work still running.
 
-## src/lib/postApprovalSuggestions.ts (26 lines) - post approval suggestions (lib)
+## src/lib/postApprovalSuggestions.ts (25 lines) - post approval suggestions (lib)
 - `SuggestionPost` (export type) L3
 - `postSuggestionState` (export function) L5
-- `suggestionTimeLabel` (export function) L18
+- `suggestionTimeLabel` (export function) L17
 
 ## src/lib/postContentTypes.ts (115 lines) - Static presentation config (allowed values themselves come from the API)
 - `CONTENT_TYPES` (export const) L5 - Static presentation config (allowed values themselves come from the API)
