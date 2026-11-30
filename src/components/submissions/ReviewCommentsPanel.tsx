@@ -1,4 +1,7 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { clearSuggestionFocus } from "@/hooks/useSuggestionNavigation";
+import SuggestionComments from "./SuggestionComments";
+import { useTextSuggestions } from "@/hooks/useTextSuggestions";
+import { type ComponentProps, useEffect, useMemo, useRef, useState } from "react";
 import { Loader2, MessageSquare } from "lucide-react";
 
 import { CommentItem } from "@/components/submissions/CommentCard";
@@ -35,7 +38,7 @@ function groupThreads(comments: ReviewComment[]) {
  * Saved review comments: what the reviewer wants changed and the creator's replies, kept per version.
  * The creator marks them resolved as they fix things.
  */
-export default function ReviewCommentsPanel({
+function RegularReviewCommentsPanel({
   submissionId,
   canComment,
   currentTime,
@@ -118,7 +121,7 @@ export default function ReviewCommentsPanel({
       canResolve={canComment}
       highlighted={flashId === c.id}
       onSeek={onSeek}
-      onShowRegion={onShowRegion}
+      onShowRegion={comment => { clearSuggestionFocus(submissionId); onShowRegion?.(comment); }}
       onResolve={(resolved) => resolve.mutate({ id: c.id, resolved })}
       onDelete={() => remove.mutate(c.id)}
       onReply={canComment ? () => replyToComment(c) : undefined}
@@ -163,4 +166,14 @@ export default function ReviewCommentsPanel({
       {canComment && showComposer && <PanelComposer submissionId={submissionId} currentTime={currentTime} placeholder={placeholder} />}
     </div>
   );
+}
+
+
+export default function ReviewCommentsPanel(props: ComponentProps<typeof RegularReviewCommentsPanel>) {
+  const { query } = useTextSuggestions(props.submissionId);
+  const hasSuggestions = !!query.data?.suggestions.length;
+  return <div className="space-y-4">
+    <SuggestionComments submissionId={props.submissionId} />
+    <RegularReviewCommentsPanel {...props} emptyText={hasSuggestions ? "" : props.emptyText} />
+  </div>;
 }
