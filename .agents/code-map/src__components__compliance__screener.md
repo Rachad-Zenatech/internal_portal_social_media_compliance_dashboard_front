@@ -50,8 +50,8 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 - `Props` (interface) L7
 - `ReviewRichTextEditor` (export function) L13 - Review the actual formatted caption, preserving links, emphasis and whitespace while editing.
 
-## src/components/compliance/screener/ReviewerCaption.tsx (45 lines) - reviewer caption (components compliance screener)
-- `ReviewerCaption` (export function) L9
+## src/components/compliance/screener/ReviewerCaption.tsx (13 lines) - reviewer caption (components compliance screener)
+- `ReviewerCaption` (export function) L4
 
 ## src/components/compliance/screener/ReviewerComplianceRecheck.tsx (20 lines) - Keep a manual retry beside the reviewer's compliance results.
 - `ReviewerComplianceRecheck` (export function) L6 - Keep a manual retry beside the reviewer's compliance results.
@@ -65,7 +65,7 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 - `MetaField` (function) L37
 - `ApprovalDeadline` (function) L46
 
-## src/components/compliance/screener/ReviewerPostText.tsx (27 lines) - reviewer post text (components compliance screener)
+## src/components/compliance/screener/ReviewerPostText.tsx (28 lines) - reviewer post text (components compliance screener)
 - `ReviewerPostText` (export function) L9
 
 ## src/components/compliance/screener/ReviewerTextNotes.tsx (28 lines) - reviewer text notes (components compliance screener)

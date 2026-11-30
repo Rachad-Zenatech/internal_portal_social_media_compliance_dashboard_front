@@ -4,71 +4,71 @@
 
 Each symbol shows its start line (`L<n>`); read from there to the next symbol's line, not the whole file.
 
-## src/pages/Submissions/NewSubmissionPage.tsx (2308 lines) - new submission page (pages  submissions)
-- `SaveState` (type) L154
-- `timeOptions` (const) L161
-- `timeLabel` (function) L164 - 17:00" -> "5:00 PM".
-- `SentBackHeader` (function) L177 - Who sent the post back, their note, and when it is due back.
-- `SummaryRow` (function) L197
-- `NewSubmissionPage` (export function) L209
-    - `navigate` (fn) L211
-    - `queryClient` (fn) L216
-    - `optionsQuery` (fn) L218
-    - `reviewState` (fn) L286
-    - `checking` (fn) L299
-    - `markEdited` (fn) L320
-    - `accounts` (fn) L326
-    - `reviewersQuery` (fn) L328
-    - `reviewerOptions` (fn) L333
-    - `approverOptions` (fn) L339 - Approvers and suggesting reviewers are picked in two boxes; both end up in the one list sent to the server.
-    - `suggesterOptions` (fn) L340
-    - `selectedAccounts` (fn) L343
-    - `brandAccounts` (fn) L347
-    - `scriptStage` (fn) L363
-    - `videoFootage` (fn) L367
-    - `duplicatesQuery` (fn) L372
-    - `refreshScript` (fn) L382
-    - `sentBack` (fn) L419
-    - `applyServer` (fn) L453
-    - `buildPayload` (fn) L526
-    - `save` (fn) L561 - Create the draft if needed, then save the current fields.
-    - `handler` (fn) L602
-    - `saveNow` (fn) L608
-    - `suggestRouting` (fn) L618
-    - `onBrandsChange` (fn) L632
-    - `onAccountsChange` (fn) L641
-    - `onAudiencesChange` (fn) L653
-    - `uploadFiles` (fn) L659
-    - `clearBatch` (fn) L686
-    - `removeFile` (fn) L724
-    - `replaceMain` (fn) L740 - Swap the main file for a new one (the revision workspace's "Replace video").
-    - `onCanvaImported` (fn) L764
-    - `reimportCanva` (fn) L772 - Bring in the linked design's latest revision; after changes were requested, optionally resubmit too.
-    - `atApprovalTime` (fn) L798 - Feedback deadline": the picked day at the chosen time, never after the publish time.
-    - `pickApproval` (fn) L799
-    - `isMissing` (fn) L826
-    - `errorFor` (fn) L828
-    - `titleOf` (fn) L840
-    - `detailsMissing` (fn) L842
-    - `toolView` (fn) L847
-    - `goToStep` (fn) L848
-    - `repostKey` (fn) L859
-    - `leaveDetails` (fn) L860
-    - `backToCaption` (fn) L895
-    - `openStep` (fn) L899
-    - `runComplianceCheck` (fn) L902
-    - `pendingRefresh` (fn) L962
-    - `sourceChecking` (fn) L965
-    - `submit` (fn) L980
-    - `exec` (fn) L1122
-    - `insertHashtag` (fn) L1130 - Adds a hashtag or cashtag at the end of the caption: on the tag line if there is one, else on a new line.
-    - `text` (fn) L1142
-    - `typedTail` (fn) L1147 - The cursor sits after any trailing spaces or line breaks already typed; only add what's missing.
-    - `removeHashtag` (fn) L1154 - Takes a hashtag or cashtag out of the caption (undo brings it back).
-    - `applySuggestedCaption` (fn) L1179 - A suggested caption, in place of whatever is in the editor (undo brings the old one back).
-    - `charLimit` (fn) L1195 - The main caption only has to fit the platforms that post it (not those with their own).
-    - `hashtagLibrary` (fn) L1203
-    - `onConfirmRepostDate` (fn) L1216
+## src/pages/Submissions/NewSubmissionPage.tsx (2304 lines) - new submission page (pages  submissions)
+- `SaveState` (type) L155
+- `timeOptions` (const) L162
+- `timeLabel` (function) L165 - 17:00" -> "5:00 PM".
+- `SentBackHeader` (function) L175 - Who sent the post back, their note, and when it is due back.
+- `SummaryRow` (function) L195
+- `NewSubmissionPage` (export function) L206
+    - `navigate` (fn) L208
+    - `queryClient` (fn) L213
+    - `optionsQuery` (fn) L215
+    - `reviewState` (fn) L274
+    - `checking` (fn) L287
+    - `markEdited` (fn) L308
+    - `accounts` (fn) L314
+    - `reviewersQuery` (fn) L316
+    - `reviewerOptions` (fn) L321
+    - `approverOptions` (fn) L327 - Approvers and suggesting reviewers are picked in two boxes; both end up in the one list sent to the server.
+    - `suggesterOptions` (fn) L328
+    - `selectedAccounts` (fn) L331
+    - `brandAccounts` (fn) L335
+    - `scriptStage` (fn) L351
+    - `videoFootage` (fn) L355
+    - `duplicatesQuery` (fn) L360
+    - `refreshScript` (fn) L370
+    - `sentBack` (fn) L407
+    - `applyServer` (fn) L449
+    - `buildPayload` (fn) L522
+    - `save` (fn) L557 - Create the draft if needed, then save the current fields.
+    - `handler` (fn) L598
+    - `saveNow` (fn) L604
+    - `suggestRouting` (fn) L614
+    - `onBrandsChange` (fn) L628
+    - `onAccountsChange` (fn) L637
+    - `onAudiencesChange` (fn) L649
+    - `uploadFiles` (fn) L655
+    - `clearBatch` (fn) L682
+    - `removeFile` (fn) L720
+    - `replaceMain` (fn) L736 - Swap the main file for a new one (the revision workspace's "Replace video").
+    - `onCanvaImported` (fn) L760
+    - `reimportCanva` (fn) L768 - Bring in the linked design's latest revision; after changes were requested, optionally resubmit too.
+    - `atApprovalTime` (fn) L794 - Feedback deadline": the picked day at the chosen time, never after the publish time.
+    - `pickApproval` (fn) L795
+    - `isMissing` (fn) L822
+    - `errorFor` (fn) L824
+    - `titleOf` (fn) L836
+    - `detailsMissing` (fn) L838
+    - `toolView` (fn) L843
+    - `goToStep` (fn) L844
+    - `repostKey` (fn) L855
+    - `leaveDetails` (fn) L856
+    - `backToCaption` (fn) L891
+    - `openStep` (fn) L895
+    - `runComplianceCheck` (fn) L898
+    - `pendingRefresh` (fn) L958
+    - `sourceChecking` (fn) L961
+    - `submit` (fn) L976
+    - `exec` (fn) L1118
+    - `insertHashtag` (fn) L1126 - Adds a hashtag or cashtag at the end of the caption: on the tag line if there is one, else on a new line.
+    - `text` (fn) L1138
+    - `typedTail` (fn) L1143 - The cursor sits after any trailing spaces or line breaks already typed; only add what's missing.
+    - `removeHashtag` (fn) L1150 - Takes a hashtag or cashtag out of the caption (undo brings it back).
+    - `applySuggestedCaption` (fn) L1175 - A suggested caption, in place of whatever is in the editor (undo brings the old one back).
+    - `charLimit` (fn) L1191 - The main caption only has to fit the platforms that post it (not those with their own).
+    - `hashtagLibrary` (fn) L1199
+    - `onConfirmRepostDate` (fn) L1212
 
 ## src/pages/Submissions/PostRedirect.tsx (16 lines) - post redirect (pages  submissions)
 - `PostRedirect` (export function) L9 - Old and shared links to a post (/submissions/:id) land on the right page for who is looking: reviewers on the  Content screener, everyone...

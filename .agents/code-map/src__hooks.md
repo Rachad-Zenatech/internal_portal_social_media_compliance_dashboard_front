@@ -200,6 +200,25 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 - `SubmitTarget` (interface) L10
 - `useSubmitForReview` (export function) L18 - Quick "send for review" for a draft (or resubmit after changes), outside the New Submission form.
 
+## src/hooks/useSuggestionNavigation.ts (57 lines) - use suggestion navigation (hooks)
+- `SuggestionFocus` (export interface) L3
+- `SuggestionDraft` (export interface) L4
+- `Navigation` (interface) L5
+- `update` (function) L9
+- `focusSuggestion` (export function) L13
+- `clearSuggestionFocus` (export const) L17
+- `setSuggestionDraft` (export const) L18
+- `useSuggestionNavigation` (export function) L19
+- `useOpenSuggestionComments` (export function) L27
+- `useDismissSuggestionHighlight` (export function) L41 - Keep selection while using its thread or dialog; clear it when clicking elsewhere.
+
+## src/hooks/useTextEditSession.ts (47 lines) - A tab owns its lease.
+- `useTextEditSession` (export function) L6 - A tab owns its lease.
+
+## src/hooks/useTextSuggestions.ts (50 lines) - use text suggestions (hooks)
+- `Draft` (type) L9
+- `useTextSuggestions` (export function) L10
+
 ## src/hooks/useUserTimezone.ts (7 lines) - use user timezone (hooks)
 - `useUserTimezone` (export function) L4
 
