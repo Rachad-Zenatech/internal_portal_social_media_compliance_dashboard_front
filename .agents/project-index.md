@@ -55,6 +55,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/components/compliance/screener/ReviewerComplianceSources.tsx (18 lines) - Source comparisons and the manual text-post retry belong to the compliance tab.
 - src/components/compliance/screener/ReviewerPostMeta.tsx (63 lines) - Separate publishing details from the approval deadline so both are easy to scan.
 - src/components/compliance/screener/ReviewerPostText.tsx (27 lines) - reviewer post text (components compliance screener)
+- src/components/compliance/screener/ReviewerTextNotes.tsx (28 lines) - reviewer text notes (components compliance screener)
 - src/components/compliance/screener/ScriptReviewNotice.tsx (18 lines) - script review notice (components compliance screener)
 - src/components/dashboard/CreatorDashboard.tsx (447 lines) - creator dashboard (components dashboard)
 - src/components/dashboard/CreatorStats.tsx (96 lines) - creator stats (components dashboard)

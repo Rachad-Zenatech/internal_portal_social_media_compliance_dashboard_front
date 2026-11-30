@@ -68,5 +68,8 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 ## src/components/compliance/screener/ReviewerPostText.tsx (27 lines) - reviewer post text (components compliance screener)
 - `ReviewerPostText` (export function) L9
 
+## src/components/compliance/screener/ReviewerTextNotes.tsx (28 lines) - reviewer text notes (components compliance screener)
+- `ReviewerTextNotes` (export function) L8
+
 ## src/components/compliance/screener/ScriptReviewNotice.tsx (18 lines) - script review notice (components compliance screener)
 - `ScriptReviewNotice` (export function) L4

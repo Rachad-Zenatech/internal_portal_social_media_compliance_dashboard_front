@@ -5,7 +5,7 @@ import { captionNoteBody, selectedCaptionText } from "@/lib/captionNote";
 
 /** A reviewer note on selected caption wording, saved through the shared comment API. */
 export function useCaptionNote(submissionId: string, canComment: boolean, onSaved: (id: string) => void) {
-  const contentRef = useRef<HTMLParagraphElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
   const [quote, setQuote] = useState("");
   const [note, setNote] = useState("");
   const [open, setOpen] = useState(false);
