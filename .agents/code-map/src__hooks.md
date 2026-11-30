@@ -89,9 +89,9 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 ## src/hooks/usePerformance.ts (16 lines) - Live posts' numbers and health for the filters; numbers refresh on the server every few hours.
 - `usePerformance` (export function) L7 - Live posts' numbers and health for the filters; numbers refresh on the server every few hours.
 
-## src/hooks/usePostApprovalSuggestions.ts (27 lines) - use post approval suggestions (hooks)
-- `usePostApprovalSuggestions` (export function) L6
-- `useApprovedPostAccess` (export function) L18
+## src/hooks/usePostApprovalSuggestions.ts (30 lines) - use post approval suggestions (hooks)
+- `usePostApprovalSuggestions` (export function) L7
+- `useApprovedPostAccess` (export function) L21
 
 ## src/hooks/usePostTextReview.ts (58 lines) - use post text review (hooks)
 - `usePostTextReview` (export function) L10

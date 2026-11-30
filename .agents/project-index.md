@@ -54,7 +54,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/components/compliance/screener/ReviewerComplianceRecheck.tsx (20 lines) - Keep a manual retry beside the reviewer's compliance results.
 - src/components/compliance/screener/ReviewerComplianceSources.tsx (18 lines) - Source comparisons and the manual text-post retry belong to the compliance tab.
 - src/components/compliance/screener/ReviewerPostMeta.tsx (63 lines) - Separate publishing details from the approval deadline so both are easy to scan.
-- src/components/compliance/screener/ReviewerPostText.tsx (24 lines) - reviewer post text (components compliance screener)
+- src/components/compliance/screener/ReviewerPostText.tsx (27 lines) - reviewer post text (components compliance screener)
 - src/components/compliance/screener/ScriptReviewNotice.tsx (18 lines) - script review notice (components compliance screener)
 - src/components/dashboard/CreatorDashboard.tsx (447 lines) - creator dashboard (components dashboard)
 - src/components/dashboard/CreatorStats.tsx (96 lines) - creator stats (components dashboard)
@@ -284,7 +284,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/hooks/usePaged.ts (28 lines) - Opens the page an item is on (e.g.
 - src/hooks/usePendingComplianceRefresh.ts (22 lines) - use pending compliance refresh (hooks)
 - src/hooks/usePerformance.ts (16 lines) - Live posts' numbers and health for the filters; numbers refresh on the server every few hours.
-- src/hooks/usePostApprovalSuggestions.ts (27 lines) - use post approval suggestions (hooks)
+- src/hooks/usePostApprovalSuggestions.ts (30 lines) - use post approval suggestions (hooks)
 - src/hooks/usePostTextReview.ts (58 lines) - use post text review (hooks)
 - src/hooks/usePostTypeChange.ts (53 lines) - Remove saved attachments before switching to another post type.
 - src/hooks/usePublicMood.ts (166 lines) - This GET runs analysis; focus, mount, invalidation and edits must never invoke it.

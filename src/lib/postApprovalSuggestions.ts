@@ -2,7 +2,7 @@ import type { PostApprovalSuggestionFields } from "@/types/postApprovalSuggestio
 
 export type SuggestionPost = PostApprovalSuggestionFields & { status?: string; approval_needed_by?: string | null; can_manage_approval?: boolean };
 
-export function postSuggestionState(post: SuggestionPost | null | undefined, now = Date.now()) {
+export function postSuggestionState(post: SuggestionPost | null | undefined, now = Date.now(), mayCommentInReview = false) {
   const approved = post?.status === "APPROVED";
   const pending = Boolean(post?.review_decision_pending);
   const reviewing = post?.status === "IN_REVIEW" && !pending;
@@ -10,7 +10,7 @@ export function postSuggestionState(post: SuggestionPost | null | undefined, now
   const deadline = (approved || pending || reviewing) && until ? Date.parse(until) : NaN;
   const remainingMs = Number.isFinite(deadline) ? Math.max(0, deadline - now) : 0;
   const open = (reviewing || pending) && remainingMs > 0;
-  const canComment = Boolean(open && post?.can_suggest_after_approval);
+  const canComment = Boolean(open && (post?.can_suggest_after_approval || (reviewing && mayCommentInReview)));
   return { approved, pending, reviewing, deadline, remainingMs, overdueMs: reviewing ? Math.max(0, now - deadline) : 0, open, canComment, publishingBlocked: open || pending || reviewing };
 }
 

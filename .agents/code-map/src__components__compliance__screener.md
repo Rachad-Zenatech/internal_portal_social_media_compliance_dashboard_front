@@ -65,8 +65,8 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 - `MetaField` (function) L37
 - `ApprovalDeadline` (function) L46
 
-## src/components/compliance/screener/ReviewerPostText.tsx (24 lines) - reviewer post text (components compliance screener)
-- `ReviewerPostText` (export function) L8
+## src/components/compliance/screener/ReviewerPostText.tsx (27 lines) - reviewer post text (components compliance screener)
+- `ReviewerPostText` (export function) L9
 
 ## src/components/compliance/screener/ScriptReviewNotice.tsx (18 lines) - script review notice (components compliance screener)
 - `ScriptReviewNotice` (export function) L4
