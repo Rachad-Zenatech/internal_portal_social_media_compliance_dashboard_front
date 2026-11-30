@@ -388,7 +388,11 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/lib/submissionRequiredFields.ts (16 lines) - Required post-detail fields, as shown in the creator checklist.
 - src/lib/submissionRevisionSteps.ts (36 lines) - submission revision steps (lib)
 - src/lib/submissionSchedule.ts (26 lines) - An intended date alone does not mean the creator scheduled the post.
+- src/lib/suggestingDecorations.ts (24 lines) - One decoration pair for each actual editing operation, never one pair per word.
+- src/lib/suggestionAlternatives.ts (21 lines) - One visible proposal for a passage; comments let readers choose its alternatives.
+- src/lib/suggestionOperations.ts (65 lines) - suggestion operations (lib)
 - src/lib/textFragment.ts (25 lines) - A link that opens a page scrolled to (and highlighting) a piece of its text: a URL text fragment, `#:~:text=start,end`.
+- src/lib/textSuggestionMarkup.ts (30 lines) - Render one alternative per overlapping passage; selecting its comment switches the redline.
 - src/lib/userDates.ts (57 lines) - Calendar math and formatting in the saved user zone; instants remain UTC.
 - src/lib/userDepartment.ts (162 lines) - user department (lib)
 - src/lib/userTimezone.ts (41 lines) - The signed-in person's display zone.
