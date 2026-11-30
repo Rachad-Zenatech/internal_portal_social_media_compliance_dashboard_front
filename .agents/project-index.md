@@ -5,7 +5,7 @@
 Scan this index first to locate the right file and description without loading symbol trees or line numbers.
 For function and route definitions with their line numbers, grep `.agents/code-map/` (listed in `.agents/code-map.md`).
 
-- scripts/verify_caption_comment_highlight.py (80 lines) - verify caption comment highlight
+- scripts/verify_caption_comment_highlight.py (105 lines) - verify caption comment highlight
 - scripts/verify_hosted_highlights.py (61 lines) - Verify that CloudFront serves this build's script-highlight assets after deployment.
 - src/App.tsx (205 lines) - app
 - src/components/AppShell/AiStatusBanner.tsx (108 lines) - ai status banner (components  app shell)
@@ -268,7 +268,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/hooks/useBulkScriptDetails.ts (53 lines) - Prepare all post details before starting any of the batch's compliance checks.
 - src/hooks/useCalendarSelection.ts (22 lines) - Open a calendar link on the selected post's week.
 - src/hooks/useCalendarSend.ts (16 lines) - Keep it open, so the panel shows it as scheduled rather than jumping to the next one.
-- src/hooks/useCaptionCommentSelection.ts (21 lines) - Keep caption highlights tied to comment selection, persisting until another comment is selected or the view closes.
+- src/hooks/useCaptionCommentSelection.ts (26 lines) - Keep caption highlights tied to comment selection, clearing text and image selection when clicking elsewhere.
 - src/hooks/useCaptionEdit.ts (41 lines) - Keep unsaved wording isolated while other reviewers' saved edits refresh in the background.
 - src/hooks/useCaptionNote.ts (57 lines) - A reviewer note on selected caption wording, saved through the shared comment API.
 - src/hooks/useCaptionSuggestions.ts (26 lines) - Caption suggestions for a draft, and how many are left today.
@@ -321,6 +321,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/lib/captionNote.ts (57 lines) - Only accept a selection wholly inside the caption, including selections across flagged spans.
 - src/lib/captionPreviewHtml.ts (68 lines) - Render rich captions using HTML whitespace rules; only add highlights to safe text nodes.
 - src/lib/chunkRecovery.ts (30 lines) - Recover an open tab whose lazy-loaded page belongs to an older deployment.
+- src/lib/commentSelection.ts (15 lines) - Clear selected comment feedback when clicking outside its card and image marker.
 - src/lib/complianceFinding.ts (31 lines) - Unavailable and rule-based checks have no model confidence estimate.
 - src/lib/complianceSources.ts (15 lines) - Compare inputs, including checks saved before explicit source snapshots existed.
 - src/lib/compressUploadImage.ts (48 lines) - Reduce large image uploads before they leave the browser.

@@ -53,6 +53,9 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 - `recoverChunkLoad` (export function) L7
 - `installChunkRecovery` (export function) L24
 
+## src/lib/commentSelection.ts (15 lines) - Clear selected comment feedback when clicking outside its card and image marker.
+- `watchCommentOutside` (export function) L2 - Clear selected comment feedback when clicking outside its card and image marker.
+
 ## src/lib/complianceFinding.ts (31 lines) - Unavailable and rule-based checks have no model confidence estimate.
 - `isVisibleFinding` (export function) L4 - Unavailable and rule-based checks have no model confidence estimate.
 - `findingConfidence` (export function) L16

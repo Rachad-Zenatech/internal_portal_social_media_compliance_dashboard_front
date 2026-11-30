@@ -4,7 +4,7 @@
 
 Each symbol shows its start line (`L<n>`); read from there to the next symbol's line, not the whole file.
 
-## scripts/verify_caption_comment_highlight.py (80 lines) - verify caption comment highlight
+## scripts/verify_caption_comment_highlight.py (105 lines) - verify caption comment highlight
 
 ## scripts/verify_hosted_highlights.py (61 lines) - Verify that CloudFront serves this build's script-highlight assets after deployment.
 - `fetch` (def) L11
