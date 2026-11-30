@@ -140,6 +140,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/components/submissions/ComplianceScoreSummary.tsx (42 lines) - Keep the saved score prominent and show the separate pending-request calculation beneath it.
 - src/components/submissions/ComplianceStep.tsx (472 lines) - compliance step (components submissions)
 - src/components/submissions/ComplianceView.tsx (107 lines) - A post's rulebook check: score, coverage, what it flagged, and (for reviewers) a call on each flag.
+- src/components/submissions/ConfirmSuggestionRemoval.tsx (19 lines) - confirm suggestion removal (components submissions)
 - src/components/submissions/ContextFeedbackCards.tsx (59 lines) - context feedback cards (components submissions)
 - src/components/submissions/ContextReferenceDetails.tsx (33 lines) - context reference details (components submissions)
 - src/components/submissions/ContextReportView.tsx (57 lines) - context report view (components submissions)
@@ -147,6 +148,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/components/submissions/CreatorFlagOutcomes.tsx (50 lines) - creator flag outcomes (components submissions)
 - src/components/submissions/DelegateReview.tsx (157 lines) - delegate review (components submissions)
 - src/components/submissions/DeleteDraftDialog.tsx (96 lines) - delete draft dialog (components submissions)
+- src/components/submissions/DraftTextSuggestions.tsx (14 lines) - draft text suggestions (components submissions)
 - src/components/submissions/DuplicateNotice.tsx (104 lines) - Each dropdown: what both posts share, and what only this post adds.
 - src/components/submissions/FinalPublishDate.tsx (23 lines) - final publish date (components submissions)
 - src/components/submissions/FindingExplanation.tsx (32 lines) - Keep the saved evidence and reason visible, including when the finding has no trigger words.
@@ -225,8 +227,11 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/components/submissions/SubmissionSection.tsx (17 lines) - submission section (components submissions)
 - src/components/submissions/SubmissionSendActions.tsx (62 lines) - submission send actions (components submissions)
 - src/components/submissions/SubmissionStartAnotherButton.tsx (12 lines) - submission start another button (components submissions)
+- src/components/submissions/SuggestionDescription.tsx (8 lines) - suggestion description (components submissions)
 - src/components/submissions/SyntheticMediaFixNote.tsx (13 lines) - synthetic media fix note (components submissions)
 - src/components/submissions/TextPostRevisionWorkspace.tsx (18 lines) - text post revision workspace (components submissions)
+- src/components/submissions/TextSuggestionCard.tsx (41 lines) - text suggestion card (components submissions)
+- src/components/submissions/TextSuggestionThread.tsx (41 lines) - text suggestion thread (components submissions)
 - src/components/submissions/TopicTrend.tsx (490 lines) - topic trend (components submissions)
 - src/components/submissions/UnavailableCompliance.tsx (25 lines) - A note below the calculated score when some review stages did not finish.
 - src/components/submissions/UnmatchedSourceClaims.tsx (25 lines) - unmatched source claims (components submissions)
