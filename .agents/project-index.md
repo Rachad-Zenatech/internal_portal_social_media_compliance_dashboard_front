@@ -5,6 +5,7 @@
 Scan this index first to locate the right file and description without loading symbol trees or line numbers.
 For function and route definitions with their line numbers, grep `.agents/code-map/` (listed in `.agents/code-map.md`).
 
+- scripts/verify_caption_comment_highlight.py (53 lines) - verify caption comment highlight
 - scripts/verify_hosted_highlights.py (61 lines) - Verify that CloudFront serves this build's script-highlight assets after deployment.
 - src/App.tsx (205 lines) - app
 - src/components/AppShell/AiStatusBanner.tsx (108 lines) - ai status banner (components  app shell)
@@ -317,7 +318,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/lib/AuthContext.tsx (357 lines) - Set when the session ends mid-use: why, and the page to return to after signing in again (read by Login).
 - src/lib/GlobalProgressContext.tsx (178 lines) - When it started, for "running for 0:42".
 - src/lib/captionChanges.ts (65 lines) - Preserve the exact text and highlight the changed span between shared word boundaries.
-- src/lib/captionNote.ts (33 lines) - Only accept a selection wholly inside the caption, including selections across flagged spans.
+- src/lib/captionNote.ts (57 lines) - Only accept a selection wholly inside the caption, including selections across flagged spans.
 - src/lib/captionPreviewHtml.ts (68 lines) - Render rich captions using HTML whitespace rules; only add highlights to safe text nodes.
 - src/lib/chunkRecovery.ts (30 lines) - Recover an open tab whose lazy-loaded page belongs to an older deployment.
 - src/lib/complianceFinding.ts (31 lines) - Unavailable and rule-based checks have no model confidence estimate.

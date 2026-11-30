@@ -34,7 +34,7 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 - `appendPart` (function) L24
 - `captionDiff` (export function) L32 - Word-level changes, retaining exact spacing without marking rewrapped lines as rewritten wording.
 
-## src/lib/captionNote.ts (33 lines) - Only accept a selection wholly inside the caption, including selections across flagged spans.
+## src/lib/captionNote.ts (57 lines) - Only accept a selection wholly inside the caption, including selections across flagged spans.
 - `selectedCaptionText` (export function) L4 - Only accept a selection wholly inside the caption, including selections across flagged spans.
 - `captionNoteBody` (export function) L12 - Keep the exact caption excerpt in the saved comment, visible to both reviewer and creator.
 - `captionNoteExcerpt` (export function) L17 - Read the excerpt saved with a caption comment, without including its note text.
