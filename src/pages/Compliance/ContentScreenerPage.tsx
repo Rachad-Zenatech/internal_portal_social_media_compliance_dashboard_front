@@ -92,9 +92,8 @@ import type { ScreenerTab } from "@/lib/screenerApprovalQueue";
 // ---------------------------------------------------------------------------
 
 const TABS: { value: ScreenerTab; label: string }[] = [
-  { value: "review", label: "To review" },
-  { value: "sent_back", label: "Needs changes" },
-  { value: "approved", label: "Approved" },
+  { value: "awaiting_feedback", label: "Awaiting feedback" },
+  { value: "feedback_complete", label: "Feedback complete" },
   { value: "done", label: "Scheduled" },
 ];
 
@@ -133,17 +132,16 @@ function matches(s: ReviewQueueItem, f: Filters, q: string) {
 /** "Overdue 2 days" / "Due today, 5:00 PM" / "Due Fri, Oct 30", coloured by urgency. */
 function dueText(s: ReviewQueueItem, tab: ScreenerTab): { text: string; tone: string } {
   const muted = "text-muted-foreground";
-  if (tab === "done" || tab === "approved") {
+  if (tab === "done" || tab === "feedback_complete") {
     const date = tab === "done" ? s.publish_at : s.decided_at;
     const when = date ? format(new Date(date), "MMM d") : "";
-    return { text: `${tab === "done" ? "Scheduled" : "Approved"} ${when}`.trim(), tone: muted };
+    return { text: `${tab === "done" ? "Scheduled" : "Feedback complete"} ${when}`.trim(), tone: muted };
   }
   const due = deadlineOf(s);
   if (!due) return { text: "No deadline", tone: muted };
-  const who = tab === "sent_back" ? "Creator " : "";
-  if (isPast(due)) return { text: `${who}overdue ${formatDistanceToNow(due)}`, tone: tab === "review" ? "text-red-700/80 dark:text-red-300/80" : muted };
-  if (isToday(due)) return { text: `${who}due today, ${format(due, "h:mm a")}`, tone: tab === "review" ? "text-amber-700 dark:text-amber-400" : muted };
-  return { text: `${who}due ${format(due, "EEE, MMM d")}`, tone: muted };
+  if (isPast(due)) return { text: `Feedback overdue ${formatDistanceToNow(due)}`, tone: "text-red-700/80 dark:text-red-300/80" };
+  if (isToday(due)) return { text: `Feedback due today, ${format(due, "h:mm a")}`, tone: "text-amber-700 dark:text-amber-400" };
+  return { text: `Feedback due ${format(due, "EEE, MMM d")}`, tone: muted };
 }
 
 /** "Checking · ~35 s" while the post is still being read. */
@@ -999,7 +997,7 @@ export default function ContentScreenerPage() {
   useEffect(() => {
     if (legacyScript) navigate(`/script-review/scripts/${legacyScript}`, { replace: true });
   }, [legacyScript, navigate]);
-  const [tab, setTab] = useState<ScreenerTab>("review");
+  const [tab, setTab] = useState<ScreenerTab>("awaiting_feedback");
   const postTab: ScreenerTab = tab;
   const [search, setSearch] = useState("");
   const [filters, setFilters] = useState<Filters>(NO_FILTERS);
@@ -1139,7 +1137,7 @@ export default function ContentScreenerPage() {
             </Button>
           </div>
 
-          <div role="tablist" aria-label="Queue" className="flex rounded-lg bg-muted p-0.5">
+          <div role="tablist" aria-label="Queue" className="flex flex-wrap rounded-lg bg-muted p-0.5">
             {TABS.map((t) => (
               <button
                 key={t.value}
@@ -1177,7 +1175,7 @@ export default function ContentScreenerPage() {
               brands={brands}
               platforms={platforms}
               brandLabel={brandLabel}
-              sentBack={tab === "sent_back"}
+              sentBack={false}
             />
           </div>
           <ActiveFilterChips filters={filters} setFilters={setFilters} brandLabel={brandLabel} />
@@ -1186,7 +1184,7 @@ export default function ContentScreenerPage() {
         <p className="px-4 pb-1 pt-2.5 text-xs text-muted-foreground">
           {queue.isLoading
             ? "Loading..."
-            : `${listCount} item${listCount === 1 ? "" : "s"}${tab === "done" || tab === "approved" ? " · last 30 days" : ""} · ${sort === "deadline" ? "earliest deadline first" : `sent ${sort} first`}`}
+            : `${listCount} item${listCount === 1 ? "" : "s"} · ${sort === "deadline" ? "earliest deadline first" : `sent ${sort} first`}`}
         </p>
         <ul className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto px-2 pb-2">
           {paged.pageItems.map(renderPostRow)}
@@ -1198,7 +1196,7 @@ export default function ContentScreenerPage() {
             <li className="px-3 py-10 text-center text-xs text-red-600">Couldn't load the queue: {(queue.error as Error).message}</li>
           ) : visible.length === 0 ? (
             <li className="px-3 py-10 text-center text-xs text-muted-foreground">
-              {items.length === 0 ? (tab === "review" ? "Nothing is waiting for review." : "Nothing here.") : "No posts match these filters."}
+              {items.length === 0 ? (tab === "awaiting_feedback" ? "Nothing is awaiting feedback." : "Nothing here.") : "No posts match these filters."}
             </li>
           ) : (
             null

@@ -111,6 +111,11 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 - `sourceFeedback` (function) L11
 - `contextSourceFacts` (export function) L25 - Read the actual compliance source comparisons, including the newsroom, without inventing new checks.
 
+## src/lib/creatorFeedbackFilters.ts (25 lines) - Feedback filters describe whose turn it is without changing stored post or script statuses.
+- `CreatorFeedbackStage` (export type) L4
+- `CREATOR_FEEDBACK_FILTERS` (export const) L6
+- `creatorFeedbackStage` (export function) L15 - Feedback filters describe whose turn it is without changing stored post or script statuses.
+
 ## src/lib/creatorReviewUpdates.ts (22 lines) - Compare each platform's submitted text with the final incoming revision, retaining attribution.
 - `IncomingTextChange` (export interface) L4
 - `incomingCaptionChanges` (export function) L7 - Compare each platform's submitted text with the final incoming revision, retaining attribution.

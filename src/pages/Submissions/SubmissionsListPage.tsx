@@ -99,23 +99,11 @@ import type { Submission } from "@/types/submission";
 import type { CalendarSubmission as SubmissionSummary, SubmissionStage as Stage } from "@/types/submissionSchedule";
 import { stageOf } from "@/lib/submissionSchedule";
 import { useScheduledSubmissions } from "@/hooks/useScheduledSubmissions";
+import { creatorFeedbackStage as tabOf, CREATOR_FEEDBACK_FILTERS as STAGE_FILTERS, type CreatorFeedbackStage } from "@/lib/creatorFeedbackFilters";
 
 // ---------------------------------------------------------------------------
 // Stages, filters and sorting
 // ---------------------------------------------------------------------------
-
-/**
- * The tab a post is counted under. A script that has been sent isn't a draft: with a reviewer (or being sent) or
- * approved it's with "In review", and sent back it's under "Changes requested". Only a script not yet sent, or one
- * that failed to send, stays a draft.
- */
-function tabOf(s: Pick<SubmissionSummary, "status" | "publish_after_changes" | "script_status" | "script_send_status" | "calendar_scheduled_for">): Stage {
-  const stage = stageOf(s);
-  if (stage !== "DRAFT") return stage;
-  if (s.script_send_status === "PROCESSING" || s.script_status === "IN_REVIEW" || s.script_status === "APPROVED") return "IN_REVIEW";
-  if (s.script_status === "EDITS_PROPOSED" || s.script_status === "CHANGES_REQUESTED") return "CHANGES_REQUESTED";
-  return stage;
-}
 
 const STAGES: Record<Stage, { label: string; pill: string }> = {
   DRAFT: { label: "Draft", pill: "bg-slate-100 text-slate-700 dark:bg-slate-500/15 dark:text-slate-300" },
@@ -125,16 +113,6 @@ const STAGES: Record<Stage, { label: string; pill: string }> = {
   SCHEDULED: { label: "Scheduled", pill: "bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300" },
   REJECTED: { label: "Rejected", pill: "bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-300" },
 };
-
-// The stage pills along the top, each a filter.
-const STAGE_FILTERS: { value: "" | Stage; label: string }[] = [
-  { value: "", label: "All" },
-  { value: "DRAFT", label: "Drafts" },
-  { value: "CHANGES_REQUESTED", label: "Needs changes" },
-  { value: "IN_REVIEW", label: "In review" },
-  { value: "APPROVED", label: "Approved" },
-  { value: "SCHEDULED", label: "Scheduled" },
-];
 
 type SortBy = "priority" | "updated" | "publish" | "score";
 const SORT_LABELS: Record<SortBy, string> = {
@@ -985,7 +963,7 @@ function ReviewCard({
 
 export default function SubmissionsListPage() {
   const { time_zone } = useUserTimezone();
-  const [stage, setStage] = useState<"" | Stage>("");
+  const [stage, setStage] = useState<"" | CreatorFeedbackStage>("");
   // Several video scripts in one document, split and sent for review together.
   const [bulkDialogOpen, setBulkDialogOpen] = useState(false);
   const [search, setSearch] = useState("");
@@ -1061,25 +1039,19 @@ export default function SubmissionsListPage() {
     [options]
   );
 
-  // Creators browse by creation month. Drafts, requested changes and scheduled posts remain available
-  // across every month in their respective tabs.
+  // All posts follows the selected month; workflow filters include posts from every month.
   const [month, setMonth] = useState(() => startOfMonth(new Date()));
   const onCurrentMonth = isSameMonth(month, new Date());
-  const monthless = stage === "DRAFT" || stage === "CHANGES_REQUESTED" || stage === "SCHEDULED";
+  const monthless = Boolean(stage);
   const inMonth = useMemo(() => data.filter((s) => isSameMonth(new Date(s.created_at), month)), [data, month, time_zone]);
   const inView = gallery && !monthless ? inMonth : data;
 
   const stageCounts = useMemo(() => {
     const source = gallery ? inMonth : data;
     const counts: Record<string, number> = { "": source.length };
-    for (const s of source) {
+    for (const s of data) {
       const st = tabOf(s);
       counts[st] = (counts[st] ?? 0) + 1;
-    }
-    if (gallery) {
-      counts.DRAFT = data.filter((s) => tabOf(s) === "DRAFT").length;
-      counts.CHANGES_REQUESTED = data.filter((s) => tabOf(s) === "CHANGES_REQUESTED").length;
-      counts.SCHEDULED = data.filter((s) => tabOf(s) === "SCHEDULED").length;
     }
     return counts;
   }, [data, inMonth, gallery]);
@@ -1177,7 +1149,7 @@ export default function SubmissionsListPage() {
           {waitingForMe > 0 && (
             <button
               type="button"
-              onClick={() => setStage("IN_REVIEW")}
+              onClick={() => setStage("AWAITING_FEEDBACK")}
               className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-700 hover:underline dark:text-blue-300"
             >
               <Clock className="w-4 h-4" /> {waitingForMe} waiting for your review
