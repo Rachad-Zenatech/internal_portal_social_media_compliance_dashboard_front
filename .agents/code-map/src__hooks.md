@@ -31,8 +31,8 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 ## src/hooks/useCaptionEdit.ts (41 lines) - Keep unsaved wording isolated while other reviewers' saved edits refresh in the background.
 - `useCaptionEdit` (export function) L8 - Keep unsaved wording isolated while other reviewers' saved edits refresh in the background.
 
-## src/hooks/useCaptionNote.ts (45 lines) - A reviewer note on selected caption wording, saved through the shared comment API.
-- `useCaptionNote` (export function) L7 - A reviewer note on selected caption wording, saved through the shared comment API.
+## src/hooks/useCaptionNote.ts (57 lines) - A reviewer note on selected caption wording, saved through the shared comment API.
+- `useCaptionNote` (export function) L8 - A reviewer note on selected caption wording, saved through the shared comment API.
 
 ## src/hooks/useCaptionSuggestions.ts (26 lines) - Caption suggestions for a draft, and how many are left today.
 - `useCaptionSuggestions` (export function) L7 - Caption suggestions for a draft, and how many are left today.

@@ -1,5 +1,6 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
+import { holdDraftTextHighlight } from "@/lib/draftTextHighlight";
 import { useReviewComments } from "@/hooks/useReview";
 import { captionNoteBody, selectedCaptionText } from "@/lib/captionNote";
 
@@ -7,11 +8,20 @@ import { captionNoteBody, selectedCaptionText } from "@/lib/captionNote";
 export function useCaptionNote(submissionId: string, canComment: boolean, onSaved: (id: string) => void) {
   const contentRef = useRef<HTMLDivElement>(null);
   const [quote, setQuote] = useState("");
+  const [selectedRange, setSelectedRange] = useState<Range | null>(null);
   const [note, setNote] = useState("");
   const [open, setOpen] = useState(false);
   const { add } = useReviewComments(submissionId);
+  useEffect(() => {
+    if (!canComment || !selectedRange || !contentRef.current) return;
+    return holdDraftTextHighlight(contentRef.current, selectedRange);
+  }, [canComment, selectedRange]);
   const captureSelection = () => {
-    if (canComment && !open) setQuote(selectedCaptionText(contentRef.current, window.getSelection()));
+    if (!canComment || open) return;
+    const selection = window.getSelection();
+    const text = selectedCaptionText(contentRef.current, selection);
+    setQuote(text);
+    setSelectedRange(text && selection ? selection.getRangeAt(0).cloneRange() : null);
   };
   const onCaptionClick = (event: { stopPropagation: () => void }) => {
     if (selectedCaptionText(contentRef.current, window.getSelection())) event.stopPropagation();
@@ -23,6 +33,7 @@ export function useCaptionNote(submissionId: string, canComment: boolean, onSave
     if (!next) {
       setNote("");
       setQuote("");
+      setSelectedRange(null);
       window.getSelection()?.removeAllRanges();
     }
   };
@@ -33,6 +44,7 @@ export function useCaptionNote(submissionId: string, canComment: boolean, onSave
       setOpen(false);
       setNote("");
       setQuote("");
+      setSelectedRange(null);
       window.getSelection()?.removeAllRanges();
       onSaved(saved.id);
       toast.success("Text note added.");

@@ -10,7 +10,7 @@ const ts = require('typescript');
 const compile = (file) => ts.transpileModule(fs.readFileSync('src/lib/' + file + '.ts', 'utf8'), {
     compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 }
 }).outputText;
-console.log(JSON.stringify({highlight: compile('selectedTextHighlight'), locate: compile('locateOnPage'), caption: compile('captionNote')}));
+console.log(JSON.stringify({highlight: compile('selectedTextHighlight'), locate: compile('locateOnPage'), caption: compile('captionNote'), draft: compile('draftTextHighlight')}));
 """
 modules = json.loads(subprocess.check_output(['node', '-e', COMPILE], cwd=ROOT, encoding='utf-8'))
 with sync_playwright() as runtime:
@@ -23,10 +23,12 @@ with sync_playwright() as runtime:
     page = browser.new_page(viewport={'width': 1100, 'height': 500})
     page.set_content('''<style>body{background:#11151b;color:white;font:18px sans-serif;padding:40px}main{display:flex;gap:60px}section,button{padding:25px;border:1px solid #46556b;border-radius:12px;background:#17202b;color:white}button{cursor:pointer;text-align:left}button:focus{outline:3px solid #4f94ef}</style><main><section><h3>Text</h3><div id="review-caption-post"><div><span>This is a test post</span></div></div></section><button id="comment">Caption excerpt:<br>&gt; This is a tes<br><br>tes test</button></main>''')
     page.evaluate('''modules => {
-        const highlight = {}, locate = {}, caption = {};
+        const highlight = {}, locate = {}, caption = {}, draft = {};
         new Function('exports', 'require', modules.highlight)(highlight, () => null);
         new Function('exports', 'require', modules.locate)(locate, () => highlight);
         new Function('exports', 'require', modules.caption)(caption, () => locate);
+        new Function('exports', 'require', modules.draft)(draft, () => highlight);
+        window.draftApi = draft;
         window.captionApi = caption;
         document.getElementById('comment').onclick = () => {
             window.clearHighlight?.();
@@ -47,6 +49,31 @@ with sync_playwright() as runtime:
     assert page.evaluate(selected) == 'This is a tes', 'Caption that loaded after comment selection was not highlighted'
     page.evaluate('window.clearHighlight()')
     assert page.evaluate("CSS.highlights.has('selected-caption-comment')") is False
+    page.evaluate(r'''() => {
+        document.body.insertAdjacentHTML('beforeend', '<div id="draft-text">test and test</div><textarea id="draft-note"></textarea>');
+        const root = document.getElementById('draft-text');
+        const range = document.createRange();
+        range.setStart(root.firstChild, 9);
+        range.setEnd(root.firstChild, 13);
+        window.getSelection().removeAllRanges();
+        window.getSelection().addRange(range);
+        window.clearDraft = draftApi.holdDraftTextHighlight(root, range);
+        window.clearSaved = captionApi.highlightCaptionNote('post', 'Caption excerpt:\n> This is a tes\n\ntes test');
+    }''')
+    draft_selected = "Array.from(CSS.highlights.get('draft-caption-comment') ?? [])[0]?.toString()"
+    assert page.evaluate(draft_selected) == 'test'
+    page.locator('#draft-note').fill('Please update this wording.')
+    assert page.evaluate(draft_selected) == 'test', 'Typing cleared the draft highlight'
+    page.evaluate("document.getElementById('draft-text').innerHTML = '<span>test and </span><strong>test</strong>'")
+    page.wait_for_timeout(100)
+    assert page.evaluate(draft_selected) == 'test'
+    assert page.evaluate("Array.from(CSS.highlights.get('draft-caption-comment'))[0].startContainer.parentElement.tagName") == 'STRONG', 'Wrong repeated occurrence was highlighted'
+    page.wait_for_timeout(2200)
+    assert page.evaluate(draft_selected) == 'test'
+    page.evaluate('clearDraft()')
+    assert page.evaluate("CSS.highlights.has('draft-caption-comment')") is False
+    assert page.evaluate("CSS.highlights.has('selected-caption-comment')"), 'Draft cleanup removed the saved comment highlight'
+    page.evaluate('clearSaved()')
     browser.close()
-print('Caption comment browser regression passed: exact quote, caption rerender, delayed caption loading, persistence, and cleanup.')
+print('Caption highlight browser regressions passed: saved comments, draft selection while typing, exact repeated text, rerenders, persistence, and independent cleanup.')
 

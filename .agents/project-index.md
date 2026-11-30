@@ -5,7 +5,7 @@
 Scan this index first to locate the right file and description without loading symbol trees or line numbers.
 For function and route definitions with their line numbers, grep `.agents/code-map/` (listed in `.agents/code-map.md`).
 
-- scripts/verify_caption_comment_highlight.py (53 lines) - verify caption comment highlight
+- scripts/verify_caption_comment_highlight.py (80 lines) - verify caption comment highlight
 - scripts/verify_hosted_highlights.py (61 lines) - Verify that CloudFront serves this build's script-highlight assets after deployment.
 - src/App.tsx (205 lines) - app
 - src/components/AppShell/AiStatusBanner.tsx (108 lines) - ai status banner (components  app shell)
@@ -270,7 +270,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/hooks/useCalendarSend.ts (16 lines) - Keep it open, so the panel shows it as scheduled rather than jumping to the next one.
 - src/hooks/useCaptionCommentSelection.ts (21 lines) - Keep caption highlights tied to comment selection, persisting until another comment is selected or the view closes.
 - src/hooks/useCaptionEdit.ts (41 lines) - Keep unsaved wording isolated while other reviewers' saved edits refresh in the background.
-- src/hooks/useCaptionNote.ts (45 lines) - A reviewer note on selected caption wording, saved through the shared comment API.
+- src/hooks/useCaptionNote.ts (57 lines) - A reviewer note on selected caption wording, saved through the shared comment API.
 - src/hooks/useCaptionSuggestions.ts (26 lines) - Caption suggestions for a draft, and how many are left today.
 - src/hooks/useComplianceRules.ts (13 lines) - Every compliance rule, fetched once and shared, for looking up a flag's rule text.
 - src/hooks/useCreatorReviewUpdates.ts (12 lines) - use creator review updates (hooks)
@@ -329,6 +329,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/lib/contextSourceFacts.ts (37 lines) - Read the actual compliance source comparisons, including the newsroom, without inventing new checks.
 - src/lib/creatorReviewUpdates.ts (22 lines) - Compare each platform's submitted text with the final incoming revision, retaining attribution.
 - src/lib/desktopNotification.ts (39 lines) - A desktop (Windows) notification, when the user allowed them.
+- src/lib/draftTextHighlight.ts (51 lines) - Keep the exact selected occurrence visible while the comment field has focus.
 - src/lib/findingCopy.ts (41 lines) - Simplify saved boilerplate without changing the evidence, decision or confidence.
 - src/lib/findingEvidence.ts (17 lines) - Locate the judged passage; a repeated trigger elsewhere is not evidence of this finding.
 - src/lib/findingImage.ts (38 lines) - A rule can produce separate caption and image findings, so its ID alone is not a selection key.

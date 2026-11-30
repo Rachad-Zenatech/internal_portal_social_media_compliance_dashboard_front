@@ -116,6 +116,10 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 ## src/lib/desktopNotification.ts (39 lines) - A desktop (Windows) notification, when the user allowed them.
 - `sendWindowsNotification` (export function) L2 - A desktop (Windows) notification, when the user allowed them.
 
+## src/lib/draftTextHighlight.ts (51 lines) - Keep the exact selected occurrence visible while the comment field has focus.
+- `rangeAtOffsets` (function) L3
+- `holdDraftTextHighlight` (export function) L24 - Keep the exact selected occurrence visible while the comment field has focus.
+
 ## src/lib/findingCopy.ts (41 lines) - Simplify saved boilerplate without changing the evidence, decision or confidence.
 - `readableFindingReason` (export function) L5 - Simplify saved boilerplate without changing the evidence, decision or confidence.
 - `findingCopy` (export function) L13 - Creators and reviewers get the same evidence, explanation and practical next step.
