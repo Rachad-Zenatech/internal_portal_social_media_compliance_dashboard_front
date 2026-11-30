@@ -16,6 +16,9 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 ## src/hooks/useBrandManualSections.ts (13 lines) - Read the selected brand's full manual independently of AI extraction status.
 - `useBrandManualSections` (export function) L5 - Read the selected brand's full manual independently of AI extraction status.
 
+## src/hooks/useBrandReviewRouting.ts (18 lines) - use brand review routing (hooks)
+- `useBrandReviewRouting` (export function) L6
+
 ## src/hooks/useBulkScriptDetails.ts (53 lines) - Prepare all post details before starting any of the batch's compliance checks.
 - `useBulkScriptDetails` (export function) L8 - Prepare all post details before starting any of the batch's compliance checks.
 

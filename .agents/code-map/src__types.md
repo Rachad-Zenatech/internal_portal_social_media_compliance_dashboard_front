@@ -143,6 +143,10 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 - `ReviewQueueItem` (export interface) L6
 - `FeedbackQueueTab` (export type) L60
 
+## src/types/reviewRouting.ts (11 lines) - review routing (types)
+- `ManagerReviewGroup` (export interface) L3
+- `BrandReviewRouting` (export interface) L8
+
 ## src/types/reviewScore.ts (6 lines) - Effective score after dismissed flags, and the minimum required for approval.
 - `ReviewScoreFields` (export interface) L2 - Effective score after dismissed flags, and the minimum required for approval.
 

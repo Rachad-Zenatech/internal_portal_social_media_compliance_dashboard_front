@@ -1,3 +1,4 @@
+import type { BrandReviewRouting } from "@/types/reviewRouting";
 import { BASE_URL, apiClient } from "@/services/apiClient";
 import type { FeedbackQueueTab } from "@/types/reviewQueue";
 import { ApiError, handleResponse } from "@/services/helper";
@@ -68,6 +69,12 @@ export const submissionService = {
     const q = new URLSearchParams();
     brands.forEach((b) => q.append("brand_code", b));
     return apiClient.get<ReviewerOption[]>(`/api/submissions/reviewers${brands.length ? `?${q.toString()}` : ""}`, quiet);
+  },
+
+  reviewRouting: (brands: string[]) => {
+    const query = new URLSearchParams();
+    brands.forEach((brand) => query.append("brand_code", brand));
+    return apiClient.get<BrandReviewRouting>(`/api/submissions/review-routing?${query.toString()}`, quiet);
   },
 
   /** "all" = everyone's content (super admins and Content Managers only). */
