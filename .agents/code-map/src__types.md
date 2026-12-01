@@ -98,6 +98,14 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 ## src/types/imageProvenance.ts (16 lines) - Saved answer to the post's required AI-image disclosure question.
 - `ImageProvenance` (export interface) L2 - Saved answer to the post's required AI-image disclosure question.
 
+## src/types/managerTeams.ts (25 lines) - manager teams (types)
+- `TeamBrand` (export interface) L1
+- `TeamPerson` (export interface) L2
+- `TeamReviewer` (export interface) L3
+- `ManagerTeamsData` (export interface) L4
+- `UserBrandAccess` (export interface) L10
+- `TeamMove` (export interface) L18
+
 ## src/types/performance.ts (124 lines) - Post performance: how live posts are doing on each platform, and whether the reaction is still positive.
 - `PostHealth` (export type) L3
 - `CommentSample` (export interface) L5

@@ -27,7 +27,7 @@ const AppShell = lazy(() => import("./components/AppShell/AppShell"));
 const Dashboard = lazy(() => import("./pages/Dashboard/Dashboard"));
 const Users = lazy(() => import("./pages/Configurations/Users"));
 const Roles = lazy(() => import("./pages/Configurations/Roles"));
-const UserRoleAssignment = lazy(() => import("./pages/Configurations/UserRoleAssignment"));
+const UserRoleAssignment = lazy(() => import("./pages/Configurations/RoleAssignmentPage"));
 const ApprovalPaths = lazy(() => import("./pages/Configurations/ApprovalPaths"));
 const RoleGroupPermissions = lazy(() => import("./pages/Configurations/RoleGroupPermissions"));
 const RoleApiPermissions = lazy(() => import("./pages/Configurations/RoleApiPermissions"));

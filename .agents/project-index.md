@@ -10,6 +10,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - scripts/verify_caption_substring_selection.py (80 lines) - verify caption substring selection
 - scripts/verify_caption_text_selection.py (79 lines) - verify caption text selection
 - scripts/verify_hosted_highlights.py (61 lines) - Verify that CloudFront serves this build's script-highlight assets after deployment.
+- scripts/verify_manager_teams.py (97 lines) - Browser regression for manager teams, access previews and independent creators.
 - src/App.tsx (205 lines) - app
 - src/components/AppShell/AiStatusBanner.tsx (108 lines) - ai status banner (components  app shell)
 - src/components/AppShell/AppShell.tsx (65 lines) - Matches the `laptop` breakpoint in index.css: below it the sidebar is an overlay drawer.
@@ -299,6 +300,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/hooks/useFlagOutcomes.ts (12 lines) - use flag outcomes (hooks)
 - src/hooks/useHashtagLibrary.ts (14 lines) - The hashtag library for a post's brand, audience, region, platforms and rule sets.
 - src/hooks/useImageSlideshow.ts (22 lines) - Main carousel slides first, followed by extra images; preserve the upload order within each kind.
+- src/hooks/useManagerTeams.ts (42 lines) - use manager teams (hooks)
 - src/hooks/useMessagingContext.ts (137 lines) - The brand, audience and platform names the pickers and "Applies to" lines use.
 - src/hooks/useNotificationStream.tsx (80 lines) - EventSource can't send headers, so it connects with the link token (stream-only); a new one reopens it.
 - src/hooks/useNotifications.ts (74 lines) - Live updates come from the single notification stream TopBar keeps open; it invalidates these queries.
@@ -335,6 +337,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/hooks/useSuggestionNavigation.ts (57 lines) - use suggestion navigation (hooks)
 - src/hooks/useTextEditSession.ts (47 lines) - A tab owns its lease.
 - src/hooks/useTextSuggestions.ts (50 lines) - use text suggestions (hooks)
+- src/hooks/useUserBrandAccess.ts (26 lines) - use user brand access (hooks)
 - src/hooks/useUserTimezone.ts (7 lines) - use user timezone (hooks)
 - src/hooks/useVideoFootageDeclaration.ts (14 lines) - Keep an unsaved answer while polling, and send an explicit false as well as true.
 - src/lib/AuthContext.tsx (357 lines) - Set when the session ends mid-use: why, and the page to return to after signing in again (read by Login).
@@ -364,6 +367,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/lib/incompleteCheck.ts (29 lines) - Read explicit diagnostics, with conservative explanations for previously saved checks.
 - src/lib/linkToken.ts (55 lines) - The current link token, if signed in.
 - src/lib/locateOnPage.ts (150 lines) - Find wording anywhere on the page, scroll to it and keep it highlighted: the "Read in context" jump for screens without a script viewer o...
+- src/lib/managerTeams.ts (16 lines) - A no-op or an invalid drop must never open a confirmation or send a request.
 - src/lib/mediaFreshness.ts (26 lines) - Supporting documents and extraction updates do not replace the post's media.
 - src/lib/mergeSourceChecks.ts (66 lines) - Normalize known aliases without conflating different pages or meaningful query parameters.
 - src/lib/pendingCheckProgress.ts (21 lines) - Saved pending counts describe the earlier check; current file states describe the work still running.
@@ -433,13 +437,14 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/pages/Configurations/OAuthIntegrations.tsx (802 lines) - o auth integrations (pages  configurations)
 - src/pages/Configurations/ReviewPrecedentsTable.tsx (129 lines) - review precedents table (pages  configurations)
 - src/pages/Configurations/RoleApiPermissions.tsx (411 lines) - We order actions so they appear logically: CREATE, READ (VIEW), UPDATE, DELETE
+- src/pages/Configurations/RoleAssignmentPage.tsx (23 lines) - role assignment page (pages  configurations)
 - src/pages/Configurations/RoleGroupPermissions.tsx (488 lines) - role group permissions (pages  configurations)
 - src/pages/Configurations/RoleMcpToolPermissions.tsx (306 lines) - Left panel search
 - src/pages/Configurations/Roles.tsx (799 lines) - roles (pages  configurations)
 - src/pages/Configurations/RuleTrainingTable.tsx (257 lines) - rule training table (pages  configurations)
 - src/pages/Configurations/TrainingContentQuickOpen.tsx (217 lines) - training content quick open (pages  configurations)
 - src/pages/Configurations/TrainingDataPage.tsx (123 lines) - training data page (pages  configurations)
-- src/pages/Configurations/UserRoleAssignment.tsx (477 lines) - A user's brand access, with every active brand to choose from.
+- src/pages/Configurations/UserRoleAssignment.tsx (391 lines) - A person can hold several roles; what they can do is everything those roles allow together.
 - src/pages/Configurations/Users.tsx (692 lines) - users (pages  configurations)
 - src/pages/Configurations/aiStatus/AiCoresGrid.tsx (78 lines) - ai cores grid (pages  configurations ai status)
 - src/pages/Configurations/aiStatus/AiErrorsDialog.tsx (110 lines) - ai errors dialog (pages  configurations ai status)
@@ -447,6 +452,11 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/pages/Configurations/aiStatus/AiPipelineTelemetry.tsx (179 lines) - ai pipeline telemetry (pages  configurations ai status)
 - src/pages/Configurations/aiStatus/AiSummaryCards.tsx (140 lines) - ai summary cards (pages  configurations ai status)
 - src/pages/Configurations/aiStatus/statusStyles.ts (31 lines) - status styles (pages  configurations ai status)
+- src/pages/Configurations/managerTeams/ManagerTeams.tsx (36 lines) - manager teams (pages  configurations manager teams)
+- src/pages/Configurations/managerTeams/ReviewerCard.tsx (29 lines) - reviewer card (pages  configurations manager teams)
+- src/pages/Configurations/managerTeams/TeamGroup.tsx (34 lines) - team group (pages  configurations manager teams)
+- src/pages/Configurations/managerTeams/TeamMoveDialog.tsx (27 lines) - team move dialog (pages  configurations manager teams)
+- src/pages/Configurations/managerTeams/UserBrandAccess.tsx (53 lines) - user brand access (pages  configurations manager teams)
 - src/pages/ContentCalendar/CalendarDayPosts.tsx (42 lines) - Collisions stay together while every post keeps its own selectable card.
 - src/pages/ContentCalendar/CalendarPostCard.tsx (86 lines) - calendar post card (pages  content calendar)
 - src/pages/ContentCalendar/CalendarViews.tsx (89 lines) - calendar views (pages  content calendar)
@@ -487,6 +497,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/services/errorReporting.ts (75 lines) - error reporting (services)
 - src/services/flagOutcomeService.ts (7 lines) - flag outcome service (services)
 - src/services/helper.ts (56 lines) - Raw `detail` from the response: a string, an object such as `{ message, missing }`, or FastAPI's validation list.
+- src/services/managerTeamService.ts (13 lines) - manager team service (services)
 - src/services/oauthService.ts (165 lines) - oauth service (services)
 - src/services/pendingCheckPolling.ts (33 lines) - One status request at a time; late responses cannot update a closed or superseded check.
 - src/services/performanceService.ts (14 lines) - Left out, the server picks: the team's posts for reviewers and managers, your own for creators.
@@ -512,6 +523,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/types/flagOutcome.ts (11 lines) - flag outcome (types)
 - src/types/flagReview.ts (45 lines) - A reviewer's dismissal of an automated compliance flag on one version.
 - src/types/imageProvenance.ts (16 lines) - Saved answer to the post's required AI-image disclosure question.
+- src/types/managerTeams.ts (25 lines) - manager teams (types)
 - src/types/performance.ts (124 lines) - Post performance: how live posts are doing on each platform, and whether the reaction is still positive.
 - src/types/postApprovalSuggestions.ts (12 lines) - post approval suggestions (types)
 - src/types/postTextReview.ts (28 lines) - post text review (types)

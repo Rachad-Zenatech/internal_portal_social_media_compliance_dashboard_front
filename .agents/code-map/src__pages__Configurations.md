@@ -76,6 +76,9 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
     - `togglePermission` (fn) L209
     - `handleRoleSelect` (fn) L219
 
+## src/pages/Configurations/RoleAssignmentPage.tsx (23 lines) - role assignment page (pages  configurations)
+- `RoleAssignmentPage` (export function) L6
+
 ## src/pages/Configurations/RoleGroupPermissions.tsx (488 lines) - role group permissions (pages  configurations)
 - `PermissionGroup` (type) L14
 - `PermissionModule` (type) L21
@@ -144,19 +147,10 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 - `AiCapacity` (function) L30
 - `TrainingDataPage` (export function) L97
 
-## src/pages/Configurations/UserRoleAssignment.tsx (477 lines) - A user's brand access, with every active brand to choose from.
-- `UserBrands` (interface) L15 - A user's brand access, with every active brand to choose from.
-- `UserRoleAssignment` (export function) L20
-    - `queryClient` (fn) L22
-    - `saveBrandsMutation` (fn) L64
-    - `saveMutation` (fn) L74
-    - `setRole` (fn) L87 - Clicking a role adds it to the user's roles, or takes it away if they already have it.
-    - `handleUserSelect` (fn) L90
-    - `filteredUsers` (fn) L95
-- `SelectableTreeNode` (const) L315 - Recursive component for Tree Node in UserRoleAssignment
-- `RoleTree` (function) L397 - Tree Diagram Component
-    - `childrenMap` (fn) L400
-    - `toggleNode` (fn) L437
+## src/pages/Configurations/UserRoleAssignment.tsx (391 lines) - A person can hold several roles; what they can do is everything those roles allow together.
+- `UserRoleAssignment` (export function) L16
+- `SelectableTreeNode` (const) L229 - Recursive component for Tree Node in UserRoleAssignment
+- `RoleTree` (function) L311 - Tree Diagram Component
 
 ## src/pages/Configurations/Users.tsx (692 lines) - users (pages  configurations)
 - `Users` (export function) L58

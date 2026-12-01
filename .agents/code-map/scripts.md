@@ -15,3 +15,5 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 ## scripts/verify_hosted_highlights.py (61 lines) - Verify that CloudFront serves this build's script-highlight assets after deployment.
 - `fetch` (def) L11
 - `main` (def) L17
+
+## scripts/verify_manager_teams.py (97 lines) - Browser regression for manager teams, access previews and independent creators.

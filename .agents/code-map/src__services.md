@@ -86,6 +86,9 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 - `SESSION_EXPIRED_EVENT` (export const) L23 - Fired on window when the server says the sign-in is no longer valid (e.g.
 - `handleResponse` (export function) L25
 
+## src/services/managerTeamService.ts (13 lines) - manager team service (services)
+- `managerTeamService` (export const) L4
+
 ## src/services/oauthService.ts (165 lines) - oauth service (services)
 - `OAuthProvider` (export type) L3
 - `ConnectionStatus` (export type) L15
