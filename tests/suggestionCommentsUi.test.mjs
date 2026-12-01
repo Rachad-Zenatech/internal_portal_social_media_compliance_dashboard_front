@@ -29,7 +29,7 @@ const original='<p>Keep <a href="https://example.com">this link</a>. Original pa
 const start=Array.from(original.slice(0,original.indexOf('Original passage'))).length;
 const first={id:'own',start,end:start+16,before_html:'Original passage',after_html:'First alternative',before_text:'Original passage',after_text:'First alternative',formatting:false,applicable:true,can_withdraw:true,revision:'original',author_id:'alice',author_name:'Alice Reviewer',created_at:'2026-11-30T16:00:00Z',status:'PENDING',version:1,platform:null,replies:[]};
 const second={...first,id:'other',author_id:'bob',author_name:'Bob Reviewer',after_html:'Second alternative',after_text:'Second alternative',can_withdraw:false,replies:[{id:'reply',author_id:'alice',author_name:'Alice Reviewer',created_at:'2026-11-30T16:01:00Z',text:'Please check the wording.'}]};
-let data={text:'Keep this link. Original passage remains here.',html:original,revision:'original',platform:null,platforms:['FACEBOOK'],can_suggest:true,can_resolve:false,can_reply:true,editing:null,pending_count:2,suggestions:[first,second]};
+let data={text:'Keep this link. Original passage remains here.',html:original,revision:'original',platform:null,platforms:['FACEBOOK'],can_suggest:true,can_resolve:true,can_reply:true,editing:null,pending_count:2,suggestions:[first,second]};
 let withdrawals=0,opened=0;
 const check=(condition,message)=>{if(!condition)throw Error(message)};
 const until=async(fn)=>{for(let i=0;i<300;i++){if(fn())return;await new Promise(r=>setTimeout(r,20))}throw Error('Timed out: '+fn)};
@@ -46,7 +46,7 @@ window.fetch=async(input,init={})=>{
 };
 function App(){const [post,setPost]=React.useState('post');useOpenSuggestionComments(post,()=>{opened++});return <QueryClientProvider client={client}>
  <button id="next-post" onClick={()=>setPost("next")}>Next post</button><main id="document"><TextSuggestions submissionId={post} commentsPlacement="panel" allowEdit/></main>
- <aside id="comments"><h2>Comments</h2><SuggestionComments submissionId={post}/></aside>
+ <aside id="comments"><h2>Comments</h2><SuggestionComments submissionId={post} creator={false}/></aside>
  </QueryClientProvider>}
 createRoot(document.getElementById('root')).render(<App/>);
 (async()=>{try{
@@ -56,7 +56,7 @@ createRoot(document.getElementById('root')).render(<App/>);
  check(!document.querySelector('select'),'Default text platform selector remains');
  check(comments.querySelectorAll('[data-suggestion-card]').length===2,'Suggestions missing from Comments');
  check(doc.querySelector('[aria-label="Text with suggestions"]').textContent.includes('First alternative'),'First alternative missing');
- check(!doc.querySelector('[aria-label="Text with suggestions"]').textContent.includes('Second alternative'),'Overlapping alternatives were stacked together');
+ check(doc.querySelector('[aria-label="Text with suggestions"]').textContent.includes('Second alternative'),'An overlapping alternative was hidden');
  comments.querySelector('[data-suggestion-card="other"] button[aria-label^="Show"]').click();
  await until(()=>doc.querySelector('[data-suggestion-id="other"].outline'));
  check(opened>0,'Selecting a suggestion did not open Comments');
@@ -81,7 +81,7 @@ createRoot(document.getElementById('root')).render(<App/>);
  button(doc,'Edit text').click();await until(()=>doc.querySelector('.tiptap'));
  await until(()=>doc.querySelector('.tiptap [aria-label="Saved suggested insertion"]'));
  check(doc.querySelector('.tiptap [aria-label="Saved suggested deletion"]').textContent==='Original passage','Saved redline lost grouped original phrase on Edit');
- check(doc.querySelector('.tiptap [aria-label="Saved suggested insertion"]').textContent==='Second alternative','Saved green alternative disappeared on Edit');
+ check(doc.querySelector('.tiptap [aria-label="Saved suggested insertion"][data-suggestion-id="other"]').textContent==='Second alternative','Saved green alternative disappeared on Edit');
  const editor=doc.querySelector('.tiptap');
  const walker=document.createTreeWalker(editor,NodeFilter.SHOW_TEXT);let node;
  while(node=walker.nextNode()){if(node.parentElement.closest('[contenteditable="false"]'))continue;if(node.textContent.includes('Original passage'))break;}
@@ -91,8 +91,9 @@ createRoot(document.getElementById('root')).render(<App/>);
  await until(()=>editor.querySelector('[aria-label="Suggested insertion"]'));
  check(editor.querySelector('[aria-label="Suggested deletion"]').textContent==='Original passage','New overlapping edit lost original selection');
  check(editor.querySelector('[aria-label="Suggested insertion"]').textContent==='Another proposal','New overlapping proposal is not visible live');
- check(!editor.querySelector('[aria-label="Saved suggested insertion"]'),'Saved alternative stacks over the new active edit');
+ check(editor.querySelector('[aria-label="Saved suggested insertion"][data-suggestion-id="other"]')?.textContent==='Second alternative','Editing hid an existing overlapping alternative');
  button(doc,'Cancel').click();await until(()=>!doc.querySelector('.tiptap'));
+ check(!button(comments,'Accept')&&!button(comments,'Reject'),'Reviewer can resolve suggestions despite creator-only controls');
  button(comments.querySelector('[data-suggestion-card="own"]'),'Remove suggestion').click();
  await until(()=>document.querySelector('[role="alertdialog"]'));
  check(withdrawals===0,'Suggestion removed before confirmation');

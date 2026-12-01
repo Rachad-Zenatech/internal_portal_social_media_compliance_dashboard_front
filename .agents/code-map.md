@@ -16,7 +16,7 @@ to find the right file.
 | .agents/code-map/src__components__common.md | 5 | 1 KB |
 | .agents/code-map/src__components__compliance.md | 6 | 3 KB |
 | .agents/code-map/src__components__compliance__context.md | 9 | 3 KB |
-| .agents/code-map/src__components__compliance__screener.md | 17 | 5 KB |
+| .agents/code-map/src__components__compliance__screener.md | 18 | 5 KB |
 | .agents/code-map/src__components__dashboard.md | 8 | 6 KB |
 | .agents/code-map/src__components__script.md | 27 | 13 KB |
 | .agents/code-map/src__components__scriptdoc.md | 24 | 11 KB |
@@ -85,6 +85,7 @@ to find the right file.
 | .agents/code-map/src__components__submissions__PlatformCaptionsView.md | 1 | 1 KB |
 | .agents/code-map/src__components__submissions__PostApprovalSuggestionNotice.md | 1 | 1 KB |
 | .agents/code-map/src__components__submissions__PostDetailParts.md | 1 | 1 KB |
+| .agents/code-map/src__components__submissions__PostNextStepNotice.md | 1 | 1 KB |
 | .agents/code-map/src__components__submissions__PostPreview.md | 1 | 1 KB |
 | .agents/code-map/src__components__submissions__PostStepNav.md | 1 | 1 KB |
 | .agents/code-map/src__components__submissions__PostSteps.md | 1 | 1 KB |
@@ -256,4 +257,4 @@ to find the right file.
 | .agents/code-map/src__pages__SocialMedia.md | 1 | 1 KB |
 | .agents/code-map/src__pages__Submissions.md | 5 | 7 KB |
 | .agents/code-map/src__services.md | 24 | 8 KB |
-| .agents/code-map/src__types.md | 38 | 18 KB |
+| .agents/code-map/src__types.md | 39 | 18 KB |

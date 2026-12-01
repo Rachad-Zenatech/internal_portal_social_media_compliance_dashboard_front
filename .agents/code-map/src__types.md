@@ -147,6 +147,11 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 - `NavScrapeTrack` (export interface) L183
 - `NavPublicMoodResponse` (export interface) L194
 
+## src/types/reviewComment.ts (46 lines) - Active and archived comments share the same attributed response shape.
+- `ReviewCommentCategory` (export type) L2 - Active and archived comments share the same attributed response shape.
+- `ReviewComment` (export interface) L4
+- `ReviewCommentCreate` (export interface) L32
+
 ## src/types/reviewQueue.ts (61 lines) - Video posts with a script stage: where the script is (to link to it).
 - `ReviewQueueItem` (export interface) L6
 - `FeedbackQueueTab` (export type) L60
@@ -245,38 +250,35 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 - `SourceConfirmationsResponse` (export interface) L25
 - `SourceConfirmationRequest` (export interface) L35 - One call: with a claim, does it match the page (null takes it back); without, is the page a good source.
 
-## src/types/submission.ts (520 lines) - submission (types)
-- `SubmissionOptions` (export interface) L19
-- `ReviewerOption` (export interface) L30 - Someone a creator can send content to for review: a reviewer or a super admin.
-- `DueKind` (export type) L40 - Who has to act next: the reviewer (REVIEW) or the creator after changes were requested (REVISION).
-- `TranscriptStatus` (export type) L42
-- `TranscriptSegment` (export interface) L44
-- `SubmissionFile` (export interface) L52
-- `SegmentFlag` (export interface) L77 - Which transcript segments contain flagged wording (same matcher as the check).
-- `StoredCheck` (export type) L88 - The server's rulebook check: title, caption, and (once ready) the video transcript and the text in its images.
-- `AnalysisStep` (export interface) L122 - One part of the post still being read before the rulebook check can score it.
-- `AnalysisProgress` (export interface) L134 - While the check is still reading the post: what's left and when the score is expected.
-- `Submission` (export interface) L144
-- `SubmissionSummary` (export interface) L216
-- `SubmissionVersion` (export interface) L286
-- `ReviewJob` (export interface) L308
-- `ReviewDecisionType` (export type) L326
-- `ReviewDecisionRequest` (export interface) L328
-- `ReviewCommentCategory` (export type) L346
-- `ReviewComment` (export interface) L348
-- `ReviewCommentCreate` (export interface) L376
-- `SubmissionEvent` (export interface) L391
-- `SubmissionHistory` (export interface) L400
-- `VersionView` (export interface) L409 - One submitted version as it was: what was sent, its video, its automated check and its decision.
-- `QueueTab` (export type) L428
-- `ReviewQueueCounts` (export type) L431 - Posts in each Screener tab, plus scripts waiting for a reviewer.
-- `DashboardSummary` (export interface) L434 - The dashboard's activity feed and last-30-days insights (GET /api/submissions/dashboard).
-- `SubmitResult` (export interface) L456
-- `DuplicateDetail` (export interface) L465 - One Submission Details dropdown compared with an earlier post that has the same content and caption.
-- `DuplicateMatch` (export interface) L475 - A post already sent for approval with the same content and caption.
-- `DuplicateReport` (export interface) L490 - blocked: a match overlaps on every detail and the publish date.
-- `DelegationDirection` (export type) L497
-- `Delegation` (export interface) L500 - One hand-off of a post in review, with where the post stands now.
+## src/types/submission.ts (476 lines) - submission (types)
+- `SubmissionOptions` (export interface) L20
+- `ReviewerOption` (export interface) L31 - Someone a creator can send content to for review: a reviewer or a super admin.
+- `DueKind` (export type) L41 - Who has to act next: the reviewer (REVIEW) or the creator after changes were requested (REVISION).
+- `TranscriptStatus` (export type) L43
+- `TranscriptSegment` (export interface) L45
+- `SubmissionFile` (export interface) L53
+- `SegmentFlag` (export interface) L78 - Which transcript segments contain flagged wording (same matcher as the check).
+- `StoredCheck` (export type) L89 - The server's rulebook check: title, caption, and (once ready) the video transcript and the text in its images.
+- `AnalysisStep` (export interface) L123 - One part of the post still being read before the rulebook check can score it.
+- `AnalysisProgress` (export interface) L135 - While the check is still reading the post: what's left and when the score is expected.
+- `Submission` (export interface) L145
+- `SubmissionSummary` (export interface) L217
+- `SubmissionVersion` (export interface) L287
+- `ReviewJob` (export interface) L309
+- `ReviewDecisionType` (export type) L327
+- `ReviewDecisionRequest` (export interface) L329
+- `SubmissionEvent` (export interface) L347
+- `SubmissionHistory` (export interface) L356
+- `VersionView` (export interface) L365 - One submitted version as it was: what was sent, its video, its automated check and its decision.
+- `QueueTab` (export type) L384
+- `ReviewQueueCounts` (export type) L387 - Posts in each Screener tab, plus scripts waiting for a reviewer.
+- `DashboardSummary` (export interface) L390 - The dashboard's activity feed and last-30-days insights (GET /api/submissions/dashboard).
+- `SubmitResult` (export interface) L412
+- `DuplicateDetail` (export interface) L421 - One Submission Details dropdown compared with an earlier post that has the same content and caption.
+- `DuplicateMatch` (export interface) L431 - A post already sent for approval with the same content and caption.
+- `DuplicateReport` (export interface) L446 - blocked: a match overlaps on every detail and the publish date.
+- `DelegationDirection` (export type) L453
+- `Delegation` (export interface) L456 - One hand-off of a post in review, with where the post stands now.
 
 ## src/types/submissionContent.ts (5 lines) - AD: paid social ad.
 - `ContentType` (export type) L2 - AD: paid social ad.

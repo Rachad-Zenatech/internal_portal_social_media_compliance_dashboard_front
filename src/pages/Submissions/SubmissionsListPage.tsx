@@ -1,3 +1,4 @@
+import PostNextStepNotice from "@/components/submissions/PostNextStepNotice";
 import ReviewChecksHeader from "@/components/submissions/ReviewChecksHeader";
 import { approvedForFinalEdits } from "@/lib/reviewOutcome";
 import { CONTENT_TYPE_LABELS } from "@/lib/postContentTypes";
@@ -722,15 +723,7 @@ function ReviewCard({
       </div>
 
       {/* The next step and its buttons, up top so it's the first thing to act on */}
-      <section className="border-y border-border/70 bg-muted/30 px-5 py-3">
-        <div className={`flex gap-3 ${summary.status === "APPROVED" && mine ? "flex-col items-start" : "flex-wrap items-center justify-between"}`}>
-          <div className="min-w-0">
-            <p className="text-sm font-semibold text-foreground">{footerTitle}</p>
-            {footerNote && <p className="text-[11px] text-muted-foreground">{footerNote}</p>}
-          </div>
-          {actions && <div className="min-w-0">{actions}</div>}
-        </div>
-      </section>
+      <PostNextStepNotice title={footerTitle} note={footerNote} actions={actions} stacked={summary.status === "APPROVED" && mine} />
 
       {/* Media and the facts that matter for the review */}
       <div className="grid gap-5 px-5 pt-4 pb-5 @xl:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">

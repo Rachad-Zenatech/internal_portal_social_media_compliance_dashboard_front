@@ -64,6 +64,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/components/compliance/screener/ReviewerTextNotes.tsx (28 lines) - reviewer text notes (components compliance screener)
 - src/components/compliance/screener/ScriptReviewNotice.tsx (18 lines) - script review notice (components compliance screener)
 - src/components/compliance/screener/SuggestingTextEditor.tsx (60 lines) - suggesting text editor (components compliance screener)
+- src/components/compliance/screener/sentimentTileLabels.ts (9 lines) - sentiment tile labels (components compliance screener)
 - src/components/dashboard/CreatorDashboard.tsx (446 lines) - creator dashboard (components dashboard)
 - src/components/dashboard/CreatorStats.tsx (98 lines) - creator stats (components dashboard)
 - src/components/dashboard/DashboardHeader.tsx (13 lines) - Page title with a one-line subtitle on the left and controls on the right (they wrap under the title on phones)
@@ -188,6 +189,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/components/submissions/PlatformCaptionsView.tsx (37 lines) - Read-only: the caption each platform publishes, for reviewers and the post page.
 - src/components/submissions/PostApprovalSuggestionNotice.tsx (30 lines) - post approval suggestion notice (components submissions)
 - src/components/submissions/PostDetailParts.tsx (83 lines) - post detail parts (components submissions)
+- src/components/submissions/PostNextStepNotice.tsx (17 lines) - post next step notice (components submissions)
 - src/components/submissions/PostPreview.tsx (356 lines) - post preview (components submissions)
 - src/components/submissions/PostStepNav.tsx (170 lines) - Pinned flush under the top bar: the negative offsets cancel the page's padding (AppShell's <main> p-2.5/3.5/4), so
 - src/components/submissions/PostSteps.tsx (103 lines) - lg: the dots grow on wide screens (the My posts rows).
@@ -440,7 +442,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/pages/Auth/PendingAccess.tsx (62 lines) - If user somehow gets another role, maybe redirect them to home
 - src/pages/Auth/TestLoginAccounts.tsx (31 lines) - test login accounts (pages  auth)
 - src/pages/Compliance/ComplianceRulesPage.tsx (1703 lines) - compliance rules page (pages  compliance)
-- src/pages/Compliance/ContentScreenerPage.tsx (1235 lines) - content screener page (pages  compliance)
+- src/pages/Compliance/ContentScreenerPage.tsx (1229 lines) - content screener page (pages  compliance)
 - src/pages/Compliance/MessagingContextPage.tsx (87 lines) - messaging context page (pages  compliance)
 - src/pages/Compliance/VideoComplianceScannerPage.tsx (2858 lines) - video compliance scanner page (pages  compliance)
 - src/pages/Configurations/AiStatusPage.tsx (85 lines) - ai status page (pages  configurations)
@@ -499,7 +501,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/pages/Submissions/PostRedirect.tsx (16 lines) - post redirect (pages  submissions)
 - src/pages/Submissions/ScriptChangesPage.tsx (557 lines) - script changes page (pages  submissions)
 - src/pages/Submissions/SubmissionsLayout.tsx (11 lines) - One content area: the portal and the new-submission form.
-- src/pages/Submissions/SubmissionsListPage.tsx (1505 lines) - submissions list page (pages  submissions)
+- src/pages/Submissions/SubmissionsListPage.tsx (1498 lines) - submissions list page (pages  submissions)
 - src/services/apiClient.ts (355 lines) - api client (services)
 - src/services/approvalPathService.ts (11 lines) - approval path service (services)
 - src/services/backgroundScriptChecks.ts (61 lines) - Own the promise outside React: unmounting a page only unsubscribes its display.
@@ -543,6 +545,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/types/postApprovalSuggestions.ts (13 lines) - post approval suggestions (types)
 - src/types/postTextReview.ts (28 lines) - post text review (types)
 - src/types/publicMood.ts (202 lines) - Public mood: how people online currently feel about the topics a post touches (social listening).
+- src/types/reviewComment.ts (46 lines) - Active and archived comments share the same attributed response shape.
 - src/types/reviewQueue.ts (61 lines) - Video posts with a script stage: where the script is (to link to it).
 - src/types/reviewRouting.ts (11 lines) - review routing (types)
 - src/types/reviewScore.ts (6 lines) - Effective score after dismissed flags, and the minimum required for approval.
@@ -554,7 +557,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/types/sentiment.ts (220 lines) - Gemini sentiment analysis of a submission (advisory; mirrors backend models/sentiment_model.py).
 - src/types/sourceLink.ts (69 lines) - As the server's source check gives it: the source says it, says otherwise, doesn't say it, or a person decides.
 - src/types/sourceTrust.ts (42 lines) - People's calls on the sources a post was checked against, and the standing a site earns from reviewers' calls.
-- src/types/submission.ts (520 lines) - submission (types)
+- src/types/submission.ts (476 lines) - submission (types)
 - src/types/submissionContent.ts (5 lines) - AD: paid social ad.
 - src/types/submissionOptions.ts (18 lines) - Brand and publishing account choices used by submission forms.
 - src/types/submissionSchedule.ts (7 lines) - Calendar timing displayed alongside the server's review status.

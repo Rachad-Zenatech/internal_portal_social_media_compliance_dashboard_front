@@ -77,3 +77,6 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 ## src/components/compliance/screener/SuggestingTextEditor.tsx (60 lines) - suggesting text editor (components compliance screener)
 - `SuggestingTextEditor` (export function) L21
 - `plainHtml` (function) L57
+
+## src/components/compliance/screener/sentimentTileLabels.ts (9 lines) - sentiment tile labels (components compliance screener)
+- `SENTIMENT_TILE` (export const) L3

@@ -1,3 +1,4 @@
+import { SENTIMENT_TILE } from "@/components/compliance/screener/sentimentTileLabels";
 import { useTextSuggestions } from "@/hooks/useTextSuggestions";
 import { useOpenSuggestionComments } from "@/hooks/useSuggestionNavigation";
 import { FlaggedMoments } from "@/components/video/VideoCheckTimeline";
@@ -412,13 +413,6 @@ function PostView({
 // ---------------------------------------------------------------------------
 
 /** How the sentiment analysis read, in a word, for the glance tile. */
-const SENTIMENT_TILE: Record<string, { label: string; tone: GlanceTile["tone"] }> = {
-  NO_CONCERNS: { label: "No concerns", tone: "ok" },
-  REVIEW_SUGGESTED: { label: "Review suggested", tone: "warn" },
-  SIGNIFICANT_CONCERNS: { label: "Concerns", tone: "bad" },
-  INSUFFICIENT_INFORMATION: { label: "Not enough to judge", tone: "muted" },
-};
-
 type PanelTab = "comments" | "compliance" | "sentiment" | "mood" | "script";
 
 function ReviewPanel({

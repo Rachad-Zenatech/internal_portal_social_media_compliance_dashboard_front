@@ -34,7 +34,7 @@
       "reason": "Over the limit when the check was introduced; split it when you next work on it."
     },
     "src/pages/Compliance/ContentScreenerPage.tsx": {
-      "max_lines": 1235,
+      "max_lines": 1228,
       "reason": "Over the limit when the check was introduced; split it when you next work on it."
     },
     "src/pages/Compliance/VideoComplianceScannerPage.tsx": {
@@ -66,7 +66,7 @@
       "reason": "Over the limit when the check was introduced; split it when you next work on it."
     },
     "src/pages/Submissions/NewSubmissionPage.tsx": {
-      "max_lines": 2292,
+      "max_lines": 2288,
       "reason": "Over the limit when the check was introduced; split it when you next work on it."
     },
     "src/pages/Submissions/ScriptChangesPage.tsx": {
@@ -74,11 +74,7 @@
       "reason": "Over the limit when the check was introduced; split it when you next work on it."
     },
     "src/pages/Submissions/SubmissionsListPage.tsx": {
-      "max_lines": 1554,
-      "reason": "Over the limit when the check was introduced; split it when you next work on it."
-    },
-    "src/types/submission.ts": {
-      "max_lines": 519,
+      "max_lines": 1497,
       "reason": "Over the limit when the check was introduced; split it when you next work on it."
     }
   },
@@ -220,7 +216,7 @@
       "kind": "jsx_return"
     },
     "src/pages/Compliance/ContentScreenerPage.tsx#ReviewPanel": {
-      "max_lines": 271,
+      "max_lines": 270,
       "kind": "jsx_return"
     },
     "src/pages/Compliance/VideoComplianceScannerPage.tsx#TabIcon": {
@@ -308,7 +304,7 @@
       "kind": "jsx_return"
     },
     "src/pages/Submissions/SubmissionsListPage.tsx#ReviewCard": {
-      "max_lines": 223,
+      "max_lines": 215,
       "kind": "jsx_return"
     },
     "src/pages/Submissions/SubmissionsListPage.tsx#SubmissionsListPage": {

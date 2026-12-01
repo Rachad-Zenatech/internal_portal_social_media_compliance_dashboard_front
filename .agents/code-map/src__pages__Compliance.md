@@ -29,50 +29,50 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
     - `handleSubmitForm` (fn) L460
     - `handleRunScanner` (fn) L532
 
-## src/pages/Compliance/ContentScreenerPage.tsx (1235 lines) - content screener page (pages  compliance)
-- `scoreOf` (const) L103
-- `isFailing` (const) L104
-- `hasCritical` (const) L108
-- `deadlineOf` (const) L110 - The deadline that matters on this tab: the reviewer's (or the creator's, when sent back).
-- `matches` (function) L112
-- `dueText` (function) L132 - Overdue 2 days" / "Due today, 5:00 PM" / "Due Fri, Oct 30", coloured by urgency.
-- `CheckingBadge` (function) L147 - Checking · ~35 s" while the post is still being read.
-    - `countdown` (fn) L148
-- `ScoreBadge` (function) L159
-- `Flag` (interface) L177
-- `flagsOf` (function) L186
-    - `caption` (fn) L189
-- `escapeRe` (const) L210
-- `HighlightedCaption` (export function) L213 - The caption with every flagged phrase highlighted.
-- `PostView` (function) L234
-    - `toggle` (fn) L289
-    - `step` (fn) L295
-- `PanelTab` (type) L422
-- `ReviewPanel` (function) L424
-    - `suggestedEdits` (fn) L462
-    - `suggestions` (fn) L466
-- `useFlags` (function) L821 - Flags, with this version's dismissals, for one post.
-    - `flags` (fn) L822
-    - `dismissed` (fn) L824
-- `Workspace` (function) L829 - The selected post: media in the middle, the review panel on the right.
-    - `suggestions` (fn) L844
-    - `seek` (fn) L857
-- `QueueStrip` (function) L932 - The queue collapsed to a slim strip of thumbnails, each with a dot for how its check went.
-- `ContentScreenerPage` (export function) L984
-    - `navigate` (fn) L992
-    - `options` (fn) L1009
-    - `labels` (fn) L1010
-    - `items` (fn) L1019
-    - `visible` (fn) L1021
-    - `rows` (fn) L1022
-    - `paged` (fn) L1024 - 20 to a page; a new tab, search, filter or order starts from the first page.
-    - `shownLinked` (fn) L1026 - A post opened from a link (?id=...) shows on its page once the queue has loaded.
-    - `renderPostRow` (fn) L1039
-    - `brands` (fn) L1075
-    - `platforms` (fn) L1076
-    - `brandLabel` (fn) L1077
-    - `setCollapsed` (fn) L1081
-    - `pick` (fn) L1090
+## src/pages/Compliance/ContentScreenerPage.tsx (1229 lines) - content screener page (pages  compliance)
+- `scoreOf` (const) L104
+- `isFailing` (const) L105
+- `hasCritical` (const) L109
+- `deadlineOf` (const) L111 - The deadline that matters on this tab: the reviewer's (or the creator's, when sent back).
+- `matches` (function) L113
+- `dueText` (function) L133 - Overdue 2 days" / "Due today, 5:00 PM" / "Due Fri, Oct 30", coloured by urgency.
+- `CheckingBadge` (function) L148 - Checking · ~35 s" while the post is still being read.
+    - `countdown` (fn) L149
+- `ScoreBadge` (function) L160
+- `Flag` (interface) L178
+- `flagsOf` (function) L187
+    - `caption` (fn) L190
+- `escapeRe` (const) L211
+- `HighlightedCaption` (export function) L214 - The caption with every flagged phrase highlighted.
+- `PostView` (function) L235
+    - `toggle` (fn) L290
+    - `step` (fn) L296
+- `PanelTab` (type) L416 - How the sentiment analysis read, in a word, for the glance tile.
+- `ReviewPanel` (function) L418
+    - `suggestedEdits` (fn) L456
+    - `suggestions` (fn) L460
+- `useFlags` (function) L815 - Flags, with this version's dismissals, for one post.
+    - `flags` (fn) L816
+    - `dismissed` (fn) L818
+- `Workspace` (function) L823 - The selected post: media in the middle, the review panel on the right.
+    - `suggestions` (fn) L838
+    - `seek` (fn) L851
+- `QueueStrip` (function) L926 - The queue collapsed to a slim strip of thumbnails, each with a dot for how its check went.
+- `ContentScreenerPage` (export function) L978
+    - `navigate` (fn) L986
+    - `options` (fn) L1003
+    - `labels` (fn) L1004
+    - `items` (fn) L1013
+    - `visible` (fn) L1015
+    - `rows` (fn) L1016
+    - `paged` (fn) L1018 - 20 to a page; a new tab, search, filter or order starts from the first page.
+    - `shownLinked` (fn) L1020 - A post opened from a link (?id=...) shows on its page once the queue has loaded.
+    - `renderPostRow` (fn) L1033
+    - `brands` (fn) L1069
+    - `platforms` (fn) L1070
+    - `brandLabel` (fn) L1071
+    - `setCollapsed` (fn) L1075
+    - `pick` (fn) L1084
 
 ## src/pages/Compliance/MessagingContextPage.tsx (87 lines) - messaging context page (pages  compliance)
 - `MessagingContextPage` (export function) L22 - Messaging Context: the background the content analysis is given, so it judges tone against the brand's voice,  the platform and the audie...
