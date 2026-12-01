@@ -27,6 +27,30 @@ export const captionTextId = (submissionId: string) => `review-caption-${submiss
 /** A comment click must only highlight its caption, never its own quoted comment body. */
 export function highlightCaptionNote(submissionId: string, body: string): (() => void) | null {
   const quote = captionNoteExcerpt(body);
-  const caption = document.getElementById(captionTextId(submissionId));
-  return quote && caption ? locateInElement(quote, caption) : null;
+  if (!quote) return null;
+  const id = captionTextId(submissionId);
+  let caption: HTMLElement | null = null;
+  let clear: (() => void) | null = null;
+  let frame = 0;
+  const paint = () => {
+    clear?.();
+    caption = document.getElementById(id);
+    clear = caption ? locateInElement(quote, caption) : null;
+  };
+  // Caption queries and rich-text renders can replace the nodes held by a Range.
+  // Keep the selected comment attached to its wording through those updates.
+  const observer = new MutationObserver((records) => {
+    const current = document.getElementById(id);
+    if (current !== caption || records.some((record) => caption?.contains(record.target))) {
+      window.cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(paint);
+    }
+  });
+  paint();
+  observer.observe(document.body, { childList: true, characterData: true, subtree: true });
+  return () => {
+    observer.disconnect();
+    window.cancelAnimationFrame(frame);
+    clear?.();
+  };
 }

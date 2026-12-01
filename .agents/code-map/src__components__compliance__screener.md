@@ -21,7 +21,7 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 ## src/components/compliance/screener/CaptionNoteDialog.tsx (32 lines) - caption note dialog (components compliance screener)
 - `CaptionNoteDialog` (export function) L5
 
-## src/components/compliance/screener/MarkedReviewerCaption.tsx (33 lines) - Show saved caption paragraphs and lists, retaining clickable rule highlights.
+## src/components/compliance/screener/MarkedReviewerCaption.tsx (34 lines) - Show saved caption paragraphs and lists, retaining clickable rule highlights.
 - `escapePattern` (const) L5
 - `MarkedReviewerCaption` (export function) L8 - Show saved caption paragraphs and lists, retaining clickable rule highlights.
 
@@ -50,8 +50,8 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 - `Props` (interface) L7
 - `ReviewRichTextEditor` (export function) L13 - Review the actual formatted caption, preserving links, emphasis and whitespace while editing.
 
-## src/components/compliance/screener/ReviewerCaption.tsx (45 lines) - reviewer caption (components compliance screener)
-- `ReviewerCaption` (export function) L9
+## src/components/compliance/screener/ReviewerCaption.tsx (13 lines) - reviewer caption (components compliance screener)
+- `ReviewerCaption` (export function) L4
 
 ## src/components/compliance/screener/ReviewerComplianceRecheck.tsx (20 lines) - Keep a manual retry beside the reviewer's compliance results.
 - `ReviewerComplianceRecheck` (export function) L6 - Keep a manual retry beside the reviewer's compliance results.
@@ -65,8 +65,15 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 - `MetaField` (function) L37
 - `ApprovalDeadline` (function) L46
 
-## src/components/compliance/screener/ReviewerPostText.tsx (24 lines) - reviewer post text (components compliance screener)
-- `ReviewerPostText` (export function) L8
+## src/components/compliance/screener/ReviewerPostText.tsx (28 lines) - reviewer post text (components compliance screener)
+- `ReviewerPostText` (export function) L9
+
+## src/components/compliance/screener/ReviewerTextNotes.tsx (28 lines) - reviewer text notes (components compliance screener)
+- `ReviewerTextNotes` (export function) L8
 
 ## src/components/compliance/screener/ScriptReviewNotice.tsx (18 lines) - script review notice (components compliance screener)
 - `ScriptReviewNotice` (export function) L4
+
+## src/components/compliance/screener/SuggestingTextEditor.tsx (60 lines) - suggesting text editor (components compliance screener)
+- `SuggestingTextEditor` (export function) L21
+- `plainHtml` (function) L57

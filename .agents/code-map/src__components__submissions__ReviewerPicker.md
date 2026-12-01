@@ -4,5 +4,5 @@
 
 Each symbol shows its start line (`L<n>`); read from there to the next symbol's line, not the whole file.
 
-## src/components/submissions/ReviewerPicker.tsx (106 lines) - Already on the post, and staying on it.
+## src/components/submissions/ReviewerPicker.tsx (58 lines) - Already on the post, and staying on it.
 - `ReviewerPicker` (export function) L10 - Who a post goes to: the reviewers who can approve it and, in their own box, suggesting reviewers (who can comment and  suggest edits).

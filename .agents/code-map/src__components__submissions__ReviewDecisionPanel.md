@@ -4,11 +4,7 @@
 
 Each symbol shows its start line (`L<n>`); read from there to the next symbol's line, not the whole file.
 
-## src/components/submissions/ReviewDecisionPanel.tsx (353 lines) - The submission fields the review controls need (works for a full Submission or a queue item).
-- `ReviewTarget` (export interface) L20 - The submission fields the review controls need (works for a full Submission or a queue item).
-- `Mode` (type) L55
-- `ReviewDecisionHeader` (function) L57
-- `ReviewDecisionPanel` (export function) L75 - The reviewer's decision for the version in review: approve it for the creator to publish, or  send it back with what to change.
-- `ComplianceReviewNotes` (function) L259 - Compliance findings inform the human decision without requiring the reviewer to run AI.
-- `ManualRulesList` (function) L301 - Review reminders are informational and do not require individual confirmation.
-- `ChangesRequestedBanner` (export function) L321 - For the creator: the reviewer sent it back.
+## src/components/submissions/ReviewDecisionPanel.tsx (83 lines) - False when final approval is with someone else (see approver_names).
+- `ReviewTarget` (export interface) L7
+- `ReviewDecisionPanel` (export function) L42
+- `ChangesRequestedBanner` (export function) L51

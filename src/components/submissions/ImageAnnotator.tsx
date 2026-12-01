@@ -165,7 +165,7 @@ export default function ImageAnnotator({
         const resolved = Boolean(c.resolved_at);
         return (
           <button
-            key={c.id}
+            key={c.id} data-review-comment-id={c.id}
             type="button"
             onPointerDown={(e) => e.stopPropagation()}
             onPointerUp={(e) => e.stopPropagation()}

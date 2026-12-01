@@ -38,13 +38,13 @@ export default function RevisionPublishActions(props: {
         </div>
         {timing.usesIntendedDate && <label className="flex items-center gap-2 text-sm"><Checkbox checked={timing.dateConfirmed} onCheckedChange={(checked) => timing.onDateConfirmed(checked === true)} disabled={props.submitting} />Confirm the intended publish date</label>}
         {(props.dateError || !timing.validDate) && <p role="alert" className="text-xs text-destructive">Choose a final publish date and time in the future.</p>}
-        <p className="text-xs text-muted-foreground">Your corrected post will be checked and added to the calendar without returning to review.</p>
+        <p className="text-xs text-muted-foreground">Your post will be checked and added to the calendar without returning to review.</p>
       </div>
       <AlertDialog open={timing.confirmOpen} onOpenChange={timing.setConfirmOpen}>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Confirm publish</AlertDialogTitle>
-            <AlertDialogDescription>Check your corrected post and schedule it for {when}? Calendar publishing is simulated in this browser.</AlertDialogDescription>
+            <AlertDialogDescription>Check your post and schedule it for {when}? Calendar publishing is simulated in this browser.</AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>

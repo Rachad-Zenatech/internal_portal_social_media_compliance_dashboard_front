@@ -1,5 +1,7 @@
-import { formatDistanceToNow } from "date-fns";
-import { Check, Clock, Reply, RotateCcw, ScanSearch, ShieldCheck, Trash2, X } from "lucide-react";
+import { format } from "@/lib/userDates";
+import { useUserTimezone } from "@/hooks/useUserTimezone";
+import { Button } from "@/components/ui/button";
+import { Check, Clock, Reply, RotateCcw, ScanSearch, Trash2, X } from "lucide-react";
 
 import { AreaTag, formatSec, labelFor, regionNumbers, toneFor } from "@/components/submissions/commentParts";
 import { useReviewComments } from "@/hooks/useReview";
@@ -42,15 +44,19 @@ function CommentHeader({
   onSeek?: (sec: number) => void;
   onShowRegion?: (c: ReviewComment) => void;
 }) {
+  useUserTimezone();
+  const name = c.author_name?.trim() || "Someone";
+  const initials = name.split(/\s+/).map(word => word[0]).slice(0, 2).join("");
+  const time = format(new Date(c.created_at), "MMM d, h:mm a zzz");
+  const category = labelFor(c.category);
   return (
-    <div className="flex flex-wrap items-center gap-1.5">
-      <span className="font-semibold text-foreground">{c.author_name ?? "Someone"}</span>
-      {c.from_reviewer && (
-        <span className="inline-flex items-center gap-0.5 rounded bg-blue-500/10 px-1 py-px text-[10px] font-semibold text-blue-700 dark:text-blue-300">
-          <ShieldCheck className="w-3 h-3" /> Reviewer
-        </span>
-      )}
-      <span className={`rounded px-1 py-px text-[10px] font-semibold ${toneFor(c.category)}`}>{labelFor(c.category)}</span>
+    <div className="space-y-2">
+      <div className="flex items-center gap-2">
+        <span aria-hidden="true" className="flex size-8 shrink-0 items-center justify-center rounded-full bg-blue-500 text-xs font-semibold text-white">{initials}</span>
+        <div className="min-w-0"><p className="truncate text-sm font-medium text-foreground">{name}</p><p className="text-[11px] text-muted-foreground">{time}</p></div>
+      </div>
+      <div className="flex flex-wrap items-center gap-1.5 empty:hidden">
+        {category !== "Note" && <span className={`rounded px-1.5 py-0.5 text-[10px] font-medium ${toneFor(c.category)}`}>{category}</span>}
       {number != null && (
         <button type="button" disabled={!onShowRegion} onClick={() => onShowRegion?.(c)} className={chip} title={onShowRegion ? "Show this area on the image" : undefined}>
           <ScanSearch className="w-3 h-3" /> Image area {number}
@@ -62,9 +68,7 @@ function CommentHeader({
           {c.end_sec != null && c.end_sec > c.start_sec && `–${formatSec(c.end_sec)}`}
         </button>
       )}
-      <span className="text-[10px] text-muted-foreground ml-auto">
-        {c.version_number > 0 ? `v${c.version_number}` : "draft"} · {formatDistanceToNow(new Date(c.created_at), { addSuffix: true })}
-      </span>
+      </div>
     </div>
   );
 }
@@ -88,8 +92,6 @@ function ReplyQuote({ c, mineParent, parentNumber, onJump }: { c: ReviewComment;
   );
 }
 
-const action = "inline-flex items-center gap-1 font-semibold text-muted-foreground hover:text-foreground";
-
 /** Resolved by whom, and the buttons: reply, mark resolved or reopen, delete. */
 function CommentFooter({
   c,
@@ -106,27 +108,26 @@ function CommentFooter({
 }) {
   const resolved = Boolean(c.resolved_at);
   return (
-    <div className="flex items-center gap-2 text-[10px]">
+    <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
       {resolved && (
         <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-300">
           <Check className="w-3 h-3" /> Resolved{c.resolved_by_name ? ` by ${c.resolved_by_name}` : ""}
         </span>
       )}
-      <span className="flex-1" />
       {onReply && (
-        <button type="button" onClick={onReply} className={action}>
-          <Reply className="w-3 h-3" /> Reply
-        </button>
+        <Button type="button" size="sm" variant="ghost" onClick={onReply} className="gap-1">
+          <Reply className="size-3.5" /> Reply
+        </Button>
       )}
       {canResolve && (
-        <button type="button" onClick={() => onResolve(!resolved)} className={action}>
+        <Button type="button" size="sm" variant="ghost" onClick={() => onResolve(!resolved)} className="gap-1">
           {resolved ? <RotateCcw className="w-3 h-3" /> : <Check className="w-3 h-3" />} {resolved ? "Reopen" : "Mark resolved"}
-        </button>
+        </Button>
       )}
       {c.can_delete && canResolve && (
-        <button type="button" onClick={onDelete} className="inline-flex items-center gap-1 font-semibold text-muted-foreground hover:text-red-600" aria-label="Delete comment">
-          <Trash2 className="w-3 h-3" />
-        </button>
+        <Button type="button" size="icon" variant="ghost" onClick={onDelete} className="size-8 text-muted-foreground hover:text-red-600" aria-label="Delete comment">
+          <Trash2 className="size-3.5" />
+        </Button>
       )}
     </div>
   );
@@ -185,15 +186,15 @@ export function CommentItem({
       onKeyDown={pick ? (e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), pick(e)) : undefined}
       tabIndex={pick ? 0 : undefined}
       aria-pressed={pick ? Boolean(active) : undefined}
-      className={`scroll-mt-4 rounded-lg border p-2.5 text-xs space-y-1.5 transition-colors duration-300 ${
+      className={`scroll-mt-4 rounded-xl border bg-blue-50/70 p-4 text-sm space-y-3 transition-colors duration-300 dark:bg-blue-950/20 ${
         pick ? "cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 hover:border-blue-400/70" : ""
       } ${highlighted ? "ring-2 ring-primary ring-offset-1" : ""} ${
-        active ? "border-blue-500 bg-blue-500/10 ring-2 ring-blue-500 shadow-sm" : resolved ? "border-border/60 bg-card opacity-70" : "border-border/80 bg-card"
+        active ? "border-blue-500 ring-2 ring-blue-100" : resolved ? "border-transparent opacity-75" : "border-transparent"
       }`}
     >
       <CommentHeader c={c} number={number} onSeek={onSeek} onShowRegion={onShowRegion} />
       {c.reply_to_id && !hideQuote && <ReplyQuote c={c} mineParent={mineParent} parentNumber={parentNumber} onJump={onJump} />}
-      <p className={`whitespace-pre-wrap break-words text-foreground ${resolved ? "line-through decoration-muted-foreground/50" : ""}`}>{c.body}</p>
+      <p className="whitespace-pre-wrap break-words text-sm leading-relaxed text-foreground">{c.body}</p>
       <CommentFooter c={c} canResolve={canResolve} onReply={onReply} onResolve={onResolve} onDelete={onDelete} />
     </div>
   );

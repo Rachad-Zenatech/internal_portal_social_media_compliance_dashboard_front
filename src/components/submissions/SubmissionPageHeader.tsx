@@ -4,7 +4,7 @@ import SubmissionStartAnotherButton from "./SubmissionStartAnotherButton";
 
 export default function SubmissionPageHeader({ referenceCode, submissionId }: { referenceCode: string | null; submissionId: string | null }) {
   const title = referenceCode ? "Edit Submission" : "New Submission";
-  const description = "Create a new content submission for compliance review and approval.";
+  const description = "Create a new content submission for feedback and optional suggestions.";
   const subtitle = referenceCode ? `${referenceCode} - ${description}` : description;
   return <DashboardHeader title={title} subtitle={subtitle} actions={submissionId ? <SubmissionStartAnotherButton /> : undefined} />;
 }

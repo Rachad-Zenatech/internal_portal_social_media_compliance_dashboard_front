@@ -1,4 +1,5 @@
 import type { SubmissionSteps } from "./submissionSteps";
+import type { FeedbackQueueTab } from "./reviewQueue";
 export type { PostStepKey, PostStepState, SubmissionSteps } from "./submissionSteps";
 import type { CheckAttempt } from "@/types/checkAttempt";
 import type { PostApprovalSuggestionFields } from "./postApprovalSuggestions";
@@ -424,11 +425,10 @@ export interface VersionView {
 
 export type { CreatorFlagDismissalRequest, FlagDismissReason, FlagReview, FlagVerdict, RuleFlagStats } from "@/types/flagReview";
 
-/** The Content Screener's tabs: waiting on a reviewer, waiting on the creator, decided (last 30 days). */
 export type QueueTab = "review" | "sent_back" | "done";
 
 /** Posts in each Screener tab, plus scripts waiting for a reviewer. */
-export type ReviewQueueCounts = Record<QueueTab, number> & { scripts?: number; scripts_sent_back?: number; scripts_done?: number };
+export type ReviewQueueCounts = Record<QueueTab | FeedbackQueueTab, number> & { scripts?: number; scripts_sent_back?: number; scripts_done?: number };
 
 /** The dashboard's activity feed and last-30-days insights (GET /api/submissions/dashboard). */
 export interface DashboardSummary {

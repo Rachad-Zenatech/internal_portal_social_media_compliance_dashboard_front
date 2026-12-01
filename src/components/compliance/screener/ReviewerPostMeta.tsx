@@ -28,7 +28,7 @@ export default function ReviewerPostMeta({ platforms, handle, brand, audience, d
         <MetaField label={platforms.length > 1 ? "Platforms" : "Platform"}><div className="flex flex-col gap-1.5">{accounts}</div></MetaField>
         {brand && <MetaField label="Brand">{brand}</MetaField>}
         {audience && <MetaField label="Audience">{audience}</MetaField>}
-        {deadline && !Number.isNaN(deadline.getTime()) && <MetaField label="Approval deadline"><ApprovalDeadline date={deadline} inReview={inReview} /></MetaField>}
+        {deadline && !Number.isNaN(deadline.getTime()) && <MetaField label="Feedback deadline"><ApprovalDeadline date={deadline} inReview={inReview} /></MetaField>}
       </dl>
     </div>
   );
@@ -55,7 +55,7 @@ function ApprovalDeadline({ date, inReview }: { date: Date; inReview: boolean })
       <Clock3 className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
       <div className="flex min-w-0 flex-col gap-0.5 text-xs leading-relaxed">
         <time dateTime={date.toISOString()} title={fullDate} className="whitespace-nowrap font-semibold">{dateLabel} {format(date, "zzz")}</time>
-        {overdue && <span className="text-[11px]">Overdue by {formatDistanceToNow(date)}</span>}
+        {overdue && <span className="text-[11px]">Feedback closed {formatDistanceToNow(date)} ago</span>}
       </div>
     </div>
   );

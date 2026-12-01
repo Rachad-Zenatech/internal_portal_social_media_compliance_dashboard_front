@@ -1,4 +1,5 @@
 import { BASE_URL, apiClient } from "@/services/apiClient";
+import type { FeedbackQueueTab } from "@/types/reviewQueue";
 import { ApiError, handleResponse } from "@/services/helper";
 import type { CaptionSuggestions, HashtagLibrary } from "@/types/caption";
 import type { PastedSourceRequest, SourceLinkCheck } from "@/types/sourceLink";
@@ -365,7 +366,7 @@ export const submissionService = {
 
   /** Submitted videos for the Content Screener queue. */
   /** scope "mine": only the user's own content, as its creator (a super admin viewing the app as a creator). */
-  reviewQueue: (tab: QueueTab = "review", search?: string, scope: "all" | "mine" = "all") =>
+  reviewQueue: (tab: QueueTab | FeedbackQueueTab = "review", search?: string, scope: "all" | "mine" = "all") =>
     apiClient.get<ReviewQueueItem[]>(
       `/api/submissions/review-queue?tab=${tab}&scope=${scope}${search ? `&search=${encodeURIComponent(search)}` : ""}`
     ),

@@ -25,14 +25,14 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 ## src/hooks/useCalendarSend.ts (16 lines) - Keep it open, so the panel shows it as scheduled rather than jumping to the next one.
 - `useCalendarSend` (export function) L7
 
-## src/hooks/useCaptionCommentSelection.ts (29 lines) - Keep caption highlights tied to comment selection, including outside-click and unmount cleanup.
-- `useCaptionCommentSelection` (export function) L7 - Keep caption highlights tied to comment selection, including outside-click and unmount cleanup.
+## src/hooks/useCaptionCommentSelection.ts (26 lines) - Keep caption highlights tied to comment selection, clearing text and image selection when clicking elsewhere.
+- `useCaptionCommentSelection` (export function) L8 - Keep caption highlights tied to comment selection, clearing text and image selection when clicking elsewhere.
 
 ## src/hooks/useCaptionEdit.ts (41 lines) - Keep unsaved wording isolated while other reviewers' saved edits refresh in the background.
 - `useCaptionEdit` (export function) L8 - Keep unsaved wording isolated while other reviewers' saved edits refresh in the background.
 
-## src/hooks/useCaptionNote.ts (45 lines) - A reviewer note on selected caption wording, saved through the shared comment API.
-- `useCaptionNote` (export function) L7 - A reviewer note on selected caption wording, saved through the shared comment API.
+## src/hooks/useCaptionNote.ts (61 lines) - A reviewer note on selected caption wording, saved through the shared comment API.
+- `useCaptionNote` (export function) L8 - A reviewer note on selected caption wording, saved through the shared comment API.
 
 ## src/hooks/useCaptionSuggestions.ts (26 lines) - Caption suggestions for a draft, and how many are left today.
 - `useCaptionSuggestions` (export function) L7 - Caption suggestions for a draft, and how many are left today.
@@ -42,6 +42,9 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 
 ## src/hooks/useCreatorReviewUpdates.ts (12 lines) - use creator review updates (hooks)
 - `useCreatorReviewUpdates` (export function) L6
+
+## src/hooks/useCreatorTextSuggestionSync.ts (15 lines) - use creator text suggestion sync (hooks)
+- `useCreatorTextSuggestionSync` (export function) L3
 
 ## src/hooks/useDashboardSummary.ts (16 lines) - Returning from a workflow action must show its activity; polling catches other sessions too.
 - `useDashboardSummary` (export function) L5 - Returning from a workflow action must show its activity; polling catches other sessions too.
@@ -92,9 +95,9 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 ## src/hooks/usePerformance.ts (16 lines) - Live posts' numbers and health for the filters; numbers refresh on the server every few hours.
 - `usePerformance` (export function) L7 - Live posts' numbers and health for the filters; numbers refresh on the server every few hours.
 
-## src/hooks/usePostApprovalSuggestions.ts (27 lines) - use post approval suggestions (hooks)
-- `usePostApprovalSuggestions` (export function) L6
-- `useApprovedPostAccess` (export function) L18
+## src/hooks/usePostApprovalSuggestions.ts (30 lines) - use post approval suggestions (hooks)
+- `usePostApprovalSuggestions` (export function) L7
+- `useApprovedPostAccess` (export function) L21
 
 ## src/hooks/usePostTextReview.ts (58 lines) - use post text review (hooks)
 - `usePostTextReview` (export function) L10
@@ -199,6 +202,25 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 ## src/hooks/useSubmitForReview.ts (53 lines) - Videos show up in the Content Screener queue; other content goes to review only.
 - `SubmitTarget` (interface) L10
 - `useSubmitForReview` (export function) L18 - Quick "send for review" for a draft (or resubmit after changes), outside the New Submission form.
+
+## src/hooks/useSuggestionNavigation.ts (57 lines) - use suggestion navigation (hooks)
+- `SuggestionFocus` (export interface) L3
+- `SuggestionDraft` (export interface) L4
+- `Navigation` (interface) L5
+- `update` (function) L9
+- `focusSuggestion` (export function) L13
+- `clearSuggestionFocus` (export const) L17
+- `setSuggestionDraft` (export const) L18
+- `useSuggestionNavigation` (export function) L19
+- `useOpenSuggestionComments` (export function) L27
+- `useDismissSuggestionHighlight` (export function) L41 - Keep selection while using its thread or dialog; clear it when clicking elsewhere.
+
+## src/hooks/useTextEditSession.ts (47 lines) - A tab owns its lease.
+- `useTextEditSession` (export function) L6 - A tab owns its lease.
+
+## src/hooks/useTextSuggestions.ts (50 lines) - use text suggestions (hooks)
+- `Draft` (type) L9
+- `useTextSuggestions` (export function) L10
 
 ## src/hooks/useUserTimezone.ts (7 lines) - use user timezone (hooks)
 - `useUserTimezone` (export function) L4

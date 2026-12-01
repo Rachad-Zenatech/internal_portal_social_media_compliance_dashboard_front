@@ -1,17 +1,29 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
+import { holdDraftTextHighlight } from "@/lib/draftTextHighlight";
 import { useReviewComments } from "@/hooks/useReview";
 import { captionNoteBody, selectedCaptionText } from "@/lib/captionNote";
 
 /** A reviewer note on selected caption wording, saved through the shared comment API. */
 export function useCaptionNote(submissionId: string, canComment: boolean, onSaved: (id: string) => void) {
-  const contentRef = useRef<HTMLParagraphElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
   const [quote, setQuote] = useState("");
+  const clearHighlight = useRef<(() => void) | undefined>(undefined);
   const [note, setNote] = useState("");
   const [open, setOpen] = useState(false);
   const { add } = useReviewComments(submissionId);
+  useEffect(() => () => {
+    clearHighlight.current?.();
+    clearHighlight.current = undefined;
+  }, [submissionId, canComment]);
   const captureSelection = () => {
-    if (canComment && !open) setQuote(selectedCaptionText(contentRef.current, window.getSelection()));
+    if (!canComment || open) return;
+    const selection = window.getSelection();
+    const text = selectedCaptionText(contentRef.current, selection);
+    clearHighlight.current?.();
+    clearHighlight.current = text && selection && contentRef.current
+      ? holdDraftTextHighlight(contentRef.current, selection.getRangeAt(0).cloneRange()) : undefined;
+    setQuote(text);
   };
   const onCaptionClick = (event: { stopPropagation: () => void }) => {
     if (selectedCaptionText(contentRef.current, window.getSelection())) event.stopPropagation();
@@ -23,6 +35,8 @@ export function useCaptionNote(submissionId: string, canComment: boolean, onSave
     if (!next) {
       setNote("");
       setQuote("");
+      clearHighlight.current?.();
+      clearHighlight.current = undefined;
       window.getSelection()?.removeAllRanges();
     }
   };
@@ -33,6 +47,8 @@ export function useCaptionNote(submissionId: string, canComment: boolean, onSave
       setOpen(false);
       setNote("");
       setQuote("");
+      clearHighlight.current?.();
+      clearHighlight.current = undefined;
       window.getSelection()?.removeAllRanges();
       onSaved(saved.id);
       toast.success("Text note added.");

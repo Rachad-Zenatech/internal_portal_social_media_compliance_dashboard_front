@@ -8,6 +8,7 @@ import { CONTENT_TYPES, VISIBLE_CONTENT_TYPES, MAIN_UPLOAD, MAIN_REQUIRED, ADS_R
 import { preparationCheckState } from "@/lib/preparationFreshness";
 import SubmissionReviewStatus from "@/components/submissions/SubmissionReviewStatus";
 import SubmissionReviewUpdates from "@/components/submissions/SubmissionReviewUpdates";
+import { useCreatorTextSuggestionSync } from "@/hooks/useCreatorTextSuggestionSync";
 import { SUBMISSION_REQUIRED_LABELS as MISSING_LABEL } from "@/lib/submissionRequiredFields";
 import { resolveRuleSets, ruleSetOptions } from "@/lib/ruleSetPolicy";
 import { hasPostImages, imageProvenanceAnswer, imageProvenancePayload } from "@/lib/imageProvenance";
@@ -153,7 +154,7 @@ const CHAR_LIMITS: Partial<Record<string, number>> = {
 
 type SaveState = "idle" | "dirty" | "saving" | "saved" | "error";
 
-/** "Need approval by" falls at this time of day unless the creator picks another. */
+/** "Feedback deadline" falls at this time of day unless the creator picks another. */
 const DEFAULT_APPROVAL_TIME = "17:00";
 
 /** Every half hour of the day as "HH:mm", plus the current value if it's off the half hour (an older draft). */
@@ -166,9 +167,6 @@ function timeLabel(time: string) {
   return `${h % 12 || 12}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`;
 }
 
-// ---------------------------------------------------------------------------
-// Small building blocks
-// ---------------------------------------------------------------------------
 
 /** What each required detail is called when it is missing. */
 
@@ -204,7 +202,6 @@ function SummaryRow({ icon: Icon, label, children }: { icon: LucideIcon; label: 
   );
 }
 
-// Page
 
 export default function NewSubmissionPage() {
   const { time_zone } = useUserTimezone();
@@ -218,14 +215,12 @@ export default function NewSubmissionPage() {
   const optionsQuery = useQuery({ queryKey: ["submission-options"], queryFn: submissionService.getOptions, staleTime: 60_000 });
   const options = optionsQuery.data;
 
-  // Submission identity and server state
   const [submissionId, setSubmissionId] = useState<string | null>(routeId);
   const [referenceCode, setReferenceCode] = useState<string | null>(null);
   const [status, setStatus] = useState<SubmissionStatus>("DRAFT");
   const [loadingExisting, setLoadingExisting] = useState(Boolean(routeId));
   const idRef = useRef<string | null>(routeId);
 
-  // My posts opens a post on the step it was left on (?step=compliance): once the draft has loaded, scroll to it.
   const stepParam = searchParams.get("step");
   useEffect(() => {
     if (!isStepKey(stepParam) || loadingExisting) return;
@@ -233,8 +228,6 @@ export default function NewSubmissionPage() {
     return () => window.clearTimeout(timer);
   }, [stepParam, loadingExisting]);
 
-  // Form fields
-  // A new post can start on a type picked elsewhere (e.g. the dashboard's quick-create buttons: ?type=CAROUSEL).
   const [contentType, setContentType] = useState<ContentType>(() => {
     const picked = searchParams.get("type");
     return CONTENT_TYPES.find((c) => c.value === picked)?.value ?? "VIDEO";
@@ -242,24 +235,19 @@ export default function NewSubmissionPage() {
   const [scriptRequired, setScriptRequired] = useState(true);
   const [title, setTitle] = useState("");
   const [brands, setBrands] = useState<string[]>([]);
-  // Publishing accounts, primary first.
   const [accountIds, setAccountIds] = useState<string[]>([]);
   const [audiences, setAudiences] = useState<string[]>([]);
   const [region, setRegion] = useState("Global");
   const [platforms, setPlatforms] = useState<string[]>([]);
   const [publishDate, setPublishDate] = useState<Date | undefined>(undefined);
-  // When the creator needs it approved by (required): the reviewer's deadline once it's sent. The time defaults
-  // to 5:00 PM and applies to whichever date they pick.
   const [approvalBy, setApprovalBy] = useState<Date | undefined>(undefined);
   const [approvalTime, setApprovalTime] = useState(DEFAULT_APPROVAL_TIME);
   const [caption, setCaption] = useState("");
-  // Platforms with their own caption; the rest post the main one.
   const [platformCaptions, setPlatformCaptions] = useState<Record<string, string>>({});
   const [sourceLinks, setSourceLinks] = useState<string[]>([]);
   const [aiGeneratedImages, setAiGeneratedImages] = useState<boolean | null>(null);
   const [ruleSets, setRuleSets] = useState<string[]>(["Public Company Disclosure"]);
   const [reviewers, setReviewers] = useState<string[]>(["Marketing Review", "Compliance Review"]);
-  // The people it's sent to for review; none picked sends it to every reviewer on the brand.
   const [reviewerIds, setReviewerIds] = useState<string[]>([]);
   // On a post sent back: the reviewers and suggesting reviewers it was sent to. They stay on it; more can be added.
   const [lockedReviewerIds, setLockedReviewerIds] = useState<string[]>([]);
@@ -450,6 +438,14 @@ export default function NewSubmissionPage() {
     return () => window.clearInterval(t);
   }, [readingScript, submissionId]);
 
+  useCreatorTextSuggestionSync(submissionId, (data) => {
+    if (data.platform) setPlatformCaptions(previous => ({ ...previous, [data.platform!]: data.text }));
+    else {
+      setCaption(data.text); pendingCaptionHtml.current = data.html;
+      if (editorRef.current) { editorRef.current.innerHTML = sanitizeCaptionHtml(data.html); pendingCaptionHtml.current = null; }
+    }
+    setCheckedSub(previous => previous && { ...previous, latest_check: null });
+  });
   const applyServer = useCallback((s: Submission) => {
     setSubmissionId(s.id);
     idRef.current = s.id;
@@ -794,7 +790,7 @@ export default function NewSubmissionPage() {
     }
   };
 
-  // "Need approval by": the picked day at the chosen time, never after the publish time.
+  // "Feedback deadline": the picked day at the chosen time, never after the publish time.
   const atApprovalTime = (d: Date) => withTime(d, approvalBy ? format(approvalBy, "HH:mm") : approvalTime);
   const pickApproval = (d: Date | undefined) => {
     setApprovalBy(d && publishDate && d > publishDate ? new Date(publishDate) : d);
@@ -818,7 +814,7 @@ export default function NewSubmissionPage() {
     // Every post needs a caption: the score and the sentiment analysis read it first.
     caption: !scriptOnly && !caption.trim(),
     rule_sets: ruleSets.length === 0,
-    reviewer_ids: !publishAfterChanges && pickedApprovers.length === 0,
+    reviewer_ids: !publishAfterChanges && pickedReviewers.length === 0,
     approval_needed_by: !publishAfterChanges && !approvalBy,
     // Checked on submit (and by the server); comparing to "now" during render isn't stable.
     publish_at: publishAfterChanges && (!publishDate || !isValid(publishDate)),
@@ -989,7 +985,7 @@ export default function NewSubmissionPage() {
     if (!publishAfterChanges && !missingNow.length && approvalBy && publishDate && approvalBy > publishDate) {
       setServerMissing(["approval_needed_by"]);
       setShowErrors(true);
-      toast.error("The \"need approval by\" date has to be on or before the publish date.");
+      toast.error("The \"feedback deadline\" date has to be on or before the publish date.");
       return;
     }
     if (missingNow.length) {
@@ -1264,7 +1260,7 @@ export default function NewSubmissionPage() {
           submissionId={submissionId} caption={caption}
           files={files}
           canReply={status === "CHANGES_REQUESTED"}
-          emptyText="No reviewer comments on this post."
+          emptyText="No suggestions were left. You can continue to publishing without changes."
           header={
             status === "APPROVED" ? (
               <div>
@@ -1276,12 +1272,12 @@ export default function NewSubmissionPage() {
                 </p>
               </div>
             ) : (
-              publishAfterChanges ? <div><h2 className="text-base font-bold">Approved! Check the suggestions</h2>{sentBack?.decision_notes && <p className="text-sm text-muted-foreground">{sentBack.decision_notes}</p>}</div> : <SentBackHeader reviewer={sentBack?.decided_by_name} note={sentBack?.decision_notes} dueAt={dueAt} />
+              publishAfterChanges ? <div><h2 className="text-base font-bold">Feedback complete: suggestions are optional</h2>{sentBack?.decision_notes && <p className="text-sm text-muted-foreground">{sentBack.decision_notes}</p>}</div> : <SentBackHeader reviewer={sentBack?.decided_by_name} note={sentBack?.decision_notes} dueAt={dueAt} />
             )
           }
         />
       )}
-      {(status === "APPROVED" || resubmitting) && <SubmissionReviewUpdates suggestions={onSuggestions} textOnly={contentType === "TEXT_POST"} submissionId={submissionId} version={storedSub?.current_version ?? 0} hasFeedback={reviewComments.length > 0 || Boolean(sentBack?.decision_notes?.trim())} onPublish={publishAfterChanges && recheck.compliance && recheck.sentiment ? () => goToStep("send") : undefined} onContinue={() => goToStep("details")} />}
+      {(status === "APPROVED" || resubmitting) && <SubmissionReviewUpdates suggestions={onSuggestions} textOnly={contentType === "TEXT_POST"} submissionId={submissionId} version={storedSub?.current_version ?? 0} hasFeedback={reviewComments.length > 0 || Boolean(sentBack?.decision_notes?.trim())} onPublish={publishAfterChanges ? () => goToStep("send") : undefined} onContinue={() => goToStep("details")} />}
       {resubmitting && onDetails && contentType !== "TEXT_POST" && <RevisionMediaReplace accept={ACCEPT_ALL} busy={replacingMain || uploading.length > 0} onReplace={replaceMain} />}
       {resubmitting && canvaMain && onDetails && (
         <CanvaReimportBar file={canvaMain} resubmitting busy={reimporting || submitting} onReimport={reimportCanva} />
@@ -1498,7 +1494,7 @@ export default function NewSubmissionPage() {
                       </Popover>
                     </Field>
                     <Field
-                      label="Need approval by"
+                      label="Feedback deadline"
                       required
                       error={errorFor(
                         "approval_needed_by",
@@ -2257,7 +2253,7 @@ export default function NewSubmissionPage() {
               <SummaryRow icon={CalendarDays} label="Intended Publish Date">
                 {publishDate ? format(publishDate, "MMM d, yyyy") : <span className="text-muted-foreground">—</span>}
               </SummaryRow>
-              <SummaryRow icon={CalendarCheck} label="Need approval by">
+              <SummaryRow icon={CalendarCheck} label="Feedback deadline">
                 {approvalBy ? format(approvalBy, "MMM d, h:mm a") : <span className="text-muted-foreground">—</span>}
               </SummaryRow>
               <SummaryRow icon={Globe2} label="Market Sentiment">

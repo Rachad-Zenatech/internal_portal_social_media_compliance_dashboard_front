@@ -4,5 +4,5 @@
 
 Each symbol shows its start line (`L<n>`); read from there to the next symbol's line, not the whole file.
 
-## src/components/submissions/SubmissionReviewStatus.tsx (24 lines) - Keep the suggestion countdown on the creator's current post page.
+## src/components/submissions/SubmissionReviewStatus.tsx (23 lines) - Keep the suggestion countdown on the creator's current post page.
 - `SubmissionReviewStatus` (export function) L7 - Keep the suggestion countdown on the creator's current post page.

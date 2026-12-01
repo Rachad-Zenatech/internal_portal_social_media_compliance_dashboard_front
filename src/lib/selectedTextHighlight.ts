@@ -1,23 +1,23 @@
 const NAME = "selected-caption-comment";
 
 /** Highlight selected comment wording until its owner explicitly clears it. */
-export function holdTextHighlight(range: Range): () => void {
+export function holdTextHighlight(range: Range, { name = NAME, scroll = true }: { name?: string; scroll?: boolean } = {}): () => void {
   const element = range.startContainer instanceof Element ? range.startContainer : range.startContainer.parentElement;
-  element?.scrollIntoView({ behavior: "smooth", block: "center" });
+  if (scroll) element?.scrollIntoView({ behavior: "smooth", block: "center" });
   const api = globalThis as unknown as {
     CSS?: { highlights?: { set: (key: string, value: unknown) => void; delete: (key: string) => void } };
     Highlight?: new (...ranges: Range[]) => unknown;
   };
   const registry = api.CSS?.highlights;
   if (registry && api.Highlight) {
-    if (!document.getElementById(NAME)) {
+    if (!document.getElementById(name)) {
       const style = document.createElement("style");
-      style.id = NAME;
-      style.textContent = `::highlight(${NAME}){background-color:#fb923c99;color:inherit;}`;
+      style.id = name;
+      style.textContent = `::highlight(${name}){background-color:#fb923c99;color:inherit;}`;
       document.head.appendChild(style);
     }
-    registry.set(NAME, new api.Highlight(range));
-    return () => registry.delete(NAME);
+    registry.set(name, new api.Highlight(range));
+    return () => registry.delete(name);
   }
   const selection = window.getSelection();
   selection?.removeAllRanges();

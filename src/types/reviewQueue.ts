@@ -57,3 +57,4 @@ export interface ReviewQueueItem extends ReviewScoreFields, PostApprovalSuggesti
   /** When the latest version was approved or sent back. */
   decided_at?: string | null;
 }
+export type FeedbackQueueTab = "awaiting_feedback" | "feedback_complete";

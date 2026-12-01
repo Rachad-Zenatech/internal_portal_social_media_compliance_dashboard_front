@@ -1,3 +1,5 @@
+import { useTextSuggestions } from "@/hooks/useTextSuggestions";
+import { useOpenSuggestionComments } from "@/hooks/useSuggestionNavigation";
 import { FlaggedMoments } from "@/components/video/VideoCheckTimeline";
 import { timelineOf } from "@/lib/videoCheckTimeline";
 export { FlaggedMoments, timelineOf };
@@ -30,7 +32,6 @@ import {
   PanelLeftOpen,
   Search,
 } from "lucide-react";
-
 import {
   ActiveFilterChips,
   NO_FILTERS,
@@ -86,15 +87,12 @@ import type { ComplianceViolation } from "@/services/complianceService";
 import type { FlagReview, ReviewQueueItem } from "@/types/submission";
 import { useScreenerQueue } from "@/hooks/useScreenerQueue";
 import type { ScreenerTab } from "@/lib/screenerApprovalQueue";
-
 // ---------------------------------------------------------------------------
 // Queue: tabs, filters and the few facts each row needs
 // ---------------------------------------------------------------------------
-
 const TABS: { value: ScreenerTab; label: string }[] = [
-  { value: "review", label: "To review" },
-  { value: "sent_back", label: "Needs changes" },
-  { value: "approved", label: "Approved" },
+  { value: "awaiting_feedback", label: "Awaiting feedback" },
+  { value: "feedback_complete", label: "Feedback complete" },
   { value: "done", label: "Scheduled" },
 ];
 
@@ -133,17 +131,16 @@ function matches(s: ReviewQueueItem, f: Filters, q: string) {
 /** "Overdue 2 days" / "Due today, 5:00 PM" / "Due Fri, Oct 30", coloured by urgency. */
 function dueText(s: ReviewQueueItem, tab: ScreenerTab): { text: string; tone: string } {
   const muted = "text-muted-foreground";
-  if (tab === "done" || tab === "approved") {
+  if (tab === "done" || tab === "feedback_complete") {
     const date = tab === "done" ? s.publish_at : s.decided_at;
     const when = date ? format(new Date(date), "MMM d") : "";
-    return { text: `${tab === "done" ? "Scheduled" : "Approved"} ${when}`.trim(), tone: muted };
+    return { text: `${tab === "done" ? "Scheduled" : "Feedback complete"} ${when}`.trim(), tone: muted };
   }
   const due = deadlineOf(s);
   if (!due) return { text: "No deadline", tone: muted };
-  const who = tab === "sent_back" ? "Creator " : "";
-  if (isPast(due)) return { text: `${who}overdue ${formatDistanceToNow(due)}`, tone: tab === "review" ? "text-red-700/80 dark:text-red-300/80" : muted };
-  if (isToday(due)) return { text: `${who}due today, ${format(due, "h:mm a")}`, tone: tab === "review" ? "text-amber-700 dark:text-amber-400" : muted };
-  return { text: `${who}due ${format(due, "EEE, MMM d")}`, tone: muted };
+  if (isPast(due)) return { text: `Feedback overdue ${formatDistanceToNow(due)}`, tone: "text-red-700/80 dark:text-red-300/80" };
+  if (isToday(due)) return { text: `Feedback due today, ${format(due, "h:mm a")}`, tone: "text-amber-700 dark:text-amber-400" };
+  return { text: `Feedback due ${format(due, "EEE, MMM d")}`, tone: muted };
 }
 
 /** "Checking · ~35 s" while the post is still being read. */
@@ -462,9 +459,9 @@ function ReviewPanel({
   setActiveComment: (id: string | null) => void;
 }) {
   const { comments, selectComment } = useCaptionCommentSelection(s.id, activeComment, setActiveComment);
+  const suggestedEdits = useTextSuggestions(s.id).query.data?.pending_count ?? 0, discussionCount = comments.length + suggestedEdits;
   const showSentiment = s.content_type !== "TEXT_POST" && (s.content_type !== "VIDEO" || hasVideo);
   const { analysis: sentiment } = useSentiment(showSentiment ? s.id : null);
-  // A suggesting reviewer comments but doesn't decide.
   const { isSuggester } = useAuth(); const [sourceView, setSourceView] = useState<"checks" | "review">("review");
   const suggestions = usePostApprovalSuggestions(s, canReview || isSuggester), canComment = suggestions.canComment;
   // A flag picked on the post scrolls into view in the panel.
@@ -503,7 +500,6 @@ function ReviewPanel({
       ? { text: "Check before publishing", tone: "text-amber-700 dark:text-amber-400", ring: "border-amber-300 dark:border-amber-500/50" }
       : { text: "Ready to approve", tone: "text-emerald-700 dark:text-emerald-400", ring: "border-emerald-300 dark:border-emerald-500/50" };
 
-  // Each review section has the same visual weight; the transcript is a first-class section.
   const sentimentRead = sentiment?.status === "COMPLETED" && sentiment.result ? SENTIMENT_TILE[sentiment.result.overall_assessment] : null;
   const sentimentBusy = sentiment ? ["PENDING", "PROCESSING", "WAITING_TRANSCRIPT", "SCHEDULED"].includes(sentiment.status) : false;
   const scoreTone: GlanceTile["tone"] = check?.ai_unavailable || score == null ? "muted" : openCritical ? "bad" : score >= 80 ? "ok" : score >= 60 ? "warn" : "bad";
@@ -534,12 +530,12 @@ function ReviewPanel({
     {
       key: "comments",
       label: "Comments",
-      value: canComment ? (comments.length ? `Comments (${comments.length})` : "Comments") : comments.length ? String(comments.length) : "None",
+      value: canComment ? (discussionCount ? `Comments (${discussionCount})` : "Comments") : discussionCount ? String(discussionCount) : "None",
       sub: canComment
-        ? comments.length
+        ? discussionCount
           ? "Add more suggestions as needed"
           : "Add feedback for the creator"
-        : comments.length
+        : discussionCount
         ? "Left on this post"
         : "None were left",
       tone: "muted",
@@ -765,8 +761,7 @@ function ReviewPanel({
 
       </div>
 
-      <PostApprovalSuggestionNotice access={suggestions} />
-      <div className="shrink-0 border-t border-border/70 bg-card px-4 py-3">
+      {!(s.review_decision_pending || (s.status === "IN_REVIEW" && !canReview && !isSuggester)) && <div className="shrink-0 border-t border-border/70 bg-card px-4 py-3">
         {s.status === "IN_REVIEW" && canReview && !s.review_decision_pending && (
           <p className="mb-3 text-xs text-muted-foreground" aria-live="polite">
             {toLookAt.length ? `Still to review: ${toLookAt.join(", ")}` : "All sections opened. Ready for your decision."}
@@ -803,13 +798,11 @@ function ReviewPanel({
                 manual_rules: manual,
               }}
             />
-          ) : (
+          ) : isSuggester ? (
             <p className="text-sm text-muted-foreground">
-              {isSuggester
-                ? "You're a suggesting reviewer: comment on it, and a reviewer decides."
-                : "Waiting for a reviewer's decision."}
+              You're a suggesting reviewer: comment on it, and a reviewer decides.
             </p>
-          )
+          ) : null
         ) : s.status === "APPROVED" && s.can_manage_approval ? (
           <ApprovalActions target={s} isCreator={false} />
         ) : (
@@ -817,7 +810,8 @@ function ReviewPanel({
             {approvedForFinalEdits(s) ? "Approved. The creator can review suggestions and finish the post before publishing." : s.status === "CHANGES_REQUESTED" ? "Sent back to the creator for changes." : s.status === "APPROVED" ? "Approved." : "Decided."}
           </p>
         )}
-      </div>
+      </div>}
+      <PostApprovalSuggestionNotice access={suggestions} />
     </div>
   );
 }
@@ -849,6 +843,7 @@ function Workspace({
   const suggestions = usePostApprovalSuggestions(s);
   const startTab: PanelTab = suggestions.canComment || s.status === "IN_REVIEW" && !s.review_decision_pending && (canReview || isSuggester) ? "comments" : "compliance";
   const [tab, setTab] = useState<PanelTab>(startTab);
+  useOpenSuggestionComments(s.id, () => setTab("comments"));
   const [seen, setSeen] = useState<Set<PanelTab>>(() => new Set<PanelTab>([startTab]));
   useEffect(() => {
     setSeen((prev) => (prev.has(tab) ? prev : new Set(prev).add(tab)));
@@ -889,7 +884,7 @@ function Workspace({
           onPlaying={setPlaying}
           seek={seek}
           onUploadScript={onUploadScript}
-          canComment={suggestions.canComment || ((canReview || isSuggester) && s.status === "IN_REVIEW" && !s.review_decision_pending)}
+          canComment={suggestions.canComment}
           activeCommentId={activeComment}
           onActiveComment={(id) => {
             setActiveComment(id);
@@ -999,7 +994,7 @@ export default function ContentScreenerPage() {
   useEffect(() => {
     if (legacyScript) navigate(`/script-review/scripts/${legacyScript}`, { replace: true });
   }, [legacyScript, navigate]);
-  const [tab, setTab] = useState<ScreenerTab>("review");
+  const [tab, setTab] = useState<ScreenerTab>("awaiting_feedback");
   const postTab: ScreenerTab = tab;
   const [search, setSearch] = useState("");
   const [filters, setFilters] = useState<Filters>(NO_FILTERS);
@@ -1139,7 +1134,7 @@ export default function ContentScreenerPage() {
             </Button>
           </div>
 
-          <div role="tablist" aria-label="Queue" className="flex rounded-lg bg-muted p-0.5">
+          <div role="tablist" aria-label="Queue" className="flex flex-wrap rounded-lg bg-muted p-0.5">
             {TABS.map((t) => (
               <button
                 key={t.value}
@@ -1177,7 +1172,7 @@ export default function ContentScreenerPage() {
               brands={brands}
               platforms={platforms}
               brandLabel={brandLabel}
-              sentBack={tab === "sent_back"}
+              sentBack={false}
             />
           </div>
           <ActiveFilterChips filters={filters} setFilters={setFilters} brandLabel={brandLabel} />
@@ -1186,7 +1181,7 @@ export default function ContentScreenerPage() {
         <p className="px-4 pb-1 pt-2.5 text-xs text-muted-foreground">
           {queue.isLoading
             ? "Loading..."
-            : `${listCount} item${listCount === 1 ? "" : "s"}${tab === "done" || tab === "approved" ? " · last 30 days" : ""} · ${sort === "deadline" ? "earliest deadline first" : `sent ${sort} first`}`}
+            : `${listCount} item${listCount === 1 ? "" : "s"} · ${sort === "deadline" ? "earliest deadline first" : `sent ${sort} first`}`}
         </p>
         <ul className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto px-2 pb-2">
           {paged.pageItems.map(renderPostRow)}
@@ -1198,7 +1193,7 @@ export default function ContentScreenerPage() {
             <li className="px-3 py-10 text-center text-xs text-red-600">Couldn't load the queue: {(queue.error as Error).message}</li>
           ) : visible.length === 0 ? (
             <li className="px-3 py-10 text-center text-xs text-muted-foreground">
-              {items.length === 0 ? (tab === "review" ? "Nothing is waiting for review." : "Nothing here.") : "No posts match these filters."}
+              {items.length === 0 ? (tab === "awaiting_feedback" ? "Nothing is awaiting feedback." : "Nothing here.") : "No posts match these filters."}
             </li>
           ) : (
             null
