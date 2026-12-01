@@ -148,6 +148,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/components/submissions/ContextReferenceDetails.tsx (33 lines) - context reference details (components submissions)
 - src/components/submissions/ContextReportView.tsx (57 lines) - context report view (components submissions)
 - src/components/submissions/ConversationMedia.tsx (129 lines) - The post's image with each comment's area marked, and thumbnails (with their open-comment counts) for a carousel.
+- src/components/submissions/CreatorFeedbackStatus.tsx (31 lines) - creator feedback status (components submissions)
 - src/components/submissions/CreatorFlagOutcomes.tsx (50 lines) - creator flag outcomes (components submissions)
 - src/components/submissions/CreatorLiveReview.tsx (25 lines) - Compose existing collaboration tools without opening media or submission settings for editing.
 - src/components/submissions/DelegateReview.tsx (157 lines) - delegate review (components submissions)
@@ -487,7 +488,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/pages/Submissions/PostRedirect.tsx (16 lines) - post redirect (pages  submissions)
 - src/pages/Submissions/ScriptChangesPage.tsx (557 lines) - script changes page (pages  submissions)
 - src/pages/Submissions/SubmissionsLayout.tsx (11 lines) - One content area: the portal and the new-submission form.
-- src/pages/Submissions/SubmissionsListPage.tsx (1555 lines) - submissions list page (pages  submissions)
+- src/pages/Submissions/SubmissionsListPage.tsx (1514 lines) - submissions list page (pages  submissions)
 - src/services/apiClient.ts (355 lines) - api client (services)
 - src/services/approvalPathService.ts (11 lines) - approval path service (services)
 - src/services/backgroundScriptChecks.ts (61 lines) - Own the promise outside React: unmounting a page only unsubscribes its display.

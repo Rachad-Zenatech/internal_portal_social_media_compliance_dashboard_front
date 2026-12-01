@@ -10,7 +10,7 @@ import StageTabs from "@/components/submissions/StageTabs";
 import { usePaged } from "@/hooks/usePaged";
 import { Link, useNavigate } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { addMonths, differenceInCalendarDays, format, formatDistanceToNow, isPast, isSameMonth, isToday, isTomorrow, startOfMonth } from "@/lib/userDates";
+import { addMonths, differenceInCalendarDays, format, isPast, isSameMonth, isToday, isTomorrow, startOfMonth } from "@/lib/userDates";
 import { useUserTimezone } from "@/hooks/useUserTimezone";
 import {
   BarChart3,
@@ -92,6 +92,7 @@ import { useVideoUploadQueue } from "@/context/VideoUploadQueueContext";
 import { submissionService } from "@/services/submissionService";
 import { creatorPreparationSteps, type CreatorStepKey } from "@/lib/revisionSteps";
 import PostSteps from "@/components/submissions/PostSteps";
+import CreatorFeedbackStatus from "@/components/submissions/CreatorFeedbackStatus";
 import BulkScriptDialog from "@/components/script/BulkScriptDialog";
 import { missingText, resumePath, stepPath } from "@/lib/postSteps";
 import { creatorSubmissionSteps, creatorProgressText, isScriptPreparation } from "@/lib/submissionProgress";
@@ -326,45 +327,15 @@ function friendlyDate(iso: string) {
   return format(d, "MMM d, yyyy");
 }
 
-/** One line saying where the post stands, coloured by whose turn it is: amber/red when the creator has to act,
- * grey when it's waiting on someone else. */
+/** Describe the same feedback stage used by the creator's filters and row badge. */
 function statusLine(s: SubmissionSummary): { text: string; tone: string } {
-  const muted = "text-muted-foreground";
-  const stage = stageOf(s);
-  const due = s.due_at ? new Date(s.due_at) : null;
-  // A sent script is read and scored in the background: say so, or say why it couldn't be sent.
-  if (s.script_send_status === "PROCESSING") return { text: "Processing script · calculating compliance score", tone: "font-medium text-blue-700 dark:text-blue-300" };
+  const tone = "text-muted-foreground";
+  const stage = tabOf(s);
+  if (s.script_send_status === "PROCESSING") return { text: "Sending script for feedback", tone };
   if (s.script_send_status === "FAILED") return { text: s.script_send_error ?? "The script couldn't be sent", tone: "font-semibold text-red-600 dark:text-red-400" };
-  // Video drafts in the script stage: where the script is comes first.
-  if (stage === "DRAFT" && s.script_status && s.script_status !== "DRAFT") {
-    const amber = "font-semibold text-amber-700 dark:text-amber-400";
-    if (s.script_status === "IN_REVIEW") return { text: "Script with a reviewer", tone: muted };
-    if (s.script_status === "EDITS_PROPOSED") return { text: "Reviewer edited your script · review the changes", tone: amber };
-    if (s.script_status === "CHANGES_REQUESTED") return { text: "Script needs changes", tone: amber };
-    if (s.script_status === "APPROVED") {
-      const videoDue = s.due_kind === "VIDEO" && s.due_at ? new Date(s.due_at) : null;
-      if (videoDue && isPast(videoDue)) return { text: `Script approved · video overdue by ${formatDistanceToNow(videoDue)}`, tone: "font-semibold text-red-600 dark:text-red-400" };
-      if (videoDue) return { text: `Script approved · video due ${format(videoDue, "EEE, MMM d")}`, tone: "font-medium text-emerald-700 dark:text-emerald-400" };
-      return { text: "Script approved · add the video", tone: "font-medium text-emerald-700 dark:text-emerald-400" };
-    }
-  }
-  if (stage === "DRAFT") return { text: `Draft · edited ${format(new Date(s.updated_at), "MMM d")}`, tone: muted };
-  if (stage === "CHANGES_REQUESTED") {
-    if (!due) return { text: "A reviewer asked for changes", tone: "font-medium text-amber-700 dark:text-amber-400" };
-    return isPast(due)
-      ? { text: `Changes overdue by ${formatDistanceToNow(due)}`, tone: "font-semibold text-red-600 dark:text-red-400" }
-      : { text: `Changes due ${format(due, "EEE, MMM d · h:mm a")}`, tone: "font-semibold text-amber-700 dark:text-amber-400" };
-  }
-  if (stage === "IN_REVIEW") {
-    if (due && isPast(due)) return { text: `Waiting on reviewer · ${formatDistanceToNow(due)} past due`, tone: muted };
-    if (due) return { text: `Waiting on reviewer · due ${format(due, "EEE, MMM d")}`, tone: muted };
-    return { text: `Waiting on reviewer · sent ${format(new Date(s.submitted_at ?? s.updated_at), "MMM d")}`, tone: muted };
-  }
-  if (stage === "SCHEDULED") return { text: `Scheduled · goes out ${friendlyDate(s.publish_at!)}`, tone: muted };
-  if (approvedForFinalEdits(s)) return { text: s.status === "IN_REVIEW" ? "Suggestions are still open" : "Feedback complete - suggestions are optional", tone: muted };
-  if (stage === "APPROVED")
-    return { text: s.publish_at ? `Approved \u00b7 planned for ${friendlyDate(s.publish_at)}` : "Approved", tone: muted };
-  return { text: STAGES[stage]?.label ?? s.status, tone: muted };
+  if (stage === "DRAFT") return { text: "Draft · edited " + format(new Date(s.updated_at), "MMM d"), tone };
+  if (stage === "SCHEDULED") return { text: "Scheduled · goes out " + friendlyDate(s.publish_at!), tone };
+  return { text: stage === "AWAITING_FEEDBACK" ? "Reviewers can leave suggestions until the feedback deadline" : "Feedback complete · review the suggestions when you're ready", tone };
 }
 
 /** The platforms a post goes to, as their own marks. */
@@ -451,16 +422,13 @@ function PostRow({
   const fix = stage === "CHANGES_REQUESTED", finalEdits = approvedForFinalEdits(s);
   const brand = labels.brands(brandCodes(s));
   const audience = labels.audience(audienceCodes(s));
-  const pill = scriptPillOf({ status: stage, script_status: s.script_status }) ?? STAGES[stage] ?? { label: stage, pill: "bg-muted text-muted-foreground" };
   const scriptBack = scriptNeedsChanges(s);
   const scriptWithReviewer = stage === "DRAFT" && s.script_status === "IN_REVIEW";
   // Pictures are mostly square, so they get a square tile (a video keeps the wide one): less empty space around them.
   const tallThumb = s.content_type !== "VIDEO";
   return (
     <li
-      className={`flex flex-wrap items-center gap-4 rounded-2xl border bg-card p-4 shadow-sm transition-shadow hover:shadow-md 2xl:grid 2xl:grid-cols-[minmax(0,3fr)_minmax(200px,1.1fr)_minmax(170px,1fr)_auto_minmax(150px,auto)] 2xl:gap-8 2xl:px-6 2xl:py-5 ${
-        fix ? "border-red-200 dark:border-red-500/30" : "border-border/70"
-      }`}
+      className={`flex flex-wrap items-center gap-4 rounded-2xl border bg-card p-4 shadow-sm transition-shadow hover:shadow-md 2xl:grid 2xl:grid-cols-[minmax(0,3fr)_minmax(200px,1.1fr)_minmax(170px,1fr)_auto_minmax(150px,auto)] 2xl:gap-8 2xl:px-6 2xl:py-5 border-border/70`}
     >
       {/* The post itself: opens the step it was left on (or, once sent, the read-only view) */}
       <button
@@ -493,16 +461,7 @@ function PostRow({
         </div>
       )}
 
-      <div className="flex min-w-[130px] flex-[1_1_150px] flex-col items-start gap-1.5">
-        <span className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold 2xl:px-4 2xl:py-1.5 2xl:text-sm ${pill.pill}`}>
-          {locked && <Lock className="h-3 w-3" />}
-          {pill.label}
-        </span>
-        {s.steps && !locked && s.steps.next && !s.steps.ready_to_send && (
-          <span className="text-xs leading-snug text-muted-foreground 2xl:text-sm">Next: {finalEdits && s.steps.next === "send" ? "Publish" : creatorPreparationSteps(isScriptPreparation(s), s.steps.revision).find((p) => p.key === s.steps!.next)?.label}</span>
-        )}
-        {(fix || finalEdits) && <span className="text-xs leading-snug text-muted-foreground 2xl:text-sm">{finalEdits ? "Review suggestions, edit and publish" : "Unlocked: edit and re-run"}</span>}
-      </div>
+      <CreatorFeedbackStatus post={s} />
 
       <ScoreRing score={s.latest_score} pending={s.analysis_pending || s.script_send_status === "PROCESSING"} />
 
@@ -523,7 +482,7 @@ function PostRow({
           </Button>
         ) : (
           <Button className="h-10 rounded-[10px] bg-blue-700 px-4 text-[13px] font-semibold text-white hover:bg-blue-800 2xl:h-11 2xl:px-6 2xl:text-sm" onClick={() => onOpen(s)}>
-            {finalEdits ? "Check suggestions" : fix ? "Make changes" : s.script_status === "APPROVED" && isScriptPreparation(s) ? "Review script & continue" : "Continue"}
+            {finalEdits || fix ? "Check feedback" : s.script_status === "APPROVED" && isScriptPreparation(s) ? "Review script & continue" : "Continue"}
           </Button>
         )}
         {/* A draft that hasn't gone to a reviewer can be thrown away, of any type. */}
