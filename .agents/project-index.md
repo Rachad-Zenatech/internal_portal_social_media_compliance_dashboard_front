@@ -367,6 +367,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/lib/contentCalendar.ts (436 lines) - Content Calendar mock layer: sample approved posts, what each platform's API can create, and a browser-only record of simulated publishes.
 - src/lib/contextFeedback.ts (49 lines) - context feedback (lib)
 - src/lib/contextSourceFacts.ts (37 lines) - Read the actual compliance source comparisons, including the newsroom, without inventing new checks.
+- src/lib/creatorFeedbackBadges.ts (18 lines) - creator feedback badges (lib)
 - src/lib/creatorFeedbackFilters.ts (25 lines) - Feedback filters describe whose turn it is without changing stored post or script statuses.
 - src/lib/creatorPostAccess.ts (5 lines) - A creator's saved edit permission never overrides a locked workflow status.
 - src/lib/creatorReviewUpdates.ts (26 lines) - Compare each platform's submitted text with the final incoming revision, retaining attribution.

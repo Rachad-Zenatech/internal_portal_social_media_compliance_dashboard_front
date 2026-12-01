@@ -84,7 +84,7 @@ import {
   brandCodes,
   audienceNames,
 } from "@/components/submissions/submissionUi";
-import { QUICK_CREATE, scriptNeedsChanges, scriptPillOf } from "@/components/dashboard/dashboardParts";
+import { QUICK_CREATE, scriptNeedsChanges } from "@/components/dashboard/dashboardParts";
 import { isSentimentRunning, useSentiment } from "@/hooks/useSentiment";
 import { useAuth } from "@/lib/AuthContext";
 import { useSubmitForReview } from "@/hooks/useSubmitForReview";
@@ -99,21 +99,13 @@ import { creatorSubmissionSteps, creatorProgressText, isScriptPreparation } from
 import type { Submission } from "@/types/submission";
 import type { CalendarSubmission as SubmissionSummary, SubmissionStage as Stage } from "@/types/submissionSchedule";
 import { stageOf } from "@/lib/submissionSchedule";
+import { CREATOR_STAGE_STYLES as STAGES, CREATOR_FEEDBACK_PILLS as FEEDBACK_PILLS } from "@/lib/creatorFeedbackBadges";
 import { useScheduledSubmissions } from "@/hooks/useScheduledSubmissions";
 import { creatorFeedbackStage as tabOf, CREATOR_FEEDBACK_FILTERS as STAGE_FILTERS, type CreatorFeedbackStage } from "@/lib/creatorFeedbackFilters";
 
 // ---------------------------------------------------------------------------
 // Stages, filters and sorting
 // ---------------------------------------------------------------------------
-
-const STAGES: Record<Stage, { label: string; pill: string }> = {
-  DRAFT: { label: "Draft", pill: "bg-slate-100 text-slate-700 dark:bg-slate-500/15 dark:text-slate-300" },
-  IN_REVIEW: { label: "In review", pill: "bg-blue-100 text-blue-700 dark:bg-blue-500/15 dark:text-blue-300" },
-  CHANGES_REQUESTED: { label: "Needs changes", pill: "bg-amber-100 text-amber-800 dark:bg-amber-500/15 dark:text-amber-300" },
-  APPROVED: { label: "Approved", pill: "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300" },
-  SCHEDULED: { label: "Scheduled", pill: "bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300" },
-  REJECTED: { label: "Rejected", pill: "bg-red-100 text-red-700 dark:bg-red-500/15 dark:text-red-300" },
-};
 
 type SortBy = "priority" | "updated" | "publish" | "score";
 const SORT_LABELS: Record<SortBy, string> = {
@@ -189,8 +181,8 @@ interface Labels {
 // Small pieces
 // ---------------------------------------------------------------------------
 
-function StagePill({ stage, small = false, script }: { stage: Stage; small?: boolean; script?: string | null }) {
-  const st = scriptPillOf({ status: stage, script_status: script }) ?? STAGES[stage] ?? { label: stage, pill: "bg-muted text-muted-foreground" };
+function StagePill({ stage, small = false }: { stage: CreatorFeedbackStage; small?: boolean }) {
+  const st = FEEDBACK_PILLS[stage];
   return (
     <span className={`inline-flex shrink-0 items-center rounded-full font-semibold whitespace-nowrap ${small ? "px-2.5 py-0.5 text-[11px]" : "px-3 py-1 text-xs"} ${st.pill}`}>
       {st.label}
@@ -239,7 +231,6 @@ function SubmissionCard({
   showCreator: boolean;
   onSelect: (s: SubmissionSummary) => void;
 }) {
-  const stage = stageOf(s);
   const when = whenText(s);
   const brand = labels.brands(brandCodes(s));
   const audience = labels.audience(audienceCodes(s));
@@ -262,7 +253,7 @@ function SubmissionCard({
       }`}
     >
       <div className="flex items-center justify-between gap-2">
-        <StagePill stage={stage} small script={s.script_status} />
+        <StagePill stage={tabOf(s)} small />
         {selected ? (
           <span className="text-[10px] font-semibold tracking-wider text-blue-700 dark:text-blue-300">SELECTED</span>
         ) : (
@@ -674,13 +665,13 @@ function ReviewCard({
       </div>
     );
   } else if (summary.status === "APPROVED" && (mine || summary.can_manage_approval)) {
-    footerTitle = stage === "SCHEDULED" ? "Scheduled" : "Approved";
+    footerTitle = stage === "SCHEDULED" ? "Scheduled" : "Feedback complete";
     footerNote = stage === "SCHEDULED" ? `Your post is scheduled for ${friendlyDate(summary.publish_at!)}. View it on the calendar below.` : mine
       ? "The feedback window is complete. Review any suggestions and publish when ready."
       : "It's on the content calendar. Reschedule it or reopen it if something changes.";
     actions = mine ? null : <ApprovalActions target={sub ?? summary} buttonClassName="h-9 text-xs font-semibold gap-1.5" />;
   } else if (summary.status === "IN_REVIEW") {
-    footerTitle = mine ? "Live text review" : "In review";
+    footerTitle = "Awaiting feedback";
     footerNote = mine ? "Read and discuss feedback, suggest text changes, and apply corrections while reviewers continue. Media stays locked until the deadline." : "Feedback remains open until the deadline.";
     if (mine) actions = <Button size="sm" onClick={() => navigate(`/submissions/new?id=${summary.id}`)}>Open live text review</Button>;
   } else if (summary.status === "CHANGES_REQUESTED") {
@@ -726,7 +717,7 @@ function ReviewCard({
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
-          <StagePill stage={stage} small script={summary.script_status} />
+          <StagePill stage={tabOf(summary)} small />
         </div>
       </div>
 

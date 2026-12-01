@@ -173,6 +173,7 @@ to find the right file.
 | .agents/code-map/src__lib__contentCalendar.md | 1 | 2 KB |
 | .agents/code-map/src__lib__contextFeedback.md | 1 | 1 KB |
 | .agents/code-map/src__lib__contextSourceFacts.md | 1 | 1 KB |
+| .agents/code-map/src__lib__creatorFeedbackBadges.md | 1 | 1 KB |
 | .agents/code-map/src__lib__creatorFeedbackFilters.md | 1 | 1 KB |
 | .agents/code-map/src__lib__creatorPostAccess.md | 1 | 1 KB |
 | .agents/code-map/src__lib__creatorReviewUpdates.md | 1 | 1 KB |
