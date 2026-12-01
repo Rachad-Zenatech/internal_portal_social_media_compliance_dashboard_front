@@ -4,5 +4,5 @@
 
 Each symbol shows its start line (`L<n>`); read from there to the next symbol's line, not the whole file.
 
-## src/components/submissions/SuggestionComments.tsx (44 lines) - suggestion comments (components submissions)
-- `SuggestionComments` (export function) L8
+## src/components/submissions/SuggestionComments.tsx (58 lines) - suggestion comments (components submissions)
+- `SuggestionComments` (export function) L11

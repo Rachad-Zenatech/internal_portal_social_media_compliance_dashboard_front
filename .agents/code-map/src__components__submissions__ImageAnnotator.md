@@ -4,7 +4,7 @@
 
 Each symbol shows its start line (`L<n>`); read from there to the next symbol's line, not the whole file.
 
-## src/components/submissions/ImageAnnotator.tsx (261 lines) - A box drawn on the image, as fractions (0 to 1) of its width and height.
+## src/components/submissions/ImageAnnotator.tsx (262 lines) - A box drawn on the image, as fractions (0 to 1) of its width and height.
 - `Box` (type) L15 - A box drawn on the image, as fractions (0 to 1) of its width and height.
 - `clamp` (const) L20
 - `ImageAnnotator` (export function) L26 - An image post's picture, with comments on areas of it, as in Google Docs: drag a box over the part you mean and write  the comment there.

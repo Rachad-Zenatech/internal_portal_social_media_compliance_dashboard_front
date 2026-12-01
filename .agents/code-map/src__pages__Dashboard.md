@@ -4,12 +4,12 @@
 
 Each symbol shows its start line (`L<n>`); read from there to the next symbol's line, not the whole file.
 
-## src/pages/Dashboard/Dashboard.tsx (355 lines) - dashboard (pages  dashboard)
-- `Dashboard` (export function) L37 - Suggesting reviewers get their own; reviewers get the reviewer's dashboard; creators (and super admins viewing the app as a creator) thei...
-- `isFailing` (const) L48 - A check that would stop approval or clearly needs work: a red result, or a score under 60.
-- `QueueRow` (type) L52 - What waits for a reviewer: a post, or a video's script.
-- `rowDue` (const) L53
-- `rowSent` (const) L54
-- `rowOverdue` (const) L55
-- `rowFailing` (const) L56
-- `ReviewerDashboard` (function) L59
+## src/pages/Dashboard/Dashboard.tsx (356 lines) - dashboard (pages  dashboard)
+- `Dashboard` (export function) L38 - Suggesting reviewers get their own; reviewers get the reviewer's dashboard; creators (and super admins viewing the app as a creator) thei...
+- `isFailing` (const) L49 - A check that would stop approval or clearly needs work: a red result, or a score under 60.
+- `QueueRow` (type) L53 - What waits for a reviewer: a post, or a video's script.
+- `rowDue` (const) L54
+- `rowSent` (const) L55
+- `rowOverdue` (const) L56
+- `rowFailing` (const) L57
+- `ReviewerDashboard` (function) L60

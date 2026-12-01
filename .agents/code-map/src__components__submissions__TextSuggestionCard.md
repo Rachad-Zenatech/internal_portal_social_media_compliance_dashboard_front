@@ -4,6 +4,6 @@
 
 Each symbol shows its start line (`L<n>`); read from there to the next symbol's line, not the whole file.
 
-## src/components/submissions/TextSuggestionCard.tsx (41 lines) - text suggestion card (components submissions)
+## src/components/submissions/TextSuggestionCard.tsx (42 lines) - text suggestion card (components submissions)
 - `Props` (interface) L11
 - `TextSuggestionCard` (export function) L15

@@ -299,7 +299,7 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 ## src/types/submissionUpdate.ts (30 lines) - Every brand and audience, primary first.
 - `SubmissionUpdate` (export interface) L5
 
-## src/types/textSuggestion.ts (15 lines) - text suggestion (types)
+## src/types/textSuggestion.ts (16 lines) - text suggestion (types)
 - `SuggestionReply` (export interface) L1
 - `SuggestionGroup` (export interface) L2
 - `TextSuggestion` (export interface) L3

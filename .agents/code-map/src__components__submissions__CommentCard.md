@@ -4,9 +4,9 @@
 
 Each symbol shows its start line (`L<n>`); read from there to the next symbol's line, not the whole file.
 
-## src/components/submissions/CommentCard.tsx (202 lines) - Above a comment box while replying: who and what is being replied to, with a way to stop replying.
+## src/components/submissions/CommentCard.tsx (203 lines) - Above a comment box while replying: who and what is being replied to, with a way to stop replying.
 - `ReplyingTo` (export function) L12 - Above a comment box while replying: who and what is being replied to, with a way to stop replying.
 - `CommentHeader` (function) L36 - Who wrote it and what kind it is, where it points (an image area or a video moment), and when.
 - `ReplyQuote` (function) L77 - The comment this one replies to, as in a chat app; a click goes to it.
 - `CommentFooter` (function) L96 - Resolved by whom, and the buttons: reply, mark resolved or reopen, delete.
-- `CommentItem` (export function) L136
+- `CommentItem` (export function) L137

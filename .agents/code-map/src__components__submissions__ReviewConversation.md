@@ -4,5 +4,5 @@
 
 Each symbol shows its start line (`L<n>`); read from there to the next symbol's line, not the whole file.
 
-## src/components/submissions/ReviewConversation.tsx (116 lines) - review conversation (components submissions)
-- `ReviewConversation` (export function) L14 - The review conversation for the creator, as the reviewer saw it: the post's image (or video) on the left with each  comment's area marked...
+## src/components/submissions/ReviewConversation.tsx (119 lines) - review conversation (components submissions)
+- `ReviewConversation` (export function) L15 - The review conversation for the creator, as the reviewer saw it: the post's image (or video) on the left with each  comment's area marked...

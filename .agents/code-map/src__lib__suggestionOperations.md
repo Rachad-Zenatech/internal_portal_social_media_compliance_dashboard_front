@@ -4,10 +4,11 @@
 
 Each symbol shows its start line (`L<n>`); read from there to the next symbol's line, not the whole file.
 
-## src/lib/suggestionOperations.ts (65 lines) - suggestion operations (lib)
+## src/lib/suggestionOperations.ts (82 lines) - A structural step can change both ends of the same existing suggestion.
 - `EditOperation` (export interface) L8
 - `Operations` (interface) L9
 - `operationKey` (export const) L10
-- `advance` (function) L12
-- `editorSuggestionGroups` (export function) L40
-- `SuggestionOperations` (export const) L52
+- `mergeOperations` (function) L13 - A structural step can change both ends of the same existing suggestion.
+- `advance` (function) L29
+- `editorSuggestionGroups` (export function) L57
+- `SuggestionOperations` (export const) L69

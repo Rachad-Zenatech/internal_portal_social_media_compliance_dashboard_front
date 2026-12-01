@@ -5,7 +5,7 @@ import { Decoration, DecorationSet } from "@tiptap/pm/view";
 import type { Node as ProseMirrorNode } from "@tiptap/pm/model";
 import type { TextSuggestion } from "@/types/textSuggestion";
 import { operationKey } from "./suggestionOperations";
-import { visibleSuggestions } from "./suggestionAlternatives";
+import { visibleSuggestions, suggestionsOverlap } from "./suggestionAlternatives";
 import { sanitizeCaptionHtml } from "./sanitizeHtml";
 
 interface Saved { html: string; items: TextSuggestion[]; selected: string | null; shown: string | null; onSelect: (id: string) => void; }
@@ -33,18 +33,22 @@ function decorations(state: EditorState) {
   for (const item of items) {
     const originalFrom = anchors.get(item.start), originalTo = anchors.get(item.end);
     if (originalFrom === undefined || originalTo === undefined) continue;
-    // A new edit on this passage shows its live redline instead of stacking alternatives.
-    if (operations.edits.some(edit => edit.originalFrom <= originalTo && edit.originalTo >= originalFrom)) continue;
     const from = operations.mapping.map(originalFrom, 1), to = operations.mapping.map(originalTo, -1);
     const active = saved.selected === item.id ? " outline outline-2 outline-blue-500" : "";
     const attrs = { "data-suggestion-id": item.id, "aria-label": "Saved suggested deletion",
       class: "cursor-pointer bg-rose-100 text-rose-900 line-through decoration-2" + active };
-    if (to > from) marks.push(Decoration.inline(from, to, attrs));
+    if (to > from) state.doc.nodesBetween(from, to, (node, pos) => {
+      if (!node.isText) return;
+      const start = Math.max(from, pos), end = Math.min(to, pos + node.nodeSize);
+      if (node.text?.slice(start - pos, end - pos).trim()) marks.push(Decoration.inline(start, end, attrs));
+    });
     if (item.after_html) marks.push(Decoration.widget(widgetPosition(state.doc, from, to, item, saved.html), () => {
       const node = document.createElement(blockFragment(item.after_html) ? "div" : "span");
       node.innerHTML = sanitizeCaptionHtml(item.after_html);
       node.contentEditable = "false";
       node.className = "cursor-pointer bg-emerald-100 text-emerald-950 underline decoration-2" + active;
+      node.title = "Suggested by " + item.author_name;
+      if (!blockFragment(item.after_html) && items.some(other => other.id !== item.id && suggestionsOverlap(item, other))) node.className += " mx-1 rounded-sm ring-1 ring-emerald-200";
       node.setAttribute("aria-label", "Saved suggested insertion");
       node.setAttribute("data-suggestion-id", item.id);
       node.setAttribute("role", "button"); node.tabIndex = 0;

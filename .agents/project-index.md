@@ -37,7 +37,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/components/compliance/BrandVoicePanel.tsx (421 lines) - brand voice panel (components compliance)
 - src/components/compliance/NewsroomSyncBar.tsx (84 lines) - While a sync runs, follow it so new facts show up as they're added.
 - src/components/compliance/PolicyWatchPanel.tsx (214 lines) - policy watch panel (components compliance)
-- src/components/compliance/ScreenerCommentComposer.tsx (201 lines) - screener comment composer (components compliance)
+- src/components/compliance/ScreenerCommentComposer.tsx (202 lines) - screener comment composer (components compliance)
 - src/components/compliance/context/AudienceProfileButtons.tsx (33 lines) - One button per audience profile; the picked one is shown below.
 - src/components/compliance/context/Chips.tsx (41 lines) - Pick any number of options; none picked means "all" (the first chip).
 - src/components/compliance/context/ContextEntryDialog.tsx (153 lines) - context entry dialog (components compliance context)
@@ -137,7 +137,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/components/submissions/CheckCoverage.tsx (105 lines) - check coverage (components submissions)
 - src/components/submissions/CheckProgress.tsx (147 lines) - What each AI step of the check is, in the creator's words.
 - src/components/submissions/ClaimVsSource.tsx (127 lines) - What both the quick check and the reviewer's view know about a claim.
-- src/components/submissions/CommentCard.tsx (202 lines) - Above a comment box while replying: who and what is being replied to, with a way to stop replying.
+- src/components/submissions/CommentCard.tsx (203 lines) - Above a comment box while replying: who and what is being replied to, with a way to stop replying.
 - src/components/submissions/CommentThread.tsx (50 lines) - A thread longer than this shows only its latest replies until it is opened.
 - src/components/submissions/CompliancePreviewActions.tsx (22 lines) - Text-only posts expose text editing without image, video or script replacement controls.
 - src/components/submissions/ComplianceScoreSummary.tsx (42 lines) - Keep the saved score prominent and show the separate pending-request calculation beneath it.
@@ -165,7 +165,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/components/submissions/FormattedCaptionPreview.tsx (15 lines) - Preserve editor paragraphs, emphasis and links without treating HTML source wrapping as line breaks.
 - src/components/submissions/GroupedComplianceFindings.tsx (46 lines) - grouped compliance findings (components submissions)
 - src/components/submissions/HashtagPicker.tsx (88 lines) - hashtag picker (components submissions)
-- src/components/submissions/ImageAnnotator.tsx (261 lines) - A box drawn on the image, as fractions (0 to 1) of its width and height.
+- src/components/submissions/ImageAnnotator.tsx (262 lines) - A box drawn on the image, as fractions (0 to 1) of its width and height.
 - src/components/submissions/ImagePersonField.tsx (216 lines) - image person field (components submissions)
 - src/components/submissions/ImageProvenanceField.tsx (35 lines) - image provenance field (components submissions)
 - src/components/submissions/IncomingTextComparison.tsx (25 lines) - incoming text comparison (components submissions)
@@ -182,7 +182,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/components/submissions/PendingDismissalScore.tsx (27 lines) - Pending requests can unlock review routing; a reviewer still decides whether to dismiss them.
 - src/components/submissions/PlatformCaptions.tsx (103 lines) - Platform → its own caption (plain text).
 - src/components/submissions/PlatformCaptionsView.tsx (37 lines) - Read-only: the caption each platform publishes, for reviewers and the post page.
-- src/components/submissions/PostApprovalSuggestionNotice.tsx (28 lines) - post approval suggestion notice (components submissions)
+- src/components/submissions/PostApprovalSuggestionNotice.tsx (30 lines) - post approval suggestion notice (components submissions)
 - src/components/submissions/PostDetailParts.tsx (83 lines) - post detail parts (components submissions)
 - src/components/submissions/PostPreview.tsx (356 lines) - post preview (components submissions)
 - src/components/submissions/PostStepNav.tsx (170 lines) - Pinned flush under the top bar: the negative offsets cancel the page's padding (AppShell's <main> p-2.5/3.5/4), so
@@ -197,8 +197,8 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/components/submissions/PublishPostButton.tsx (13 lines) - publish post button (components submissions)
 - src/components/submissions/ReviewCaptionPreview.tsx (23 lines) - Full caption text, shared by the creator's conversation and revision workspace.
 - src/components/submissions/ReviewChecksHeader.tsx (9 lines) - review checks header (components submissions)
-- src/components/submissions/ReviewCommentsPanel.tsx (180 lines) - What other pages import from here.
-- src/components/submissions/ReviewConversation.tsx (116 lines) - review conversation (components submissions)
+- src/components/submissions/ReviewCommentsPanel.tsx (190 lines) - What other pages import from here.
+- src/components/submissions/ReviewConversation.tsx (119 lines) - review conversation (components submissions)
 - src/components/submissions/ReviewDecisionBar.tsx (38 lines) - review decision bar (components submissions)
 - src/components/submissions/ReviewDecisionPanel.tsx (83 lines) - False when final approval is with someone else (see approver_names).
 - src/components/submissions/ReviewGlance.tsx (58 lines) - The one thing to know at a glance: a score, a verdict, a count.
@@ -233,13 +233,13 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/components/submissions/SubmissionSection.tsx (17 lines) - submission section (components submissions)
 - src/components/submissions/SubmissionSendActions.tsx (62 lines) - submission send actions (components submissions)
 - src/components/submissions/SubmissionStartAnotherButton.tsx (12 lines) - submission start another button (components submissions)
-- src/components/submissions/SuggestionComments.tsx (44 lines) - suggestion comments (components submissions)
+- src/components/submissions/SuggestionComments.tsx (58 lines) - suggestion comments (components submissions)
 - src/components/submissions/SuggestionDescription.tsx (8 lines) - suggestion description (components submissions)
 - src/components/submissions/SyntheticMediaFixNote.tsx (13 lines) - synthetic media fix note (components submissions)
 - src/components/submissions/TextPostRevisionWorkspace.tsx (18 lines) - text post revision workspace (components submissions)
-- src/components/submissions/TextSuggestionCard.tsx (41 lines) - text suggestion card (components submissions)
+- src/components/submissions/TextSuggestionCard.tsx (42 lines) - text suggestion card (components submissions)
 - src/components/submissions/TextSuggestionThread.tsx (41 lines) - text suggestion thread (components submissions)
-- src/components/submissions/TextSuggestions.tsx (73 lines) - text suggestions (components submissions)
+- src/components/submissions/TextSuggestions.tsx (72 lines) - text suggestions (components submissions)
 - src/components/submissions/TopicTrend.tsx (490 lines) - topic trend (components submissions)
 - src/components/submissions/UnavailableCompliance.tsx (25 lines) - A note below the calculated score when some review stages did not finish.
 - src/components/submissions/UnmatchedSourceClaims.tsx (25 lines) - unmatched source claims (components submissions)
@@ -315,7 +315,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/hooks/usePostTextReview.ts (58 lines) - use post text review (hooks)
 - src/hooks/usePostTypeChange.ts (53 lines) - Remove saved attachments before switching to another post type.
 - src/hooks/usePublicMood.ts (166 lines) - This GET runs analysis; focus, mount, invalidation and edits must never invoke it.
-- src/hooks/useReview.ts (210 lines) - The comment being replied to, per post.
+- src/hooks/useReview.ts (211 lines) - The comment being replied to, per post.
 - src/hooks/useReviewRichTextEditor.ts (44 lines) - Seed once without emitting a change; typing never replaces the DOM or resets the caret.
 - src/hooks/useReviewSendScore.ts (16 lines) - Share the creator-request cache so sending updates immediately after a request is saved.
 - src/hooks/useReviewerComplianceCheck.ts (28 lines) - Share the request state between reviewer text and compliance actions.
@@ -340,7 +340,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/hooks/useSubmitForReview.ts (53 lines) - Videos show up in the Content Screener queue; other content goes to review only.
 - src/hooks/useSuggestionNavigation.ts (57 lines) - use suggestion navigation (hooks)
 - src/hooks/useTextEditSession.ts (47 lines) - A tab owns its lease.
-- src/hooks/useTextSuggestions.ts (54 lines) - use text suggestions (hooks)
+- src/hooks/useTextSuggestions.ts (50 lines) - use text suggestions (hooks)
 - src/hooks/useUserBrandAccess.ts (26 lines) - use user brand access (hooks)
 - src/hooks/useUserTimezone.ts (7 lines) - use user timezone (hooks)
 - src/hooks/useVideoFootageDeclaration.ts (14 lines) - Keep an unsaved answer while polling, and send an explicit false as well as true.
@@ -390,7 +390,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/lib/rule18Presentation.ts (27 lines) - Group evidence findings without changing the stored claims or their penalties.
 - src/lib/ruleSetPolicy.ts (30 lines) - Required rule sets follow the selected brand and target audience.
 - src/lib/sanitizeHtml.ts (59 lines) - Caption HTML sanitizer for the rich-text editor: keeps only the formatting the editor produces and drops everything else (scripts, event ...
-- src/lib/savedSuggestionDecorations.ts (68 lines) - saved suggestion decorations (lib)
+- src/lib/savedSuggestionDecorations.ts (72 lines) - saved suggestion decorations (lib)
 - src/lib/screenerApprovalQueue.ts (29 lines) - Approval alone leaves the post with its creator; only their scheduling confirmation moves it.
 - src/lib/screenerQueueLayout.ts (11 lines) - Keep the post and review controls visible on laptop-width screens.
 - src/lib/screenerQueueOrder.ts (22 lines) - Earliest deadlines first by default; missing dates always follow dated posts.
@@ -410,13 +410,13 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/lib/submissionRequiredFields.ts (16 lines) - Required post-detail fields, as shown in the creator checklist.
 - src/lib/submissionRevisionSteps.ts (36 lines) - submission revision steps (lib)
 - src/lib/submissionSchedule.ts (26 lines) - An intended date alone does not mean the creator scheduled the post.
-- src/lib/suggestingDecorations.ts (24 lines) - One decoration pair for each actual editing operation, never one pair per word.
-- src/lib/suggestionAlternatives.ts (21 lines) - One visible proposal for a passage; comments let readers choose its alternatives.
+- src/lib/suggestingDecorations.ts (40 lines) - Blank paragraphs retain their spacing without looking like deleted dashes.
+- src/lib/suggestionAlternatives.ts (16 lines) - Keep every proposal visible, including alternatives for the same passage.
 - src/lib/suggestionAnchors.ts (42 lines) - Map server HTML offsets through the editor's own parser, including empty blocks and hard breaks.
 - src/lib/suggestionDocumentStyles.ts (3 lines) - Shared typography and whitespace for reading and editing the same post.
-- src/lib/suggestionOperations.ts (65 lines) - suggestion operations (lib)
+- src/lib/suggestionOperations.ts (82 lines) - A structural step can change both ends of the same existing suggestion.
 - src/lib/textFragment.ts (25 lines) - A link that opens a page scrolled to (and highlighting) a piece of its text: a URL text fragment, `#:~:text=start,end`.
-- src/lib/textSuggestionMarkup.ts (30 lines) - Render one alternative per overlapping passage; selecting its comment switches the redline.
+- src/lib/textSuggestionMarkup.ts (100 lines) - Inert markers survive sanitizing links and keep exact HTML anchors, including empty paragraphs.
 - src/lib/userDates.ts (57 lines) - Calendar math and formatting in the saved user zone; instants remain UTC.
 - src/lib/userDepartment.ts (162 lines) - user department (lib)
 - src/lib/userTimezone.ts (41 lines) - The signed-in person's display zone.
@@ -429,7 +429,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/pages/Auth/PendingAccess.tsx (62 lines) - If user somehow gets another role, maybe redirect them to home
 - src/pages/Auth/TestLoginAccounts.tsx (31 lines) - test login accounts (pages  auth)
 - src/pages/Compliance/ComplianceRulesPage.tsx (1703 lines) - compliance rules page (pages  compliance)
-- src/pages/Compliance/ContentScreenerPage.tsx (1234 lines) - content screener page (pages  compliance)
+- src/pages/Compliance/ContentScreenerPage.tsx (1235 lines) - content screener page (pages  compliance)
 - src/pages/Compliance/MessagingContextPage.tsx (87 lines) - messaging context page (pages  compliance)
 - src/pages/Compliance/VideoComplianceScannerPage.tsx (2858 lines) - video compliance scanner page (pages  compliance)
 - src/pages/Configurations/AiStatusPage.tsx (85 lines) - ai status page (pages  configurations)
@@ -468,7 +468,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/pages/ContentCalendar/PublishDraftPage.tsx (308 lines) - publish draft page (pages  content calendar)
 - src/pages/ContentCalendar/calendarPresentation.ts (52 lines) - calendar presentation (pages  content calendar)
 - src/pages/ContentCalendar/groupPublishTimes.ts (14 lines) - Compare instants so equivalent timestamps with different offsets share a deck.
-- src/pages/Dashboard/Dashboard.tsx (355 lines) - dashboard (pages  dashboard)
+- src/pages/Dashboard/Dashboard.tsx (356 lines) - dashboard (pages  dashboard)
 - src/pages/Delegations/DelegationsPage.tsx (141 lines) - What happened to the delegated version: still waiting, or who decided and how.
 - src/pages/Logs/AuditLog.tsx (482 lines) - audit log (pages  logs)
 - src/pages/Logs/SystemLogsPage.tsx (1065 lines) - system logs page (pages  logs)
@@ -484,11 +484,11 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/pages/Scripts/ScriptReviewPage.tsx (26 lines) - script review page (pages  scripts)
 - src/pages/Scripts/ScriptReviewScriptPage.tsx (55 lines) - script review script page (pages  scripts)
 - src/pages/SocialMedia/SocialMediaPage.tsx (832 lines) - social media page (pages  social media)
-- src/pages/Submissions/NewSubmissionPage.tsx (2293 lines) - new submission page (pages  submissions)
+- src/pages/Submissions/NewSubmissionPage.tsx (2289 lines) - new submission page (pages  submissions)
 - src/pages/Submissions/PostRedirect.tsx (16 lines) - post redirect (pages  submissions)
 - src/pages/Submissions/ScriptChangesPage.tsx (557 lines) - script changes page (pages  submissions)
 - src/pages/Submissions/SubmissionsLayout.tsx (11 lines) - One content area: the portal and the new-submission form.
-- src/pages/Submissions/SubmissionsListPage.tsx (1514 lines) - submissions list page (pages  submissions)
+- src/pages/Submissions/SubmissionsListPage.tsx (1505 lines) - submissions list page (pages  submissions)
 - src/services/apiClient.ts (355 lines) - api client (services)
 - src/services/approvalPathService.ts (11 lines) - approval path service (services)
 - src/services/backgroundScriptChecks.ts (61 lines) - Own the promise outside React: unmounting a page only unsubscribes its display.
@@ -512,7 +512,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/services/scriptDocService.ts (60 lines) - Scripts written from a template and reviewed live by several reviewers (see the backend's script_doc_service).
 - src/services/scriptService.ts (65 lines) - The script stage of video posts (see the backend's script_review_service).
 - src/services/submissionService.ts (398 lines) - submission service (services)
-- src/services/textSuggestionService.ts (19 lines) - text suggestion service (services)
+- src/services/textSuggestionService.ts (23 lines) - text suggestion service (services)
 - src/types/aiOverview.ts (152 lines) - ai overview (types)
 - src/types/approvalPath.ts (31 lines) - Who gives final approval for which content.
 - src/types/auth.ts (97 lines) - auth (types)
@@ -549,6 +549,6 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/types/submissionSchedule.ts (7 lines) - Calendar timing displayed alongside the server's review status.
 - src/types/submissionSteps.ts (22 lines) - The five steps a creator works through on a post.
 - src/types/submissionUpdate.ts (30 lines) - Every brand and audience, primary first.
-- src/types/textSuggestion.ts (15 lines) - text suggestion (types)
+- src/types/textSuggestion.ts (16 lines) - text suggestion (types)
 - src/types/videoScript.ts (5 lines) - Whether this video needs the platform's script review before upload.
 - vite.config.ts (50 lines) - Pin the dev server to 5179 so it matches the backend's Microsoft SSO

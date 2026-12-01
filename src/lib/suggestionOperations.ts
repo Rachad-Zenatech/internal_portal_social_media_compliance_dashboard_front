@@ -9,6 +9,23 @@ export interface EditOperation { id: number; from: number; to: number; originalF
 interface Operations { base: ProseMirrorNode; mapping: Mapping; edits: EditOperation[]; nextId: number; }
 export const operationKey = new PluginKey<Operations>("review-suggestion-operations");
 
+/** A structural step can change both ends of the same existing suggestion. */
+function mergeOperations(edits: EditOperation[]): EditOperation[] {
+  const merged: EditOperation[] = [];
+  for (const edit of edits.toSorted((a, b) => a.from - b.from || a.to - b.to)) {
+    const previous = merged.at(-1);
+    const overlaps = previous && edit.from <= previous.to && edit.originalFrom <= previous.originalTo
+      && edit.originalTo >= previous.originalFrom;
+    if (previous && (previous.id === edit.id || overlaps)) {
+      previous.from = Math.min(previous.from, edit.from);
+      previous.to = Math.max(previous.to, edit.to);
+      previous.originalFrom = Math.min(previous.originalFrom, edit.originalFrom);
+      previous.originalTo = Math.max(previous.originalTo, edit.originalTo);
+    } else merged.push({ ...edit });
+  }
+  return merged;
+}
+
 function advance(transaction: Transaction, previous: Operations): Operations {
   if (!transaction.docChanged) return previous;
   const mapping = new Mapping(previous.mapping.maps.slice());
@@ -30,7 +47,7 @@ function advance(transaction: Transaction, previous: Operations): Operations {
         to: Math.max(map.map(oldEnd, 1), ...related.map(item => map.map(item.to, 1))),
       });
     });
-    edits = [...edits.filter(item => !touched.has(item.id)).map(item => ({ ...item, from: map.map(item.from, -1), to: map.map(item.to, 1) })), ...additions];
+    edits = mergeOperations([...edits.filter(item => !touched.has(item.id)).map(item => ({ ...item, from: map.map(item.from, -1), to: map.map(item.to, 1) })), ...additions]);
     mapping.appendMap(map);
   }
   edits = edits.filter(item => !previous.base.slice(item.originalFrom, item.originalTo).eq(transaction.doc.slice(item.from, item.to)));

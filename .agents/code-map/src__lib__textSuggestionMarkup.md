@@ -4,7 +4,10 @@
 
 Each symbol shows its start line (`L<n>`); read from there to the next symbol's line, not the whole file.
 
-## src/lib/textSuggestionMarkup.ts (30 lines) - Render one alternative per overlapping passage; selecting its comment switches the redline.
-- `escapeId` (const) L5
-- `redline` (function) L6
-- `suggestionMarkup` (export function) L16 - Render one alternative per overlapping passage; selecting its comment switches the redline.
+## src/lib/textSuggestionMarkup.ts (100 lines) - Inert markers survive sanitizing links and keep exact HTML anchors, including empty paragraphs.
+- `Anchor` (type) L5
+- `escapeId` (const) L6
+- `anchoredDocument` (function) L12 - Inert markers survive sanitizing links and keep exact HTML anchors, including empty paragraphs.
+- `decorate` (function) L42
+- `markRemovals` (function) L51 - Strike each original text run once; wrapping text nodes keeps paragraphs, links and lists intact.
+- `suggestionMarkup` (export function) L74 - All overlapping alternatives remain separate proposals, never silently replace each other.

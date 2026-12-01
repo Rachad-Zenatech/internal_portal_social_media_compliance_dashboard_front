@@ -4,7 +4,6 @@
 
 Each symbol shows its start line (`L<n>`); read from there to the next symbol's line, not the whole file.
 
-## src/lib/suggestionAlternatives.ts (21 lines) - One visible proposal for a passage; comments let readers choose its alternatives.
-- `Cluster` (interface) L2
-- `overlaps` (function) L3
-- `visibleSuggestions` (export function) L9 - One visible proposal for a passage; comments let readers choose its alternatives.
+## src/lib/suggestionAlternatives.ts (16 lines) - Keep every proposal visible, including alternatives for the same passage.
+- `visibleSuggestions` (export function) L4 - Keep every proposal visible, including alternatives for the same passage.
+- `suggestionsOverlap` (export function) L10 - Insertions at the same anchor are alternatives; adjacent replacements are independent.

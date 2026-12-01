@@ -4,7 +4,7 @@
 
 Each symbol shows its start line (`L<n>`); read from there to the next symbol's line, not the whole file.
 
-## src/components/submissions/ReviewCommentsPanel.tsx (180 lines) - What other pages import from here.
+## src/components/submissions/ReviewCommentsPanel.tsx (190 lines) - What other pages import from here.
 - `groupThreads` (function) L20 - A comment and every reply that follows its chain, oldest first.
 - `RegularReviewCommentsPanel` (function) L41 - Saved review comments: what the reviewer wants changed and the creator's replies, kept per version.
-- `ReviewCommentsPanel` (export function) L172
+- `ReviewCommentsPanel` (export function) L176

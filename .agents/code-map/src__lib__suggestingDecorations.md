@@ -4,5 +4,6 @@
 
 Each symbol shows its start line (`L<n>`); read from there to the next symbol's line, not the whole file.
 
-## src/lib/suggestingDecorations.ts (24 lines) - One decoration pair for each actual editing operation, never one pair per word.
-- `operationDecorations` (export function) L6 - One decoration pair for each actual editing operation, never one pair per word.
+## src/lib/suggestingDecorations.ts (40 lines) - Blank paragraphs retain their spacing without looking like deleted dashes.
+- `strikeVisibleText` (function) L6 - Blank paragraphs retain their spacing without looking like deleted dashes.
+- `operationDecorations` (export function) L18 - One decoration pair for each actual editing operation, never one pair per word.

@@ -4,7 +4,7 @@
 
 Each symbol shows its start line (`L<n>`); read from there to the next symbol's line, not the whole file.
 
-## src/pages/Submissions/NewSubmissionPage.tsx (2293 lines) - new submission page (pages  submissions)
+## src/pages/Submissions/NewSubmissionPage.tsx (2289 lines) - new submission page (pages  submissions)
 - `SaveState` (type) L158
 - `timeOptions` (const) L165
 - `timeLabel` (function) L168 - 17:00" -> "5:00 PM".
@@ -26,45 +26,45 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
     - `refreshScript` (fn) L356
     - `sentBack` (fn) L393
     - `applyServer` (fn) L435
-    - `buildPayload` (fn) L513
-    - `save` (fn) L548 - Create the draft if needed, then save the current fields.
-    - `handler` (fn) L589
-    - `saveNow` (fn) L595
-    - `suggestRouting` (fn) L605
-    - `onBrandsChange` (fn) L619
-    - `onAccountsChange` (fn) L628
-    - `onAudiencesChange` (fn) L640
-    - `uploadFiles` (fn) L646
-    - `clearBatch` (fn) L673
-    - `removeFile` (fn) L711
-    - `replaceMain` (fn) L727 - Swap the main file for a new one (the revision workspace's "Replace video").
-    - `onCanvaImported` (fn) L751
-    - `reimportCanva` (fn) L759 - Bring in the linked design's latest revision; after changes were requested, optionally resubmit too.
-    - `atApprovalTime` (fn) L785 - Feedback deadline": the picked day at the chosen time, never after the publish time.
-    - `pickApproval` (fn) L786
-    - `isMissing` (fn) L813
-    - `errorFor` (fn) L815
-    - `titleOf` (fn) L827
-    - `detailsMissing` (fn) L829
-    - `toolView` (fn) L834
-    - `goToStep` (fn) L835
-    - `repostKey` (fn) L846
-    - `leaveDetails` (fn) L847
-    - `backToCaption` (fn) L882
-    - `openStep` (fn) L886
-    - `runComplianceCheck` (fn) L889
-    - `pendingRefresh` (fn) L949
-    - `sourceChecking` (fn) L952
-    - `submit` (fn) L967
-    - `exec` (fn) L1109
-    - `insertHashtag` (fn) L1117 - Adds a hashtag or cashtag at the end of the caption: on the tag line if there is one, else on a new line.
-    - `text` (fn) L1129
-    - `typedTail` (fn) L1134 - The cursor sits after any trailing spaces or line breaks already typed; only add what's missing.
-    - `removeHashtag` (fn) L1141 - Takes a hashtag or cashtag out of the caption (undo brings it back).
-    - `applySuggestedCaption` (fn) L1166 - A suggested caption, in place of whatever is in the editor (undo brings the old one back).
-    - `charLimit` (fn) L1182 - The main caption only has to fit the platforms that post it (not those with their own).
-    - `hashtagLibrary` (fn) L1190
-    - `onConfirmRepostDate` (fn) L1203
+    - `buildPayload` (fn) L508
+    - `save` (fn) L543 - Create the draft if needed, then save the current fields.
+    - `handler` (fn) L584
+    - `saveNow` (fn) L590
+    - `suggestRouting` (fn) L600
+    - `onBrandsChange` (fn) L614
+    - `onAccountsChange` (fn) L623
+    - `onAudiencesChange` (fn) L635
+    - `uploadFiles` (fn) L641
+    - `clearBatch` (fn) L668
+    - `removeFile` (fn) L706
+    - `replaceMain` (fn) L722 - Swap the main file for a new one (the revision workspace's "Replace video").
+    - `onCanvaImported` (fn) L746
+    - `reimportCanva` (fn) L754 - Bring in the linked design's latest revision; after changes were requested, optionally resubmit too.
+    - `atApprovalTime` (fn) L780 - Feedback deadline": the picked day at the chosen time, never after the publish time.
+    - `pickApproval` (fn) L781
+    - `isMissing` (fn) L808
+    - `errorFor` (fn) L810
+    - `titleOf` (fn) L822
+    - `detailsMissing` (fn) L824
+    - `toolView` (fn) L829
+    - `goToStep` (fn) L830
+    - `repostKey` (fn) L841
+    - `leaveDetails` (fn) L842
+    - `backToCaption` (fn) L877
+    - `openStep` (fn) L881
+    - `runComplianceCheck` (fn) L884
+    - `pendingRefresh` (fn) L944
+    - `sourceChecking` (fn) L947
+    - `submit` (fn) L962
+    - `exec` (fn) L1104
+    - `insertHashtag` (fn) L1112 - Adds a hashtag or cashtag at the end of the caption: on the tag line if there is one, else on a new line.
+    - `text` (fn) L1124
+    - `typedTail` (fn) L1129 - The cursor sits after any trailing spaces or line breaks already typed; only add what's missing.
+    - `removeHashtag` (fn) L1136 - Takes a hashtag or cashtag out of the caption (undo brings it back).
+    - `applySuggestedCaption` (fn) L1161 - A suggested caption, in place of whatever is in the editor (undo brings the old one back).
+    - `charLimit` (fn) L1177 - The main caption only has to fit the platforms that post it (not those with their own).
+    - `hashtagLibrary` (fn) L1185
+    - `onConfirmRepostDate` (fn) L1198
 
 ## src/pages/Submissions/PostRedirect.tsx (16 lines) - post redirect (pages  submissions)
 - `PostRedirect` (export function) L9 - Old and shared links to a post (/submissions/:id) land on the right page for who is looking: reviewers on the  Content screener, everyone...
@@ -90,52 +90,52 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 ## src/pages/Submissions/SubmissionsLayout.tsx (11 lines) - One content area: the portal and the new-submission form.
 - `SubmissionsLayout` (export function) L4 - One content area: the portal and the new-submission form.
 
-## src/pages/Submissions/SubmissionsListPage.tsx (1514 lines) - submissions list page (pages  submissions)
-- `SortBy` (type) L118
-- `Prefs` (type) L129
-- `loadPrefs` (function) L132
-- `savePrefs` (function) L141
-- `platformName` (const) L149
-- `sortItems` (function) L151
-    - `time` (fn) L153
-- `accountsOf` (const) L162 - Every account it posts through; older data may only have the single primary one.
-- `isVideo` (const) L164
-- `submitLabel` (const) L165
-- `useIsWide` (function) L170
-    - `onChange` (fn) L174
-- `Labels` (interface) L182 - Names for brand and audience codes, from the same options New Submission uses.
-- `StagePill` (function) L192
-- `DueLine` (function) L204 - Deadline text, coloured by who it's waiting on: blue for a reviewer, amber for the creator, red once overdue.
-- `whenText` (function) L216 - When it goes out (or was last touched), with "past due" when a planned time passed without approval.
-- `SubmissionCard` (function) L229
-- `friendlyDate` (function) L321 - Today", "Tomorrow", a weekday within the week ahead, otherwise the date.
-- `statusLine` (function) L331 - Describe the same feedback stage used by the creator's filters and row badge.
-- `PlatformBadges` (function) L342 - The platforms a post goes to, as their own marks.
-- `EmptyTile` (function) L356 - Text posts have their own tile; media posts show which upload is still missing.
-- `ScoreRing` (function) L371 - The compliance score as a clean meter: the number, and a thin bar showing how close it is to 100.
-- `progressText` (function) L402 - 3 of 5 steps done", or where a sent post is.
-- `PostRow` (function) L406
-- `ReviewCard` (function) L503
-    - `navigate` (fn) L521
-    - `queryClient` (fn) L522
-    - `runCheck` (fn) L537
-    - `openInScreener` (fn) L562
-- `SubmissionsListPage` (export function) L920
-    - `navigate` (fn) L933
-    - `isWide` (fn) L934
-    - `submit` (fn) L935
-    - `openPost` (fn) L944
-    - `openStep` (fn) L959
-    - `setPrefs` (fn) L965
-    - `data` (fn) L983
-    - `inMonth` (fn) L1002
-    - `stageCounts` (fn) L1005
-    - `platformsInList` (fn) L1016 - Platform options come from what's actually in the list.
-    - `audiencesInList` (fn) L1018 - The audiences that are actually in the list.
-    - `brandsInList` (fn) L1021 - older content, so it can be found.
-    - `managed` (fn) L1022
-    - `visible` (fn) L1027
-    - `paged` (fn) L1046 - 25 to a page; a new filter, search or sort starts again from the first page.
-    - `pager` (fn) L1047
-    - `clearFilters` (fn) L1067
-    - `panel` (fn) L1076
+## src/pages/Submissions/SubmissionsListPage.tsx (1505 lines) - submissions list page (pages  submissions)
+- `SortBy` (type) L110
+- `Prefs` (type) L121
+- `loadPrefs` (function) L124
+- `savePrefs` (function) L133
+- `platformName` (const) L141
+- `sortItems` (function) L143
+    - `time` (fn) L145
+- `accountsOf` (const) L154 - Every account it posts through; older data may only have the single primary one.
+- `isVideo` (const) L156
+- `submitLabel` (const) L157
+- `useIsWide` (function) L162
+    - `onChange` (fn) L166
+- `Labels` (interface) L174 - Names for brand and audience codes, from the same options New Submission uses.
+- `StagePill` (function) L184
+- `DueLine` (function) L196 - Deadline text, coloured by who it's waiting on: blue for a reviewer, amber for the creator, red once overdue.
+- `whenText` (function) L208 - When it goes out (or was last touched), with "past due" when a planned time passed without approval.
+- `SubmissionCard` (function) L221
+- `friendlyDate` (function) L312 - Today", "Tomorrow", a weekday within the week ahead, otherwise the date.
+- `statusLine` (function) L322 - Describe the same feedback stage used by the creator's filters and row badge.
+- `PlatformBadges` (function) L333 - The platforms a post goes to, as their own marks.
+- `EmptyTile` (function) L347 - Text posts have their own tile; media posts show which upload is still missing.
+- `ScoreRing` (function) L362 - The compliance score as a clean meter: the number, and a thin bar showing how close it is to 100.
+- `progressText` (function) L393 - 3 of 5 steps done", or where a sent post is.
+- `PostRow` (function) L397
+- `ReviewCard` (function) L494
+    - `navigate` (fn) L512
+    - `queryClient` (fn) L513
+    - `runCheck` (fn) L528
+    - `openInScreener` (fn) L553
+- `SubmissionsListPage` (export function) L911
+    - `navigate` (fn) L924
+    - `isWide` (fn) L925
+    - `submit` (fn) L926
+    - `openPost` (fn) L935
+    - `openStep` (fn) L950
+    - `setPrefs` (fn) L956
+    - `data` (fn) L974
+    - `inMonth` (fn) L993
+    - `stageCounts` (fn) L996
+    - `platformsInList` (fn) L1007 - Platform options come from what's actually in the list.
+    - `audiencesInList` (fn) L1009 - The audiences that are actually in the list.
+    - `brandsInList` (fn) L1012 - older content, so it can be found.
+    - `managed` (fn) L1013
+    - `visible` (fn) L1018
+    - `paged` (fn) L1037 - 25 to a page; a new filter, search or sort starts again from the first page.
+    - `pager` (fn) L1038
+    - `clearFilters` (fn) L1058
+    - `panel` (fn) L1067

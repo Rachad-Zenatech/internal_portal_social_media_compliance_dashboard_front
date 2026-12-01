@@ -4,10 +4,10 @@
 
 Each symbol shows its start line (`L<n>`); read from there to the next symbol's line, not the whole file.
 
-## src/lib/savedSuggestionDecorations.ts (68 lines) - saved suggestion decorations (lib)
+## src/lib/savedSuggestionDecorations.ts (72 lines) - saved suggestion decorations (lib)
 - `Saved` (interface) L11
 - `savedSuggestionKey` (export const) L13
 - `blockFragment` (function) L14
 - `widgetPosition` (function) L19
 - `decorations` (function) L26
-- `SavedSuggestionDecorations` (export const) L58
+- `SavedSuggestionDecorations` (export const) L62
