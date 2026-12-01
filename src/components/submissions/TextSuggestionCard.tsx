@@ -9,10 +9,10 @@ import SuggestionDescription from "./SuggestionDescription";
 import TextSuggestionThread from "./TextSuggestionThread";
 
 interface Props {
-  submissionId: string; canReply: boolean; item: TextSuggestion; active: boolean; canResolve: boolean; busy: boolean;
+  submissionId: string; canReply: boolean; item: TextSuggestion; active: boolean; canResolve: boolean; busy: boolean; overlapCount?: number;
   onSelect: () => void; onDeselect: () => void; onDecide: (decision: "ACCEPTED" | "REJECTED" | "WITHDRAWN") => void;
 }
-export default function TextSuggestionCard({ submissionId, canReply, item, active, canResolve, busy, onSelect, onDeselect, onDecide }: Props) {
+export default function TextSuggestionCard({ submissionId, canReply, item, active, canResolve, busy, onSelect, onDeselect, onDecide, overlapCount = 0 }: Props) {
   useUserTimezone();
   const [confirmRemoval, setConfirmRemoval] = useState(false);
   const time = format(new Date(item.created_at), "MMM d, h:mm a zzz");
@@ -27,6 +27,7 @@ export default function TextSuggestionCard({ submissionId, canReply, item, activ
     {pending && item.can_withdraw && <Button type="button" size="icon" variant="ghost" className="size-8 shrink-0 text-muted-foreground hover:text-destructive" aria-label="Remove suggestion" title="Remove suggestion" disabled={busy} onClick={() => setConfirmRemoval(true)}><Trash2 className="size-3.5" /></Button>}
     </div>
     <button type="button" onClick={onSelect} className="mt-3 block w-full text-left"><SuggestionDescription item={item} /></button>
+    {active && overlapCount > 0 && <p className="mt-2 text-xs text-blue-800 dark:text-blue-200">{overlapCount} other suggestion{overlapCount === 1 ? " affects" : "s affect"} this passage. All are shown in the text.</p>}
     {item.resolution_note && <p className="mt-2 text-xs text-muted-foreground">{item.resolution_note}</p>}
     {pending && !item.applicable && <p role="status" className="mt-2 text-xs text-amber-800">This passage was edited after the suggestion was made. Reject it to keep your current text, or ask for an updated suggestion.</p>}
     {pending && canResolve && <div className="mt-3 flex gap-2">

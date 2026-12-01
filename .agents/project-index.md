@@ -235,6 +235,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/components/submissions/SubmissionStartAnotherButton.tsx (12 lines) - submission start another button (components submissions)
 - src/components/submissions/SuggestionComments.tsx (58 lines) - suggestion comments (components submissions)
 - src/components/submissions/SuggestionDescription.tsx (8 lines) - suggestion description (components submissions)
+- src/components/submissions/SuggestionGuide.tsx (9 lines) - Shared reading key for creator and reviewer suggestions.
 - src/components/submissions/SyntheticMediaFixNote.tsx (13 lines) - synthetic media fix note (components submissions)
 - src/components/submissions/TextPostRevisionWorkspace.tsx (18 lines) - text post revision workspace (components submissions)
 - src/components/submissions/TextSuggestionCard.tsx (42 lines) - text suggestion card (components submissions)

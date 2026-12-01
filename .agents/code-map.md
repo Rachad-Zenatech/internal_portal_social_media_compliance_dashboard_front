@@ -132,6 +132,7 @@ to find the right file.
 | .agents/code-map/src__components__submissions__SubmissionStartAnotherButton.md | 1 | 1 KB |
 | .agents/code-map/src__components__submissions__SuggestionComments.md | 1 | 1 KB |
 | .agents/code-map/src__components__submissions__SuggestionDescription.md | 1 | 1 KB |
+| .agents/code-map/src__components__submissions__SuggestionGuide.md | 1 | 1 KB |
 | .agents/code-map/src__components__submissions__SyntheticMediaFixNote.md | 1 | 1 KB |
 | .agents/code-map/src__components__submissions__TextPostRevisionWorkspace.md | 1 | 1 KB |
 | .agents/code-map/src__components__submissions__TextSuggestionCard.md | 1 | 1 KB |
