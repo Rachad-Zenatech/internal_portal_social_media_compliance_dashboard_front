@@ -47,6 +47,9 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 - `isLiveReviewHandoff` (export function) L4
 - `useCreatorReviewLifecycle` (export function) L9 - Refresh the final editing form once at handoff, without overwriting later unsaved edits.
 
+## src/hooks/useCreatorReviewText.ts (30 lines) - Direct creator edits share the reviewer's lease and optimistic text revision.
+- `useCreatorReviewText` (export function) L7 - Direct creator edits share the reviewer's lease and optimistic text revision.
+
 ## src/hooks/useCreatorReviewUpdates.ts (12 lines) - use creator review updates (hooks)
 - `useCreatorReviewUpdates` (export function) L6
 
@@ -74,6 +77,9 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 ## src/hooks/useImageSlideshow.ts (22 lines) - Main carousel slides first, followed by extra images; preserve the upload order within each kind.
 - `imageSlides` (export function) L5 - Main carousel slides first, followed by extra images; preserve the upload order within each kind.
 - `useImageSlideshow` (export function) L10
+
+## src/hooks/useLiveCreatorTextSnapshot.ts (17 lines) - Carry the latest live-review text into the unlocked form without overwriting later drafts.
+- `useLiveCreatorTextSnapshot` (export function) L5 - Carry the latest live-review text into the unlocked form without overwriting later drafts.
 
 ## src/hooks/useManagerTeams.ts (42 lines) - use manager teams (hooks)
 - `useManagerTeams` (export function) L8

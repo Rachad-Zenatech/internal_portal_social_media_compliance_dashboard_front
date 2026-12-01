@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { ConversationImages, ConversationVideo } from "@/components/submissions/ConversationMedia";
 import ReviewCommentsPanel from "@/components/submissions/ReviewCommentsPanel";
+import CreatorReviewText from "./CreatorReviewText";
 import ReviewCaptionPreview from "@/components/submissions/ReviewCaptionPreview";
 import { useCaptionCommentSelection } from "@/hooks/useCaptionCommentSelection";
 import type { SubmissionFile } from "@/types/submission";
@@ -16,6 +17,7 @@ export default function ReviewConversation({
   files,
   caption = "",
   canReply,
+  liveTextEditing = false,
   header,
   emptyText,
   textContent,
@@ -25,6 +27,7 @@ export default function ReviewConversation({
   caption?: string;
   /** Sent back: the creator can reply. Approved: read-only. */
   canReply: boolean;
+  liveTextEditing?: boolean;
   header?: ReactNode;
   emptyText?: string;
   textContent?: ReactNode;
@@ -103,7 +106,7 @@ export default function ReviewConversation({
                 }}
               />
             ) : null}
-            {textContent ?? <ReviewCaptionPreview submissionId={submissionId} caption={caption} />}
+            {liveTextEditing ? <CreatorReviewText key={submissionId} submissionId={submissionId} /> : <ReviewCaptionPreview submissionId={submissionId} caption={caption} />}
           </div>
 
           {/* The comments */}

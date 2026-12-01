@@ -151,6 +151,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/components/submissions/CreatorFeedbackStatus.tsx (37 lines) - creator feedback status (components submissions)
 - src/components/submissions/CreatorFlagOutcomes.tsx (50 lines) - creator flag outcomes (components submissions)
 - src/components/submissions/CreatorLiveReview.tsx (25 lines) - Compose existing collaboration tools without opening media or submission settings for editing.
+- src/components/submissions/CreatorReviewText.tsx (44 lines) - creator review text (components submissions)
 - src/components/submissions/DelegateReview.tsx (157 lines) - delegate review (components submissions)
 - src/components/submissions/DeleteDraftDialog.tsx (96 lines) - delete draft dialog (components submissions)
 - src/components/submissions/DraftTextSuggestions.tsx (14 lines) - draft text suggestions (components submissions)
@@ -168,6 +169,8 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/components/submissions/ImageAnnotator.tsx (262 lines) - A box drawn on the image, as fractions (0 to 1) of its width and height.
 - src/components/submissions/ImagePersonField.tsx (216 lines) - image person field (components submissions)
 - src/components/submissions/ImageProvenanceField.tsx (35 lines) - image provenance field (components submissions)
+- src/components/submissions/InReviewCreatorWorkspace.tsx (33 lines) - Details can be read during review; analysis and publishing stay unavailable.
+- src/components/submissions/InReviewPostDetails.tsx (50 lines) - Saved details only: this view intentionally has no editing or upload controls.
 - src/components/submissions/IncomingTextComparison.tsx (25 lines) - incoming text comparison (components submissions)
 - src/components/submissions/LegacyApprovedSuggestions.tsx (16 lines) - legacy approved suggestions (components submissions)
 - src/components/submissions/ManagerReviewSection.tsx (31 lines) - manager review section (components submissions)
@@ -296,6 +299,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/hooks/useCaptionSuggestions.ts (26 lines) - Caption suggestions for a draft, and how many are left today.
 - src/hooks/useComplianceRules.ts (13 lines) - Every compliance rule, fetched once and shared, for looking up a flag's rule text.
 - src/hooks/useCreatorReviewLifecycle.ts (22 lines) - Refresh the final editing form once at handoff, without overwriting later unsaved edits.
+- src/hooks/useCreatorReviewText.ts (30 lines) - Direct creator edits share the reviewer's lease and optimistic text revision.
 - src/hooks/useCreatorReviewUpdates.ts (12 lines) - use creator review updates (hooks)
 - src/hooks/useCreatorTextSuggestionSync.ts (15 lines) - use creator text suggestion sync (hooks)
 - src/hooks/useDashboardSummary.ts (16 lines) - Returning from a workflow action must show its activity; polling catches other sessions too.
@@ -305,6 +309,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/hooks/useFlagOutcomes.ts (12 lines) - use flag outcomes (hooks)
 - src/hooks/useHashtagLibrary.ts (14 lines) - The hashtag library for a post's brand, audience, region, platforms and rule sets.
 - src/hooks/useImageSlideshow.ts (22 lines) - Main carousel slides first, followed by extra images; preserve the upload order within each kind.
+- src/hooks/useLiveCreatorTextSnapshot.ts (17 lines) - Carry the latest live-review text into the unlocked form without overwriting later drafts.
 - src/hooks/useManagerTeams.ts (42 lines) - use manager teams (hooks)
 - src/hooks/useMessagingContext.ts (137 lines) - The brand, audience and platform names the pickers and "Applies to" lines use.
 - src/hooks/useNotificationStream.tsx (80 lines) - EventSource can't send headers, so it connects with the link token (stream-only); a new one reopens it.

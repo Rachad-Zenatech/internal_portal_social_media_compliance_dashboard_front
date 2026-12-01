@@ -9,8 +9,6 @@ import { preparationCheckState } from "@/lib/preparationFreshness";
 import SubmissionReviewStatus from "@/components/submissions/SubmissionReviewStatus";
 import SubmissionReviewUpdates from "@/components/submissions/SubmissionReviewUpdates";
 import { useCreatorTextSuggestionSync } from "@/hooks/useCreatorTextSuggestionSync";
-import { useCreatorReviewLifecycle } from "@/hooks/useCreatorReviewLifecycle";
-import CreatorLiveReview from "@/components/submissions/CreatorLiveReview";
 import { SUBMISSION_REQUIRED_LABELS as MISSING_LABEL } from "@/lib/submissionRequiredFields";
 import { resolveRuleSets, ruleSetOptions } from "@/lib/ruleSetPolicy";
 import { hasPostImages, imageProvenanceAnswer, imageProvenancePayload } from "@/lib/imageProvenance";
@@ -107,6 +105,8 @@ import HashtagPicker from "@/components/submissions/HashtagPicker";
 import CaptionExtras from "@/components/submissions/CaptionExtras";
 import { useHashtagLibrary } from "@/hooks/useHashtagLibrary";
 import { useBackgroundSourceChecks } from "@/hooks/useBackgroundSourceChecks";
+import InReviewCreatorWorkspace from "@/components/submissions/InReviewCreatorWorkspace";
+import { useLiveCreatorTextSnapshot } from "@/hooks/useLiveCreatorTextSnapshot";
 import ReviewConversation from "@/components/submissions/ReviewConversation";
 import { useReviewComments } from "@/hooks/useReview";
 import { useSubmissionReviewState } from "@/hooks/useSubmissionReviewState";
@@ -441,11 +441,6 @@ export default function NewSubmissionPage() {
     setFiles(s.files);
     setCheckedSub(s);
   }, []);
-  useCreatorReviewLifecycle(reviewState, setStatus, setReadOnly, (post) => {
-    applyServer(post); setCaption(post.caption_text || "");
-    setPlatformCaptions(post.platform_captions ?? {}); setLockedReviewerIds(post.reviewer_ids ?? []);
-    pendingCaptionHtml.current = post.caption_html || "";
-  });
 
   useEffect(() => {
     if (!routeId || routeId === createdIdRef.current) return;
@@ -508,7 +503,7 @@ export default function NewSubmissionPage() {
       editorRef.current.innerHTML = sanitizeCaptionHtml(pendingCaptionHtml.current);
       pendingCaptionHtml.current = null;
     }
-  }, [loadingExisting, status]);
+  }, [loadingExisting, reviewState?.status]);
 
   const buildPayload = (): SubmissionUpdate => {
     const clear: SubmissionUpdate["clear_fields"] = [];
@@ -1208,8 +1203,9 @@ export default function NewSubmissionPage() {
     else { submit(true); }
   };
 
+  useLiveCreatorTextSnapshot(reviewState, pendingCaptionHtml, setCaption, setPlatformCaptions, applyServer);
   if (loadingExisting) return <LoadingSubmission />;
-  if (reviewState?.status === "IN_REVIEW" && reviewState.can_join_live_review) return <CreatorLiveReview post={reviewState} />;
+  if (reviewState?.status === "IN_REVIEW") return <InReviewCreatorWorkspace post={reviewState} options={options} />;
 
   if (reviewState?.status === "APPROVED" && !reviewState.review_decision_pending) return <ApprovedCreatorPost post={reviewState} />;
 
