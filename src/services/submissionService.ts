@@ -243,7 +243,7 @@ export const submissionService = {
   review: (id: string, data: ReviewDecisionRequest) =>
     apiClient.post<Submission>(`/api/submissions/${id}/review`, data, quiet),
 
-  comments: (id: string) => apiClient.get<ReviewComment[]>(`/api/submissions/${id}/comments`, quiet),
+  comments: (id: string, includeDeleted = false) => apiClient.get<ReviewComment[]>(`/api/submissions/${id}/comments${includeDeleted ? "?include_deleted=true" : ""}`, quiet),
 
   /** Reviewers' dismissals of automated compliance flags, on every version. */
   flags: (id: string) => apiClient.get<FlagReview[]>(`/api/submissions/${id}/flags`, quiet),

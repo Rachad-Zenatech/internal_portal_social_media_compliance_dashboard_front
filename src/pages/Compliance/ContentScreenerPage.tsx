@@ -737,7 +737,7 @@ function ReviewPanel({
             <p className="mb-2.5 text-xs text-muted-foreground">
               Write it here, or click the part of the post it's about. The creator sees every comment with the decision.
             </p>
-            <CommentComposer s={s} now={now} hasVideo={hasVideo} />
+            <CommentComposer s={s} now={now} hasVideo={hasVideo} onPosted={() => setActiveComment(null)} />
           </div>
         )}
         {tab === "comments" && !canComment && s.status !== "IN_REVIEW" && (
@@ -745,6 +745,7 @@ function ReviewPanel({
         )}
         {tab === "comments" && (
           <ReviewCommentsPanel
+            creator={false}
             submissionId={s.id}
             canComment={canComment}
             currentTime={hasVideo ? now : undefined}
@@ -878,7 +879,7 @@ function Workspace({
             setPicked(ruleId);
             setTab("compliance");
           }}
-          onComment={() => setTab("comments")}
+          onComment={() => { setActiveComment(null); setTab("comments"); }}
           onTime={setNow}
           onDuration={setDuration}
           onPlaying={setPlaying}

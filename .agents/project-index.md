@@ -360,6 +360,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/lib/captionPreviewHtml.ts (68 lines) - Render rich captions using HTML whitespace rules; only add highlights to safe text nodes.
 - src/lib/chunkRecovery.ts (30 lines) - Recover an open tab whose lazy-loaded page belongs to an older deployment.
 - src/lib/commentSelection.ts (15 lines) - Clear selected comment feedback when clicking outside its card and image marker.
+- src/lib/commentStatus.ts (7 lines) - Deleted takes precedence when a comment was resolved before it was deleted.
 - src/lib/complianceFinding.ts (31 lines) - Unavailable and rule-based checks have no model confidence estimate.
 - src/lib/complianceSources.ts (15 lines) - Compare inputs, including checks saved before explicit source snapshots existed.
 - src/lib/compressUploadImage.ts (48 lines) - Reduce large image uploads before they leave the browser.

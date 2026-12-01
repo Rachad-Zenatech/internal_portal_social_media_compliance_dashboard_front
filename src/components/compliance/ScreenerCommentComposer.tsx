@@ -110,7 +110,7 @@ function RangeFields({ range, now, onRange }: { range: Range; now: number; onRan
 }
 
 /** Write a reviewer comment, pinned to a moment, a range of the video, or no time. */
-export default function CommentComposer({ s, now, hasVideo }: { s: ReviewQueueItem; now: number; hasVideo: boolean }) {
+export default function CommentComposer({ s, now, hasVideo, onPosted }: { s: ReviewQueueItem; now: number; hasVideo: boolean; onPosted?: () => void }) {
   const { add } = useReviewComments(s.id);
   // Set by Reply under a comment in the list below; the reply quotes that comment.
   const { replyTo, setReplyTo } = useCommentReply(s.id);
@@ -134,6 +134,7 @@ export default function CommentComposer({ s, now, hasVideo }: { s: ReviewQueueIt
         onSuccess: () => {
           setBody("");
           setReplyTo(null);
+          onPosted?.();
         },
       }
     );

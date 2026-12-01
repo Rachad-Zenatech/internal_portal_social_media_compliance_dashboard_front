@@ -1,6 +1,6 @@
 import { clearSuggestionFocus } from "@/hooks/useSuggestionNavigation";
 import SuggestionComments from "./SuggestionComments";
-import { useTextSuggestions } from "@/hooks/useTextSuggestions";
+import { commentStatus } from "@/lib/commentStatus";
 import { type ComponentProps, useEffect, useMemo, useRef, useState } from "react";
 import { Loader2, MessageSquare } from "lucide-react";
 
@@ -49,8 +49,10 @@ function RegularReviewCommentsPanel({
   emptyText = "No comments yet.",
   showHeader = true,
   showComposer = true,
+  statusFilter,
 }: {
   submissionId: string;
+  statusFilter?: "open" | "closed";
   /** Hide the box for writing a comment, when the page has its own (the Content screener's, under the video). */
   showComposer?: boolean;
   /** Hide the "Review comments" heading when the page already titles the section. */
@@ -67,11 +69,12 @@ function RegularReviewCommentsPanel({
   placeholder?: string;
   emptyText?: string;
 }) {
-  const { comments, isLoading, resolve, remove } = useReviewComments(submissionId);
+  const { comments: activeComments, allComments, isLoading, resolve, remove } = useReviewComments(submissionId);
+  const comments = (allComments ?? activeComments).filter(c => !statusFilter || Boolean(commentStatus(c)) === (statusFilter === "closed"));
   const { user: viewer } = useAuth();
   const { setReplyTo } = useCommentReply(submissionId);
   const open = useMemo(() => comments.filter((c) => !c.resolved_at).length, [comments]);
-  const numbers = useMemo(() => regionNumbers(comments), [comments]);
+  const numbers = useMemo(() => regionNumbers(activeComments), [activeComments]);
   const threads = useMemo(() => groupThreads(comments), [comments]);
   const [flashId, setFlashId] = useState<string | null>(null);
   const flashTimer = useRef<number | undefined>(undefined);
@@ -132,13 +135,14 @@ function RegularReviewCommentsPanel({
     />
   );
 
+  if (!isLoading && !comments.length && !showComposer) return null;
   return (
     <div className="space-y-3">
       <div className={showHeader ? "flex items-center justify-between" : "hidden"}>
         <p className="flex items-center gap-1.5 text-xs font-semibold text-foreground">
           <MessageSquare className="w-3.5 h-3.5" /> Review comments
         </p>
-        <span className="text-[11px] text-muted-foreground">{comments.length ? `${open} open · ${comments.length - open} resolved` : ""}</span>
+        <span className="text-[11px] text-muted-foreground">{comments.length ? statusFilter === "closed" ? `${comments.length} closed` : `${open} open` : ""}</span>
       </div>
 
       {isLoading ? (
@@ -169,11 +173,17 @@ function RegularReviewCommentsPanel({
 }
 
 
-export default function ReviewCommentsPanel(props: ComponentProps<typeof RegularReviewCommentsPanel>) {
-  const { query } = useTextSuggestions(props.submissionId);
-  const hasSuggestions = !!query.data?.suggestions.length;
+export default function ReviewCommentsPanel({ creator = true, ...props }: ComponentProps<typeof RegularReviewCommentsPanel> & { creator?: boolean }) {
+  const { comments, allComments } = useReviewComments(props.submissionId);
+  const saved = allComments ?? comments;
+  const closedCount = saved.filter(c => commentStatus(c)).length;
+  const panels = {
+    openCount: saved.length - closedCount, closedCount,
+    open: <RegularReviewCommentsPanel {...props} statusFilter="open" showComposer={false} />,
+    closed: <RegularReviewCommentsPanel {...props} statusFilter="closed" showComposer={false} />,
+  };
   return <div className="space-y-4">
-    <SuggestionComments submissionId={props.submissionId} />
-    <RegularReviewCommentsPanel {...props} emptyText={hasSuggestions ? "" : props.emptyText} />
+    <SuggestionComments submissionId={props.submissionId} creator={creator} commentPanels={panels} />
+    {props.canComment && props.showComposer !== false && <PanelComposer submissionId={props.submissionId} currentTime={props.currentTime} placeholder={props.placeholder ?? "Add a comment..."} />}
   </div>;
 }

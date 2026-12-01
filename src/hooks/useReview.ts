@@ -1,4 +1,4 @@
-import { useSyncExternalStore } from "react";
+import { useMemo, useSyncExternalStore } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 
@@ -40,7 +40,7 @@ export function useReviewComments(submissionId?: string | null) {
   const key = ["review-comments", submissionId];
   const query = useQuery({
     queryKey: key,
-    queryFn: () => submissionService.comments(submissionId!),
+    queryFn: () => submissionService.comments(submissionId!, true),
     enabled: Boolean(submissionId),
     staleTime: 0,
     // Reviewer and creator may be looking at the same item; keep comments reasonably fresh.
@@ -64,7 +64,8 @@ export function useReviewComments(submissionId?: string | null) {
     onError: (err) => toast.error(`Couldn't delete the comment: ${(err as Error).message}`),
   });
 
-  return { comments: query.data ?? [], isLoading: query.isLoading, add, resolve, remove };
+  const comments = useMemo(() => (query.data ?? []).filter(comment => !comment.deleted_at), [query.data]);
+  return { comments, allComments: query.data ?? [], isLoading: query.isLoading, add, resolve, remove };
 }
 
 /** A reviewer's decision: approve (schedule or publish now) or request changes. */

@@ -112,9 +112,10 @@ export default function ImageAnnotator({
         region_h: Math.min(pending.h, 1 - pending.y),
       },
       {
-        onSuccess: (saved) => {
+        onSuccess: () => {
           cancel();
-          onActive?.(saved.id);
+          onActive?.(null);
+          onPlainClick?.();
         },
       }
     );

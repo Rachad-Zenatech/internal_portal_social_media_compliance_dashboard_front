@@ -363,6 +363,7 @@ export interface ReviewComment {
   author_name?: string | null;
   /** Written by a reviewer rather than the creator. */
   from_reviewer: boolean;
+  deleted_at?: string | null;
   resolved_at?: string | null;
   resolved_by_name?: string | null;
   created_at: string;
@@ -372,7 +373,6 @@ export interface ReviewComment {
   reply_to_author?: string | null;
   reply_to_body?: string | null;
 }
-
 export interface ReviewCommentCreate {
   body: string;
   category?: ReviewCommentCategory;

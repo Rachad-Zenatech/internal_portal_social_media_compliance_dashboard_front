@@ -166,6 +166,7 @@ to find the right file.
 | .agents/code-map/src__lib__captionPreviewHtml.md | 1 | 1 KB |
 | .agents/code-map/src__lib__chunkRecovery.md | 1 | 1 KB |
 | .agents/code-map/src__lib__commentSelection.md | 1 | 1 KB |
+| .agents/code-map/src__lib__commentStatus.md | 1 | 1 KB |
 | .agents/code-map/src__lib__complianceFinding.md | 1 | 1 KB |
 | .agents/code-map/src__lib__complianceSources.md | 1 | 1 KB |
 | .agents/code-map/src__lib__compressUploadImage.md | 1 | 1 KB |

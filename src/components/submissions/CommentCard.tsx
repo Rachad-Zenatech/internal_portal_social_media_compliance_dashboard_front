@@ -107,6 +107,7 @@ function CommentFooter({
   onDelete: () => void;
 }) {
   const resolved = Boolean(c.resolved_at);
+  if (c.deleted_at) return <p className="pt-1 text-xs text-muted-foreground">Deleted</p>;
   return (
     <div className="flex flex-wrap items-center gap-2 pt-1 text-xs">
       {resolved && (
@@ -173,7 +174,7 @@ export function CommentItem({
 }) {
   const resolved = Boolean(c.resolved_at);
   // Clicking the card picks it (and shows its area on the image); its own buttons keep their jobs.
-  const pick = onShowRegion
+  const pick = !c.deleted_at && onShowRegion
     ? (e: React.MouseEvent | React.KeyboardEvent) => {
         if ((e.target as HTMLElement).closest("button, a, input, textarea")) return;
         onShowRegion(c);
@@ -192,7 +193,7 @@ export function CommentItem({
         active ? "border-blue-500 ring-2 ring-blue-100" : resolved ? "border-transparent opacity-75" : "border-transparent"
       }`}
     >
-      <CommentHeader c={c} number={number} onSeek={onSeek} onShowRegion={onShowRegion} />
+      <CommentHeader c={c} number={number} onSeek={onSeek} onShowRegion={c.deleted_at ? undefined : onShowRegion} />
       {c.reply_to_id && !hideQuote && <ReplyQuote c={c} mineParent={mineParent} parentNumber={parentNumber} onJump={onJump} />}
       <p className="whitespace-pre-wrap break-words text-sm leading-relaxed text-foreground">{c.body}</p>
       <CommentFooter c={c} canResolve={canResolve} onReply={onReply} onResolve={onResolve} onDelete={onDelete} />
