@@ -5,6 +5,7 @@
 Scan this index first to locate the right file and description without loading symbol trees or line numbers.
 For function and route definitions with their line numbers, grep `.agents/code-map/` (listed in `.agents/code-map.md`).
 
+- scripts/verify_brand_review_routing.py (81 lines) - verify brand review routing
 - scripts/verify_caption_comment_highlight.py (105 lines) - verify caption comment highlight
 - scripts/verify_caption_substring_selection.py (80 lines) - verify caption substring selection
 - scripts/verify_caption_text_selection.py (79 lines) - verify caption text selection
@@ -165,6 +166,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/components/submissions/ImageProvenanceField.tsx (35 lines) - image provenance field (components submissions)
 - src/components/submissions/IncomingTextComparison.tsx (25 lines) - incoming text comparison (components submissions)
 - src/components/submissions/LegacyApprovedSuggestions.tsx (16 lines) - legacy approved suggestions (components submissions)
+- src/components/submissions/ManagerReviewSection.tsx (31 lines) - manager review section (components submissions)
 - src/components/submissions/ManuallyCheckedClaims.tsx (39 lines) - manually checked claims (components submissions)
 - src/components/submissions/MarkedUpImageSlideshow.tsx (89 lines) - marked up image slideshow (components submissions)
 - src/components/submissions/MediaDeclarationFields.tsx (115 lines) - Image/person and mixed-video declarations share the media details area.
@@ -198,7 +200,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/components/submissions/ReviewGlance.tsx (58 lines) - The one thing to know at a glance: a score, a verdict, a count.
 - src/components/submissions/ReviewerFindingDetails.tsx (36 lines) - Reviewers and creators read the same saved evidence and explanation.
 - src/components/submissions/ReviewerImageViewer.tsx (55 lines) - Reviewer image with comment annotations and an unobstructed full-size view.
-- src/components/submissions/ReviewerPicker.tsx (58 lines) - Already on the post, and staying on it.
+- src/components/submissions/ReviewerPicker.tsx (27 lines) - reviewer picker (components submissions)
 - src/components/submissions/ReviewerSentimentConcerns.tsx (71 lines) - reviewer sentiment concerns (components submissions)
 - src/components/submissions/ReviewerSentimentOverview.tsx (52 lines) - reviewer sentiment overview (components submissions)
 - src/components/submissions/ReviewerSentimentPanel.tsx (58 lines) - A short reviewer overview of the same saved sentiment analysis the creator sees.
@@ -279,6 +281,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/hooks/useApprovedPublishing.ts (40 lines) - Confirm timing and add approved content to the existing simulated calendar.
 - src/hooks/useBackgroundSourceChecks.ts (41 lines) - Polls active background image-source scan jobs while viewing the compliance step, merged with any local check activity.
 - src/hooks/useBrandManualSections.ts (13 lines) - Read the selected brand's full manual independently of AI extraction status.
+- src/hooks/useBrandReviewRouting.ts (18 lines) - use brand review routing (hooks)
 - src/hooks/useBulkScriptDetails.ts (53 lines) - Prepare all post details before starting any of the batch's compliance checks.
 - src/hooks/useCalendarSelection.ts (22 lines) - Open a calendar link on the selected post's week.
 - src/hooks/useCalendarSend.ts (16 lines) - Keep it open, so the panel shows it as scheduled rather than jumping to the next one.
@@ -336,6 +339,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/hooks/useVideoFootageDeclaration.ts (14 lines) - Keep an unsaved answer while polling, and send an explicit false as well as true.
 - src/lib/AuthContext.tsx (357 lines) - Set when the session ends mid-use: why, and the page to return to after signing in again (read by Login).
 - src/lib/GlobalProgressContext.tsx (178 lines) - When it started, for "running for 0:42".
+- src/lib/brandReviewRouting.ts (10 lines) - Brand managers are mandatory; manually picked reviewers must belong to one of their teams.
 - src/lib/captionChanges.ts (65 lines) - Preserve the exact text and highlight the changed span between shared word boundaries.
 - src/lib/captionNote.ts (57 lines) - Only accept a selection wholly inside the caption, including selections across flagged spans.
 - src/lib/captionPreviewHtml.ts (68 lines) - Render rich captions using HTML whitespace rules; only add highlights to safe text nodes.
@@ -466,7 +470,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/pages/Scripts/ScriptReviewPage.tsx (26 lines) - script review page (pages  scripts)
 - src/pages/Scripts/ScriptReviewScriptPage.tsx (55 lines) - script review script page (pages  scripts)
 - src/pages/SocialMedia/SocialMediaPage.tsx (832 lines) - social media page (pages  social media)
-- src/pages/Submissions/NewSubmissionPage.tsx (2304 lines) - new submission page (pages  submissions)
+- src/pages/Submissions/NewSubmissionPage.tsx (2290 lines) - new submission page (pages  submissions)
 - src/pages/Submissions/PostRedirect.tsx (16 lines) - post redirect (pages  submissions)
 - src/pages/Submissions/ScriptChangesPage.tsx (557 lines) - script changes page (pages  submissions)
 - src/pages/Submissions/SubmissionsLayout.tsx (11 lines) - One content area: the portal and the new-submission form.
@@ -492,7 +496,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/services/scriptBatchService.ts (41 lines) - Scripts uploaded together, reviewed together (see the backend's script_batch_service).
 - src/services/scriptDocService.ts (60 lines) - Scripts written from a template and reviewed live by several reviewers (see the backend's script_doc_service).
 - src/services/scriptService.ts (65 lines) - The script stage of video posts (see the backend's script_review_service).
-- src/services/submissionService.ts (391 lines) - submission service (services)
+- src/services/submissionService.ts (398 lines) - submission service (services)
 - src/services/textSuggestionService.ts (17 lines) - text suggestion service (services)
 - src/types/aiOverview.ts (152 lines) - ai overview (types)
 - src/types/approvalPath.ts (31 lines) - Who gives final approval for which content.
@@ -513,6 +517,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/types/postTextReview.ts (28 lines) - post text review (types)
 - src/types/publicMood.ts (202 lines) - Public mood: how people online currently feel about the topics a post touches (social listening).
 - src/types/reviewQueue.ts (61 lines) - Video posts with a script stage: where the script is (to link to it).
+- src/types/reviewRouting.ts (11 lines) - review routing (types)
 - src/types/reviewScore.ts (6 lines) - Effective score after dismissed flags, and the minimum required for approval.
 - src/types/script.ts (152 lines) - Where a video post's script is: not sent yet, with a reviewer, back with the reviewer's edits, sent back with a
 - src/types/scriptBatch.ts (98 lines) - Several scripts uploaded in one document, reviewed together; each approved one becomes a post (see the backend's script_batch_service).

@@ -4,6 +4,8 @@
 
 Each symbol shows its start line (`L<n>`); read from there to the next symbol's line, not the whole file.
 
+## scripts/verify_brand_review_routing.py (81 lines) - verify brand review routing
+
 ## scripts/verify_caption_comment_highlight.py (105 lines) - verify caption comment highlight
 
 ## scripts/verify_caption_substring_selection.py (80 lines) - verify caption substring selection

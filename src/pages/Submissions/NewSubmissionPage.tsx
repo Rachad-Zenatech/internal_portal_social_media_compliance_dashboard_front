@@ -65,6 +65,7 @@ import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Field, MultiSelect } from "@/components/submissions/FormFields";
 import ReviewerPicker from "@/components/submissions/ReviewerPicker";
+import { useBrandReviewRouting } from "@/hooks/useBrandReviewRouting";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import PlatformIcon, { PLATFORM_LABELS, type SocialPlatform } from "@/components/video/PlatformIcon";
 import {
@@ -313,21 +314,9 @@ export default function NewSubmissionPage() {
 
   const accounts = useMemo(() => options?.accounts ?? [], [options]);
 
-  const reviewersQuery = useQuery({
-    queryKey: ["submission-reviewers", [...brands].sort()],
-    queryFn: () => submissionService.reviewers(brands),
-    staleTime: 60_000,
-  });
-  const reviewerOptions = useMemo(() => reviewersQuery.data ?? [], [reviewersQuery.data]);
-  // Picks who review none of the post's brands (they changed) are dropped, once those brands' reviewers are known.
-  const pickedReviewers = reviewersQuery.data
-    ? reviewerIds.filter((id) => lockedReviewerIds.includes(id) || reviewerOptions.some((r) => r.id === id))
-    : reviewerIds;
-  // Approvers and suggesting reviewers are picked in two boxes; both end up in the one list sent to the server.
-  const approverOptions = useMemo(() => reviewerOptions.filter((r) => r.kind !== "SUGGESTER"), [reviewerOptions]);
-  const suggesterOptions = useMemo(() => reviewerOptions.filter((r) => r.kind === "SUGGESTER"), [reviewerOptions]);
-  const pickedApprovers = pickedReviewers.filter((id) => approverOptions.some((r) => r.id === id));
-  const pickedSuggesters = pickedReviewers.filter((id) => suggesterOptions.some((r) => r.id === id));
+  const { query: reviewersQuery, groups: reviewGroups, pickedReviewers } = useBrandReviewRouting(
+    brands, reviewerIds, lockedReviewerIds, status === "CHANGES_REQUESTED",
+  );
   const selectedAccounts = useMemo(
     () => accountIds.map((id) => accounts.find((a) => a.id === id)).filter((a): a is AccountOption => Boolean(a)),
     [accounts, accountIds]
@@ -2056,15 +2045,12 @@ export default function NewSubmissionPage() {
                 <div id="step-send" className={`scroll-mt-4 rounded-xl border border-border/80 bg-muted/20 p-3.5 space-y-3 ${toolView("send") && !readOnly ? "" : "hidden"}`}>
                   {!publishAfterChanges && (
                     <ReviewerPicker
-                      approvers={approverOptions}
-                      suggesters={suggesterOptions}
+                      groups={reviewGroups}
+                      selected={pickedReviewers}
                       locked={lockedReviewerIds}
-                      pickedApprovers={pickedApprovers}
-                      pickedSuggesters={pickedSuggesters}
                       onChange={(ids) => { setReviewerIds(ids); markEdited(); }}
                       status={reviewersQuery}
                       brandCount={brands.length}
-                      invalid={isMissing("reviewer_ids")}
                       error={errorFor("reviewer_ids", "Pick at least one reviewer")}
                     />
                   )}

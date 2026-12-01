@@ -10,7 +10,7 @@ to find the right file.
 | Folder map | Files | Size |
 | --- | --- | --- |
 | .agents/code-map/_root.md | 1 | 1 KB |
-| .agents/code-map/scripts.md | 4 | 1 KB |
+| .agents/code-map/scripts.md | 5 | 1 KB |
 | .agents/code-map/src.md | 2 | 1 KB |
 | .agents/code-map/src__components__AppShell.md | 14 | 4 KB |
 | .agents/code-map/src__components__common.md | 5 | 1 KB |
@@ -65,6 +65,7 @@ to find the right file.
 | .agents/code-map/src__components__submissions__ImageProvenanceField.md | 1 | 1 KB |
 | .agents/code-map/src__components__submissions__IncomingTextComparison.md | 1 | 1 KB |
 | .agents/code-map/src__components__submissions__LegacyApprovedSuggestions.md | 1 | 1 KB |
+| .agents/code-map/src__components__submissions__ManagerReviewSection.md | 1 | 1 KB |
 | .agents/code-map/src__components__submissions__ManuallyCheckedClaims.md | 1 | 1 KB |
 | .agents/code-map/src__components__submissions__MarkedUpImageSlideshow.md | 1 | 1 KB |
 | .agents/code-map/src__components__submissions__MediaDeclarationFields.md | 1 | 1 KB |
@@ -149,9 +150,10 @@ to find the right file.
 | .agents/code-map/src__components__ui.md | 24 | 6 KB |
 | .agents/code-map/src__components__video.md | 4 | 2 KB |
 | .agents/code-map/src__context.md | 1 | 2 KB |
-| .agents/code-map/src__hooks.md | 59 | 17 KB |
+| .agents/code-map/src__hooks.md | 60 | 17 KB |
 | .agents/code-map/src__lib__AuthContext.md | 1 | 1 KB |
 | .agents/code-map/src__lib__GlobalProgressContext.md | 1 | 1 KB |
+| .agents/code-map/src__lib__brandReviewRouting.md | 1 | 1 KB |
 | .agents/code-map/src__lib__captionChanges.md | 1 | 1 KB |
 | .agents/code-map/src__lib__captionNote.md | 1 | 1 KB |
 | .agents/code-map/src__lib__captionPreviewHtml.md | 1 | 1 KB |
@@ -242,4 +244,4 @@ to find the right file.
 | .agents/code-map/src__pages__SocialMedia.md | 1 | 1 KB |
 | .agents/code-map/src__pages__Submissions.md | 5 | 7 KB |
 | .agents/code-map/src__services.md | 23 | 8 KB |
-| .agents/code-map/src__types.md | 36 | 18 KB |
+| .agents/code-map/src__types.md | 37 | 18 KB |
