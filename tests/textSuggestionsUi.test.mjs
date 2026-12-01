@@ -24,7 +24,9 @@ import TextSuggestions from '../../src/components/submissions/TextSuggestions';
 const client=new QueryClient({defaultOptions:{queries:{retry:false},mutations:{retry:false}}});
 const original='<p>Old <strong><a href="https://example.com/report">report</a></strong> is ready.</p><p>Next paragraph.</p>';
 let data={text:'Old report is ready.\n\nNext paragraph.',html:original,revision:'initial',platform:null,platforms:['FACEBOOK'],can_suggest:true,can_resolve:false,pending_count:0,suggestions:[]};
-let saves=0,decisions=0;
+let saves=0,decisions=0; let undo=[],redo=[];
+const remember=()=>structuredClone(data);
+const historyFlags=()=>{data={...data,can_undo:undo.length>0,can_redo:redo.length>0,history_revision:"history-"+decisions+"-"+undo.length+"-"+redo.length}};
 const check=(condition,message)=>{if(!condition)throw Error(message)};
 const until=async(predicate)=>{for(let i=0;i<250;i++){if(predicate())return;await new Promise(r=>setTimeout(r,20))}throw Error('Timed out: '+predicate)};
 const buttons=(label)=>[...document.querySelectorAll('button')].filter(b=>b.textContent.trim()===label);
@@ -35,6 +37,12 @@ window.fetch=async(input,init={})=>{
     return new Response(JSON.stringify(data),{status:200,headers:{'content-type':'application/json'}});
   }
 
+  if(String(input).includes('/text-suggestion-history')) {
+    const body=JSON.parse(init.body);check(body.revision===data.history_revision,'History revision missing');
+    const from=body.action==='UNDO'?undo:redo,to=body.action==='UNDO'?redo:undo;
+    to.push(remember());data=from.pop();historyFlags();
+    return new Response(JSON.stringify(data),{status:200,headers:{'content-type':'application/json'}});
+  }
   check(String(input).includes('/text-suggestions'),'Unexpected request');
   if(init.method==='POST') {
     const body=JSON.parse(init.body);
@@ -56,9 +64,10 @@ window.fetch=async(input,init={})=>{
     const id=String(input).split('/').pop();
     const item=data.suggestions.find(item=>item.id===id);
     check(item.status==='PENDING','Already decided suggestion');
+    undo.push(remember());redo=[];
     item.status=body.decision;
     if(body.decision==='ACCEPTED') data={...data,html:data.html.replace(item.before_html,item.after_html),text:data.text.replace(item.before_text,item.after_text)};
-    data={...data,pending_count:data.pending_count-1,revision:'decision-'+(++decisions)};
+    data={...data,pending_count:data.pending_count-1,revision:'decision-'+(++decisions)};historyFlags();
   }
   return new Response(JSON.stringify(data),{status:200,headers:{'content-type':'application/json'}});
 };
@@ -72,6 +81,7 @@ createRoot(document.getElementById('root')).render(<App/>);
 (async()=>{try{
  await until(()=>buttons('Edit text').length);
  check(!document.querySelector('[contenteditable=true]'),'Editor opened without Edit text');
+ check(!buttons('Undo').length&&!buttons('Redo').length,'Reviewer saw creator history controls');
  buttons('Edit text')[0].click();await until(()=>document.querySelector('.tiptap'));
  const editor=document.querySelector('.tiptap');
  check(editor.querySelector('strong a'),'Opening Edit text lost the bold link');
@@ -99,7 +109,13 @@ createRoot(document.getElementById('root')).render(<App/>);
  document.querySelector('[data-suggestion-id="second"]').click();
  await until(()=>document.querySelector('[data-suggestion-card="second"]').className.includes('ring-2'));
  buttons('Return to creator')[0].click();await until(()=>buttons('Accept').length===2);
+ await until(()=>buttons('Undo').length===1);check(buttons('Undo')[0].disabled,'Undo enabled before a decision');
  buttons('Accept')[0].click();await until(()=>decisions===1&&buttons('Reject').length===1);
+ await until(()=>!buttons('Undo')[0].disabled);buttons('Undo')[0].click();
+ await until(()=>buttons('Accept').length===2&&!buttons('Redo')[0].disabled);
+ check(data.html===original,'Undo did not restore original rich text');
+ buttons('Redo')[0].click();await until(()=>buttons('Accept').length===1&&!buttons('Undo')[0].disabled);
+ check(buttons('Redo')[0].disabled,'Redo remained enabled after replay');
  check(data.html.includes('New')&&data.html.includes('Next'),'Accepting one change also accepted another');
  check(data.html.includes('<strong><a href="https://example.com/report">report</a></strong>'),'Acceptance lost original formatting');
  buttons('Reject')[0].click();await until(()=>decisions===2&&data.pending_count===0);

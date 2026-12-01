@@ -152,6 +152,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/components/submissions/CreatorFlagOutcomes.tsx (50 lines) - creator flag outcomes (components submissions)
 - src/components/submissions/CreatorLiveReview.tsx (25 lines) - Compose existing collaboration tools without opening media or submission settings for editing.
 - src/components/submissions/CreatorReviewText.tsx (44 lines) - creator review text (components submissions)
+- src/components/submissions/CreatorSuggestionHistory.tsx (15 lines) - creator suggestion history (components submissions)
 - src/components/submissions/DelegateReview.tsx (157 lines) - delegate review (components submissions)
 - src/components/submissions/DeleteDraftDialog.tsx (96 lines) - delete draft dialog (components submissions)
 - src/components/submissions/DraftTextSuggestions.tsx (14 lines) - draft text suggestions (components submissions)
@@ -344,6 +345,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/hooks/useSourceDocumentStatus.ts (38 lines) - use source document status (hooks)
 - src/hooks/useSubmissionReviewState.ts (19 lines) - Refresh review permissions without replacing the creator's unsaved form fields.
 - src/hooks/useSubmitForReview.ts (53 lines) - Videos show up in the Content Screener queue; other content goes to review only.
+- src/hooks/useSuggestionHistory.ts (21 lines) - Restore a saved creator decision; the server rejects stale or conflicting history.
 - src/hooks/useSuggestionNavigation.ts (57 lines) - use suggestion navigation (hooks)
 - src/hooks/useTextEditSession.ts (47 lines) - A tab owns its lease.
 - src/hooks/useTextSuggestions.ts (50 lines) - use text suggestions (hooks)

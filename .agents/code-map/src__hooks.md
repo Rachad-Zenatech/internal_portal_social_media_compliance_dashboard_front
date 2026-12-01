@@ -219,6 +219,9 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 - `SubmitTarget` (interface) L10
 - `useSubmitForReview` (export function) L18 - Quick "send for review" for a draft (or resubmit after changes), outside the New Submission form.
 
+## src/hooks/useSuggestionHistory.ts (21 lines) - Restore a saved creator decision; the server rejects stale or conflicting history.
+- `useSuggestionHistory` (export function) L6 - Restore a saved creator decision; the server rejects stale or conflicting history.
+
 ## src/hooks/useSuggestionNavigation.ts (57 lines) - use suggestion navigation (hooks)
 - `SuggestionFocus` (export interface) L3
 - `SuggestionDraft` (export interface) L4
