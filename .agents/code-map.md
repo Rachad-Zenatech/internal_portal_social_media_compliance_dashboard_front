@@ -220,6 +220,7 @@ to find the right file.
 | .agents/code-map/src__lib__submissionSchedule.md | 1 | 1 KB |
 | .agents/code-map/src__lib__suggestingDecorations.md | 1 | 1 KB |
 | .agents/code-map/src__lib__suggestionAlternatives.md | 1 | 1 KB |
+| .agents/code-map/src__lib__suggestionAnchors.md | 1 | 1 KB |
 | .agents/code-map/src__lib__suggestionDocumentStyles.md | 1 | 1 KB |
 | .agents/code-map/src__lib__suggestionOperations.md | 1 | 1 KB |
 | .agents/code-map/src__lib__textFragment.md | 1 | 1 KB |

@@ -29,7 +29,7 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
     - `handleSubmitForm` (fn) L460
     - `handleRunScanner` (fn) L532
 
-## src/pages/Compliance/ContentScreenerPage.tsx (1236 lines) - content screener page (pages  compliance)
+## src/pages/Compliance/ContentScreenerPage.tsx (1234 lines) - content screener page (pages  compliance)
 - `scoreOf` (const) L103
 - `isFailing` (const) L104
 - `hasCritical` (const) L108
@@ -51,28 +51,28 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 - `ReviewPanel` (function) L424
     - `suggestedEdits` (fn) L462
     - `suggestions` (fn) L466
-- `useFlags` (function) L822 - Flags, with this version's dismissals, for one post.
-    - `flags` (fn) L823
-    - `dismissed` (fn) L825
-- `Workspace` (function) L830 - The selected post: media in the middle, the review panel on the right.
-    - `suggestions` (fn) L845
-    - `seek` (fn) L858
-- `QueueStrip` (function) L933 - The queue collapsed to a slim strip of thumbnails, each with a dot for how its check went.
-- `ContentScreenerPage` (export function) L985
-    - `navigate` (fn) L993
-    - `options` (fn) L1010
-    - `labels` (fn) L1011
-    - `items` (fn) L1020
-    - `visible` (fn) L1022
-    - `rows` (fn) L1023
-    - `paged` (fn) L1025 - 20 to a page; a new tab, search, filter or order starts from the first page.
-    - `shownLinked` (fn) L1027 - A post opened from a link (?id=...) shows on its page once the queue has loaded.
-    - `renderPostRow` (fn) L1040
-    - `brands` (fn) L1076
-    - `platforms` (fn) L1077
-    - `brandLabel` (fn) L1078
-    - `setCollapsed` (fn) L1082
-    - `pick` (fn) L1091
+- `useFlags` (function) L820 - Flags, with this version's dismissals, for one post.
+    - `flags` (fn) L821
+    - `dismissed` (fn) L823
+- `Workspace` (function) L828 - The selected post: media in the middle, the review panel on the right.
+    - `suggestions` (fn) L843
+    - `seek` (fn) L856
+- `QueueStrip` (function) L931 - The queue collapsed to a slim strip of thumbnails, each with a dot for how its check went.
+- `ContentScreenerPage` (export function) L983
+    - `navigate` (fn) L991
+    - `options` (fn) L1008
+    - `labels` (fn) L1009
+    - `items` (fn) L1018
+    - `visible` (fn) L1020
+    - `rows` (fn) L1021
+    - `paged` (fn) L1023 - 20 to a page; a new tab, search, filter or order starts from the first page.
+    - `shownLinked` (fn) L1025 - A post opened from a link (?id=...) shows on its page once the queue has loaded.
+    - `renderPostRow` (fn) L1038
+    - `brands` (fn) L1074
+    - `platforms` (fn) L1075
+    - `brandLabel` (fn) L1076
+    - `setCollapsed` (fn) L1080
+    - `pick` (fn) L1089
 
 ## src/pages/Compliance/MessagingContextPage.tsx (87 lines) - messaging context page (pages  compliance)
 - `MessagingContextPage` (export function) L22 - Messaging Context: the background the content analysis is given, so it judges tone against the brand's voice,  the platform and the audie...

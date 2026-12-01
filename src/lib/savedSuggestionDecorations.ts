@@ -1,3 +1,4 @@
+import { suggestionAnchors } from "./suggestionAnchors";
 import { Extension } from "@tiptap/core";
 import { Plugin, PluginKey, type EditorState } from "@tiptap/pm/state";
 import { Decoration, DecorationSet } from "@tiptap/pm/view";
@@ -10,24 +11,6 @@ import { sanitizeCaptionHtml } from "./sanitizeHtml";
 interface Saved { html: string; items: TextSuggestion[]; selected: string | null; shown: string | null; onSelect: (id: string) => void; }
 const empty: Saved = { html: "", items: [], selected: null, shown: null, onSelect: () => undefined };
 export const savedSuggestionKey = new PluginKey<Saved>("saved-review-suggestions");
-function textOffset(html: string, offset: number) {
-  const prefix = Array.from(html).slice(0, offset).join("");
-  const container = document.createElement("div");
-  container.innerHTML = sanitizeCaptionHtml(prefix);
-  return (container.textContent ?? "").length;
-}
-function documentPosition(doc: ProseMirrorNode, offset: number, end: boolean) {
-  let count = 0, found: number | null = null;
-  doc.descendants((node, pos) => {
-    if (found !== null) return false;
-    if (!node.isText) return true;
-    const length = node.text?.length ?? 0;
-    if (offset < count + length || (end && offset === count + length)) found = pos + offset - count;
-    count += length;
-    return false;
-  });
-  return found ?? Math.max(1, doc.content.size - 1);
-}
 function blockFragment(html: string) {
   const container = document.createElement("div");
   container.innerHTML = sanitizeCaptionHtml(html);
@@ -45,9 +28,11 @@ function decorations(state: EditorState) {
   const operations = operationKey.getState(state);
   if (!operations) return DecorationSet.empty;
   const marks: Decoration[] = [];
-  for (const item of visibleSuggestions(saved.items, saved.shown ?? saved.selected)) {
-    const originalFrom = documentPosition(operations.base, textOffset(saved.html, item.start), false);
-    const originalTo = documentPosition(operations.base, textOffset(saved.html, item.end), true);
+  const items = visibleSuggestions(saved.items, saved.shown ?? saved.selected);
+  const anchors = suggestionAnchors(saved.html, items, operations.base);
+  for (const item of items) {
+    const originalFrom = anchors.get(item.start), originalTo = anchors.get(item.end);
+    if (originalFrom === undefined || originalTo === undefined) continue;
     // A new edit on this passage shows its live redline instead of stacking alternatives.
     if (operations.edits.some(edit => edit.originalFrom <= originalTo && edit.originalTo >= originalFrom)) continue;
     const from = operations.mapping.map(originalFrom, 1), to = operations.mapping.map(originalTo, -1);

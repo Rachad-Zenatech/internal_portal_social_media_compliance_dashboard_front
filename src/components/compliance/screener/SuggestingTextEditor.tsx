@@ -18,7 +18,7 @@ const Link = Mark.create({
 });
 const Underline = Mark.create({ name: "suggestionUnderline", parseHTML: () => [{ tag: "u" }], renderHTML: () => ["u", 0] });
 
-export default function SuggestingTextEditor({ value, onChange, disabled, saved = [], baseHtml = "", selected = null, shown = null, onSelect = () => undefined }: { saved?: TextSuggestion[]; baseHtml?: string; selected?: string | null; shown?: string | null; onSelect?: (id: string) => void; value: ReviewTextValue; onChange: (value: ReviewTextValue & { groups: SuggestionGroup[] }) => void; disabled: boolean }) {
+export default function SuggestingTextEditor({ value, onChange, disabled, onSave, saveDisabled = true, saving = false, saved = [], baseHtml = "", selected = null, shown = null, onSelect = () => undefined }: { onSave?: () => void; saveDisabled?: boolean; saving?: boolean; saved?: TextSuggestion[]; baseHtml?: string; selected?: string | null; shown?: string | null; onSelect?: (id: string) => void; value: ReviewTextValue; onChange: (value: ReviewTextValue & { groups: SuggestionGroup[] }) => void; disabled: boolean }) {
   const editor = useEditor({
     extensions: [StarterKit.configure({ heading: { levels: [2, 3] } }), Link, Underline, SuggestionOperations, SavedSuggestionDecorations],
     content: sanitizeCaptionHtml(value.html ?? plainHtml(value.text)),
@@ -47,7 +47,9 @@ export default function SuggestingTextEditor({ value, onChange, disabled, saved 
       <Button size="sm" variant="ghost" disabled={disabled} onClick={link}>Link</Button>
       <Button size="sm" variant="ghost" disabled={disabled} onClick={() => editor?.chain().focus().toggleBulletList().run()}>Bullets</Button>
       <span className="ml-auto rounded-full bg-emerald-100 px-3 py-1 text-xs font-medium text-emerald-900">Suggesting</span>
+      {onSave && <Button type="button" size="sm" disabled={saveDisabled} onClick={onSave}>{saving ? "Saving..." : "Save suggestion"}</Button>}
     </div>
+    <p className="border-b px-4 py-2 text-xs text-muted-foreground sm:px-5">Save after each completed suggestion to add it to Comments. Then click Edit text to make another.</p>
     <div className={disabled ? "opacity-70" : ""}><EditorContent editor={editor} /></div>
   </div>;
 }

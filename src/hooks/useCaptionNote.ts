@@ -8,20 +8,22 @@ import { captionNoteBody, selectedCaptionText } from "@/lib/captionNote";
 export function useCaptionNote(submissionId: string, canComment: boolean, onSaved: (id: string) => void) {
   const contentRef = useRef<HTMLDivElement>(null);
   const [quote, setQuote] = useState("");
-  const [selectedRange, setSelectedRange] = useState<Range | null>(null);
+  const clearHighlight = useRef<(() => void) | undefined>(undefined);
   const [note, setNote] = useState("");
   const [open, setOpen] = useState(false);
   const { add } = useReviewComments(submissionId);
-  useEffect(() => {
-    if (!open || !canComment || !selectedRange || !contentRef.current) return;
-    return holdDraftTextHighlight(contentRef.current, selectedRange);
-  }, [open, canComment, selectedRange]);
+  useEffect(() => () => {
+    clearHighlight.current?.();
+    clearHighlight.current = undefined;
+  }, [submissionId, canComment]);
   const captureSelection = () => {
     if (!canComment || open) return;
     const selection = window.getSelection();
     const text = selectedCaptionText(contentRef.current, selection);
+    clearHighlight.current?.();
+    clearHighlight.current = text && selection && contentRef.current
+      ? holdDraftTextHighlight(contentRef.current, selection.getRangeAt(0).cloneRange()) : undefined;
     setQuote(text);
-    setSelectedRange(text && selection ? selection.getRangeAt(0).cloneRange() : null);
   };
   const onCaptionClick = (event: { stopPropagation: () => void }) => {
     if (selectedCaptionText(contentRef.current, window.getSelection())) event.stopPropagation();
@@ -33,7 +35,8 @@ export function useCaptionNote(submissionId: string, canComment: boolean, onSave
     if (!next) {
       setNote("");
       setQuote("");
-      setSelectedRange(null);
+      clearHighlight.current?.();
+      clearHighlight.current = undefined;
       window.getSelection()?.removeAllRanges();
     }
   };
@@ -44,7 +47,8 @@ export function useCaptionNote(submissionId: string, canComment: boolean, onSave
       setOpen(false);
       setNote("");
       setQuote("");
-      setSelectedRange(null);
+      clearHighlight.current?.();
+      clearHighlight.current = undefined;
       window.getSelection()?.removeAllRanges();
       onSaved(saved.id);
       toast.success("Text note added.");

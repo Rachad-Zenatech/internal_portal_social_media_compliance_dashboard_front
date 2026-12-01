@@ -761,8 +761,7 @@ function ReviewPanel({
 
       </div>
 
-      <PostApprovalSuggestionNotice access={suggestions} />
-      <div className="shrink-0 border-t border-border/70 bg-card px-4 py-3">
+      {!(s.review_decision_pending || (s.status === "IN_REVIEW" && !canReview && !isSuggester)) && <div className="shrink-0 border-t border-border/70 bg-card px-4 py-3">
         {s.status === "IN_REVIEW" && canReview && !s.review_decision_pending && (
           <p className="mb-3 text-xs text-muted-foreground" aria-live="polite">
             {toLookAt.length ? `Still to review: ${toLookAt.join(", ")}` : "All sections opened. Ready for your decision."}
@@ -799,13 +798,11 @@ function ReviewPanel({
                 manual_rules: manual,
               }}
             />
-          ) : (
+          ) : isSuggester ? (
             <p className="text-sm text-muted-foreground">
-              {isSuggester
-                ? "You're a suggesting reviewer: comment on it, and a reviewer decides."
-                : "Waiting for a reviewer's decision."}
+              You're a suggesting reviewer: comment on it, and a reviewer decides.
             </p>
-          )
+          ) : null
         ) : s.status === "APPROVED" && s.can_manage_approval ? (
           <ApprovalActions target={s} isCreator={false} />
         ) : (
@@ -813,7 +810,8 @@ function ReviewPanel({
             {approvedForFinalEdits(s) ? "Approved. The creator can review suggestions and finish the post before publishing." : s.status === "CHANGES_REQUESTED" ? "Sent back to the creator for changes." : s.status === "APPROVED" ? "Approved." : "Decided."}
           </p>
         )}
-      </div>
+      </div>}
+      <PostApprovalSuggestionNotice access={suggestions} />
     </div>
   );
 }

@@ -103,7 +103,13 @@ createRoot(document.getElementById('root')).render(<App/>);
  await until(()=>document.querySelector('[role="alertdialog"]'));
  button(document.querySelector('[role="alertdialog"]'),'Remove suggestion').click();
 
- await until(()=>withdrawals===1&&comments.textContent.includes('Removed by author'));
+ await until(()=>withdrawals===1&&comments.textContent.includes('Closed suggestions (1)'));
+ check(!comments.querySelector('[data-suggestion-card="own"]'),'Closed suggestion remained in Open');
+ button(comments,'Closed suggestions (1)').dispatchEvent(new MouseEvent('mousedown',{bubbles:true,button:0}));
+ await until(()=>comments.textContent.includes('Removed by author'));
+ check(!comments.querySelector('[data-suggestion-card="other"]'),'Open proposal appeared in Closed');
+ button(comments,'Open suggestions (1)').dispatchEvent(new MouseEvent('mousedown',{bubbles:true,button:0}));
+ await until(()=>comments.querySelector('[data-suggestion-card="other"]'));
  check(data.html===original&&data.text.includes('Original passage'),'Withdrawal changed the post');
  check(comments.textContent.includes('Bob Reviewer'),'Withdrawal removed another reviewer proposal');
  const malicious={...first,after_html:'<img src=x onerror="window.unsafe=true"><script>window.unsafe=true</script><a href="javascript:alert(1)">unsafe</a>'};

@@ -74,6 +74,6 @@ Each symbol shows its start line (`L<n>`); read from there to the next symbol's 
 ## src/components/compliance/screener/ScriptReviewNotice.tsx (18 lines) - script review notice (components compliance screener)
 - `ScriptReviewNotice` (export function) L4
 
-## src/components/compliance/screener/SuggestingTextEditor.tsx (58 lines) - suggesting text editor (components compliance screener)
+## src/components/compliance/screener/SuggestingTextEditor.tsx (60 lines) - suggesting text editor (components compliance screener)
 - `SuggestingTextEditor` (export function) L21
-- `plainHtml` (function) L55
+- `plainHtml` (function) L57
