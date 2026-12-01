@@ -6,7 +6,6 @@ const ACCOUNTS = [
   { id: "reviewer", label: "Test reviewer", email: "test.reviewer@example.com" },
   { id: "reviewer2", label: "Test reviewer 2", email: "test.reviewer2@example.com" },
   { id: "reviewer3", label: "Test reviewer 3", email: "test.reviewer3@example.com" },
-  { id: "suggester", label: "Suggesting reviewer", email: "test.suggester@example.com" },
 ] as const;
 
 export type TestAccount = (typeof ACCOUNTS)[number]["id"];
