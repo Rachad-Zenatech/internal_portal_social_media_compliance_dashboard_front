@@ -199,6 +199,7 @@ to find the right file.
 | .agents/code-map/src__lib__reviewOutcome.md | 1 | 1 KB |
 | .agents/code-map/src__lib__reviewSendScore.md | 1 | 1 KB |
 | .agents/code-map/src__lib__reviewText.md | 1 | 1 KB |
+| .agents/code-map/src__lib__reviewerFeedbackQueue.md | 1 | 1 KB |
 | .agents/code-map/src__lib__reviewerFindingSelection.md | 1 | 1 KB |
 | .agents/code-map/src__lib__reviewerSentiment.md | 1 | 1 KB |
 | .agents/code-map/src__lib__revisionSteps.md | 1 | 1 KB |

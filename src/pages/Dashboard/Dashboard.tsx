@@ -27,6 +27,7 @@ import {
 import { audienceCodes, audienceNames, refetchWhileAnalysing } from "@/components/submissions/submissionUi";
 import { useVideoUploadQueue } from "@/context/VideoUploadQueueContext";
 import { useAuth } from "@/lib/AuthContext";
+import { isAwaitingPostFeedback } from "@/lib/reviewerFeedbackQueue";
 import { useDashboardSummary } from "@/hooks/useDashboardSummary";
 import { scriptService } from "@/services/scriptService";
 import { submissionService } from "@/services/submissionService";
@@ -50,7 +51,7 @@ const isFailing = (s: SubmissionSummary) =>
 
 /** What waits for a reviewer: a post, or a video's script. They're counted and listed together. */
 type QueueRow = { kind: "post"; s: SubmissionSummary } | { kind: "script"; s: ScriptQueueItem };
-const rowDue = (r: QueueRow) => (r.kind === "post" ? r.s.due_at : r.s.approval_needed_by);
+const rowDue = (r: QueueRow) => (r.kind === "post" ? r.s.suggestions_until ?? r.s.due_at : r.s.approval_needed_by);
 const rowSent = (r: QueueRow) => (r.kind === "post" ? r.s.submitted_at ?? r.s.created_at : r.s.sent_at);
 const rowOverdue = (r: QueueRow) => Boolean(rowDue(r) && isPast(new Date(rowDue(r)!)));
 const rowFailing = (r: QueueRow) =>
@@ -67,7 +68,7 @@ function ReviewerDashboard() {
     queryKey: ["submissions", "all"],
     queryFn: () => submissionService.list(undefined, "all"),
     staleTime: 0,
-    refetchInterval: refetchWhileAnalysing,
+    refetchInterval: (query) => refetchWhileAnalysing(query) || 30_000,
   });
   const summary = useDashboardSummary("all");
   // Scripts waiting for a review are part of the queue too.
@@ -83,7 +84,7 @@ function ReviewerDashboard() {
   const needsMyReview = useMemo<QueueRow[]>(
     () =>
       [
-        ...all.filter((s) => s.status === "IN_REVIEW" && s.can_review).map((s): QueueRow => ({ kind: "post", s })),
+        ...all.filter(isAwaitingPostFeedback).map((s): QueueRow => ({ kind: "post", s })),
         ...(scripts.data ?? []).filter((s) => s.can_review).map((s): QueueRow => ({ kind: "script", s })),
       ].sort(
         (a, b) =>

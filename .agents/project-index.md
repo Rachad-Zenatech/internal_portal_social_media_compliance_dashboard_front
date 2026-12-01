@@ -393,6 +393,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/lib/reviewOutcome.ts (11 lines) - Approval with creator edits is still approved; editing permission is a separate workflow concern.
 - src/lib/reviewSendScore.ts (22 lines) - A routing threshold only: pending requests never change the actual approval score.
 - src/lib/reviewText.ts (7 lines) - Formatting is part of the draft, not something rebuilt from its plain text.
+- src/lib/reviewerFeedbackQueue.ts (7 lines) - Visibility is enforced by the API; match the Screener's Awaiting feedback status, not decision permissions.
 - src/lib/reviewerFindingSelection.ts (14 lines) - Highlight only the clicked finding, including when several findings share a rule.
 - src/lib/reviewerSentiment.ts (47 lines) - Preserve the creator's findings and put the most serious points first.
 - src/lib/revisionSteps.ts (16 lines) - revision steps (lib)
