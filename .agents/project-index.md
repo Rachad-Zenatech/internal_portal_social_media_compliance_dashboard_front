@@ -64,8 +64,8 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/components/compliance/screener/ReviewerTextNotes.tsx (28 lines) - reviewer text notes (components compliance screener)
 - src/components/compliance/screener/ScriptReviewNotice.tsx (18 lines) - script review notice (components compliance screener)
 - src/components/compliance/screener/SuggestingTextEditor.tsx (60 lines) - suggesting text editor (components compliance screener)
-- src/components/dashboard/CreatorDashboard.tsx (447 lines) - creator dashboard (components dashboard)
-- src/components/dashboard/CreatorStats.tsx (96 lines) - creator stats (components dashboard)
+- src/components/dashboard/CreatorDashboard.tsx (446 lines) - creator dashboard (components dashboard)
+- src/components/dashboard/CreatorStats.tsx (98 lines) - creator stats (components dashboard)
 - src/components/dashboard/DashboardHeader.tsx (13 lines) - Page title with a one-line subtitle on the left and controls on the right (they wrap under the title on phones)
 - src/components/dashboard/DayAgenda.tsx (114 lines) - One day of posts at a time, in time order, with arrows to step through days.
 - src/components/dashboard/ReviewSlideshow.tsx (132 lines) - Where the row is: which "screen" of cards shows, and whether it can move either way.
@@ -148,7 +148,7 @@ For function and route definitions with their line numbers, grep `.agents/code-m
 - src/components/submissions/ContextReferenceDetails.tsx (33 lines) - context reference details (components submissions)
 - src/components/submissions/ContextReportView.tsx (57 lines) - context report view (components submissions)
 - src/components/submissions/ConversationMedia.tsx (129 lines) - The post's image with each comment's area marked, and thumbnails (with their open-comment counts) for a carousel.
-- src/components/submissions/CreatorFeedbackStatus.tsx (31 lines) - creator feedback status (components submissions)
+- src/components/submissions/CreatorFeedbackStatus.tsx (37 lines) - creator feedback status (components submissions)
 - src/components/submissions/CreatorFlagOutcomes.tsx (50 lines) - creator flag outcomes (components submissions)
 - src/components/submissions/CreatorLiveReview.tsx (25 lines) - Compose existing collaboration tools without opening media or submission settings for editing.
 - src/components/submissions/DelegateReview.tsx (157 lines) - delegate review (components submissions)

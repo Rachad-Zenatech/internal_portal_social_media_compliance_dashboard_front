@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { StatCard, scrollToSection } from "@/components/dashboard/dashboardParts";
 import type { DashboardSummary, SubmissionSummary } from "@/types/submission";
 
-export type PostFilter = "all" | "IN_REVIEW" | "APPROVED";
+export type PostFilter = "all" | "AWAITING_FEEDBACK" | "FEEDBACK_COMPLETE" | "SCHEDULED";
 
 /**
  * The creator's numbers at a glance. Each card is a shortcut: it narrows the list it counts and takes you there; click
@@ -19,6 +19,7 @@ export default function CreatorStats({
   oldestInReview,
   summary,
   scheduled,
+  completed,
   filter,
   needsOnly,
   onNeeds,
@@ -33,6 +34,7 @@ export default function CreatorStats({
   oldestInReview: Date | null;
   summary?: DashboardSummary;
   scheduled: number;
+  completed: number;
   filter: PostFilter;
   needsOnly: boolean;
   onNeeds: () => void;
@@ -59,20 +61,20 @@ export default function CreatorStats({
         }}
       />
       <StatCard
-        label="In review"
+        label="Awaiting feedback"
         value={loading ? "–" : inReview.length}
         note={oldestInReview ? `Oldest waiting ${formatDistanceToNow(oldestInReview)}` : "Nothing waiting"}
-        active={filter === "IN_REVIEW"}
-        hint={filter === "IN_REVIEW" ? "Show all your posts" : "Show the posts with a reviewer"}
-        onClick={() => pick("IN_REVIEW")}
+        active={filter === "AWAITING_FEEDBACK"}
+        hint={filter === "AWAITING_FEEDBACK" ? "Show all your posts" : "Show the posts with a reviewer"}
+        onClick={() => pick("AWAITING_FEEDBACK")}
       />
       <StatCard
-        label="Approved"
-        value={summary ? summary.approved : "–"}
-        note={`Last 30 days${scheduled ? ` · ${scheduled} scheduled` : ""}`}
-        active={filter === "APPROVED"}
-        hint={filter === "APPROVED" ? "Show all your posts" : "Show your approved posts"}
-        onClick={() => pick("APPROVED")}
+        label="Feedback complete"
+        value={loading ? "–" : completed}
+        note={`Feedback returned${scheduled ? ` · ${scheduled} scheduled` : ""}`}
+        active={filter === "FEEDBACK_COMPLETE"}
+        hint={filter === "FEEDBACK_COMPLETE" ? "Show all your posts" : "Show posts with completed feedback"}
+        onClick={() => pick("FEEDBACK_COMPLETE")}
       />
       <StatCard
         label="Average compliance score"

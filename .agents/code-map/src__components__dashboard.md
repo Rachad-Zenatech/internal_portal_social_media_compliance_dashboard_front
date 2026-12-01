@@ -4,28 +4,29 @@
 
 Each symbol shows its start line (`L<n>`); read from there to the next symbol's line, not the whole file.
 
-## src/components/dashboard/CreatorDashboard.tsx (447 lines) - creator dashboard (components dashboard)
-- `dueLabel` (function) L40 - Due Fri, Oct 30" style text for a resubmission deadline, and whether it's urgent.
-- `needsChanges` (const) L64 - A reviewer asked for changes to the post, or sent its script back (with or without edits).
-- `awaitingVideo` (const) L66 - The script is approved and the video is the creator's next step.
-- `scriptSent` (const) L69 - A post that's still a draft, but whose script has been sent to a reviewer.
-- `sentAt` (const) L72 - When it went to a reviewer: the post's submission, or (for a script) when it was last worked on.
-- `NextStepCard` (function) L76 - One thing waiting on the creator, as a slide: its picture with the deadline on it, what to do and why, how far  along its steps are, and ...
-- `PostRow` (function) L152
-- `CreatorActions` (function) L199 - The creator's shortcuts in the page heading: upload scripts, the calendar, a new post.
-- `CreatorDashboard` (export function) L225 - The content creator's dashboard: what needs them, how their posts are doing, what's coming up, and what reviewers did.
-    - `navigate` (fn) L227
-    - `now` (fn) L228
-    - `submissions` (fn) L231
-    - `summary` (fn) L237
-    - `mine` (fn) L239
-    - `nextSteps` (fn) L242 - Changes to make (soonest due first), then drafts (latest first).
-    - `due` (fn) L243
-    - `openPost` (fn) L270
-    - `sent` (fn) L271
-    - `activity` (fn) L282 - Include the creator's sends and resubmissions alongside reviewer decisions.
+## src/components/dashboard/CreatorDashboard.tsx (446 lines) - creator dashboard (components dashboard)
+- `dueLabel` (function) L42 - Due Fri, Oct 30" style text for a resubmission deadline, and whether it's urgent.
+- `needsChanges` (const) L62 - A reviewer asked for changes to the post, or sent its script back (with or without edits).
+- `awaitingVideo` (const) L64 - The script is approved and the video is the creator's next step.
+- `scriptSent` (const) L67 - A post that's still a draft, but whose script has been sent to a reviewer.
+- `sentAt` (const) L70 - When it went to a reviewer: the post's submission, or (for a script) when it was last worked on.
+- `NextStepCard` (function) L74 - One thing waiting on the creator, as a slide: its picture with the deadline on it, what to do and why, how far  along its steps are, and ...
+- `PostRow` (function) L150
+- `CreatorActions` (function) L196 - The creator's shortcuts in the page heading: upload scripts, the calendar, a new post.
+- `CreatorDashboard` (export function) L222 - The content creator's dashboard: what needs them, how their posts are doing, what's coming up, and what reviewers did.
+    - `navigate` (fn) L224
+    - `now` (fn) L225
+    - `submissions` (fn) L228
+    - `summary` (fn) L234
+    - `posts` (fn) L236
+    - `mine` (fn) L237
+    - `nextSteps` (fn) L240 - Changes to make (soonest due first), then drafts (latest first).
+    - `due` (fn) L241
+    - `openPost` (fn) L269
+    - `sent` (fn) L270
+    - `activity` (fn) L281 - Include the creator's sends and resubmissions alongside reviewer decisions.
 
-## src/components/dashboard/CreatorStats.tsx (96 lines) - creator stats (components dashboard)
+## src/components/dashboard/CreatorStats.tsx (98 lines) - creator stats (components dashboard)
 - `PostFilter` (export type) L7
 - `CreatorStats` (export function) L13 - The creator's numbers at a glance.
 

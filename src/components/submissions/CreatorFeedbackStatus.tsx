@@ -11,9 +11,17 @@ const tones: Record<CreatorFeedbackStage, string> = {
   SCHEDULED: "bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300",
 };
 
-export default function CreatorFeedbackStatus({ post }: { post: CalendarSubmission }) {
+export function CreatorFeedbackBadge({ post, compact = false }: { post: CalendarSubmission; compact?: boolean }) {
   const stage = creatorFeedbackStage(post);
   const label = CREATOR_FEEDBACK_FILTERS.find(filter => filter.value === stage)?.label;
+  const size = compact ? "px-2 py-0.5 text-xs font-medium" : "px-3 py-1 text-xs font-semibold 2xl:px-4 2xl:py-1.5 2xl:text-sm";
+  return <span className={"inline-flex items-center gap-1.5 whitespace-nowrap rounded-full " + size + " " + tones[stage]}>
+    {!compact && post.steps?.locked && <Lock className="h-3 w-3" />}{label}
+  </span>;
+}
+
+export default function CreatorFeedbackStatus({ post }: { post: CalendarSubmission }) {
+  const stage = creatorFeedbackStage(post);
   const locked = !!post.steps?.locked;
   const next = stage === "DRAFT" && !locked && !post.steps?.ready_to_send
     ? creatorPreparationSteps(isScriptPreparation(post), post.steps?.revision).find(step => step.key === post.steps?.next)?.label : null;
@@ -21,9 +29,7 @@ export default function CreatorFeedbackStatus({ post }: { post: CalendarSubmissi
     ? isScriptPreparation(post) ? "Review script feedback and continue" : "Review feedback, edit and publish"
     : stage === "AWAITING_FEEDBACK" ? "Sent for feedback" : null;
   return <div className="flex min-w-[130px] flex-[1_1_150px] flex-col items-start gap-1.5">
-    <span className={"inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold 2xl:px-4 2xl:py-1.5 2xl:text-sm " + tones[stage]}>
-      {locked && <Lock className="h-3 w-3" />}{label}
-    </span>
+    <CreatorFeedbackBadge post={post} />
     {next && <span className="text-xs leading-snug text-muted-foreground 2xl:text-sm">Next: {next}</span>}
     {note && <span className="text-xs leading-snug text-muted-foreground 2xl:text-sm">{note}</span>}
   </div>;

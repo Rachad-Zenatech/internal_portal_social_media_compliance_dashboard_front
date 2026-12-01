@@ -4,5 +4,6 @@
 
 Each symbol shows its start line (`L<n>`); read from there to the next symbol's line, not the whole file.
 
-## src/components/submissions/CreatorFeedbackStatus.tsx (31 lines) - creator feedback status (components submissions)
-- `CreatorFeedbackStatus` (export function) L14
+## src/components/submissions/CreatorFeedbackStatus.tsx (37 lines) - creator feedback status (components submissions)
+- `CreatorFeedbackBadge` (export function) L14
+- `CreatorFeedbackStatus` (export function) L23

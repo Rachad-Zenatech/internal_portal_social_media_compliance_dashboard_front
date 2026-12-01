@@ -1,4 +1,4 @@
-import { approvedForFinalEdits, reviewOutcomeStatus } from "@/lib/reviewOutcome";
+import { approvedForFinalEdits } from "@/lib/reviewOutcome";
 import { useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
@@ -13,13 +13,11 @@ import {
   Empty,
   Loading,
   scriptNeedsChanges,
-  statusPillOf,
   Score,
   Section,
   Thumb,
   greeting,
   issuesText,
-  statusOf,
 } from "@/components/dashboard/dashboardParts";
 import CreatorStats, { type PostFilter } from "@/components/dashboard/CreatorStats";
 import DayAgenda from "@/components/dashboard/DayAgenda";
@@ -30,6 +28,10 @@ import { refetchWhileAnalysing } from "@/components/submissions/submissionUi";
 import { useAuth } from "@/lib/AuthContext";
 import { useDashboardSummary } from "@/hooks/useDashboardSummary";
 import { submissionService } from "@/services/submissionService";
+import { CreatorFeedbackBadge } from "@/components/submissions/CreatorFeedbackStatus";
+import { CREATOR_FEEDBACK_FILTERS, creatorFeedbackStage } from "@/lib/creatorFeedbackFilters";
+import { useScheduledSubmissions } from "@/hooks/useScheduledSubmissions";
+import type { CalendarSubmission } from "@/types/submissionSchedule";
 import type { SubmissionSummary } from "@/types/submission";
 
 // ---------------------------------------------------------------------------
@@ -49,11 +51,7 @@ function dueLabel(dueAt?: string | null) {
 const RECENT_LIMIT = 5;
 const ACTIVITY_LIMIT = 5;
 
-const FILTERS: { v: PostFilter; label: string }[] = [
-  { v: "all", label: "All" },
-  { v: "IN_REVIEW", label: "In review" },
-  { v: "APPROVED", label: "Approved" },
-];
+const FILTERS = CREATOR_FEEDBACK_FILTERS.filter(filter => filter.value !== "DRAFT").map(filter => ({ v: (filter.value || "all") as PostFilter, label: filter.label }));
 
 // ---------------------------------------------------------------------------
 // Pieces
@@ -149,8 +147,7 @@ function NextStepCard({ s, onOpen, onOpenStep }: { s: SubmissionSummary; onOpen:
   );
 }
 
-function PostRow({ s }: { s: SubmissionSummary }) {
-  const status = statusPillOf(s);
+function PostRow({ s }: { s: CalendarSubmission }) {
   const platform = s.platforms[0] as SocialPlatform | undefined;
   const where = [
     platform ? PLATFORM_LABELS[platform] ?? platform : null,
@@ -176,7 +173,7 @@ function PostRow({ s }: { s: SubmissionSummary }) {
         </div>
       </td>
       <td className="px-3 py-3">
-        <span className={`whitespace-nowrap rounded-full px-2 py-0.5 text-xs font-medium ${status.pill}`}>{status.label}</span>
+        <CreatorFeedbackBadge post={s} compact />
       </td>
       <td className="px-3 py-3">
         <div className="flex flex-col gap-0.5">
@@ -236,7 +233,8 @@ export default function CreatorDashboard() {
   });
   const summary = useDashboardSummary("mine");
 
-  const mine = useMemo(() => (submissions.data ?? []).filter((s) => s.created_by === user?.id), [submissions.data, user?.id]);
+  const posts = useScheduledSubmissions(submissions.data ?? []);
+  const mine = useMemo(() => posts.filter((s) => s.created_by === user?.id), [posts, user?.id]);
 
   // Changes to make (soonest due first), then drafts (latest first).
   const nextSteps = useMemo(() => {
@@ -255,8 +253,9 @@ export default function CreatorDashboard() {
     .filter((s) => needsChanges(s) || awaitingVideo(s) || (s.status === "CHANGES_REQUESTED" && approvedForFinalEdits(s)))
     .sort((a, b) => (a.due_at ? new Date(a.due_at).getTime() : Infinity) - (b.due_at ? new Date(b.due_at).getTime() : Infinity));
   // With a reviewer: the post, or a script sent for review (a draft until it's approved).
-  const inReview = mine.filter((s) => s.status === "IN_REVIEW" || (s.status === "DRAFT" && s.script_status === "IN_REVIEW"));
-  const scheduled = mine.filter((s) => statusOf(s) === "SCHEDULED").length;
+  const inReview = mine.filter((s) => creatorFeedbackStage(s) === "AWAITING_FEEDBACK");
+  const scheduled = mine.filter((s) => creatorFeedbackStage(s) === "SCHEDULED").length;
+  const completed = mine.filter((s) => creatorFeedbackStage(s) === "FEEDBACK_COMPLETE").length;
   const oldestInReview = inReview.reduce<Date | null>((oldest, s) => {
     const at = s.submitted_at ? new Date(s.submitted_at) : null;
     return at && (!oldest || at < oldest) ? at : oldest;
@@ -273,7 +272,7 @@ export default function CreatorDashboard() {
       mine
         .filter((s) => (s.status !== "DRAFT" && s.submitted_at) || scriptSent(s))
         // A script with a reviewer counts as in review; an approved script isn't an approved post.
-        .filter((s) => filter === "all" || reviewOutcomeStatus(s) === filter || (filter === "IN_REVIEW" && s.script_status === "IN_REVIEW" && scriptSent(s)))
+        .filter((s) => filter === "all" || creatorFeedbackStage(s) === filter)
         .sort((a, b) => sentAt(b).getTime() - sentAt(a).getTime()),
     [mine, filter]
   );
@@ -316,7 +315,7 @@ export default function CreatorDashboard() {
         inReview={inReview}
         oldestInReview={oldestInReview}
         summary={summary.data}
-        scheduled={scheduled}
+        completed={completed} scheduled={scheduled}
         filter={filter}
         needsOnly={needsOnly}
         onNeeds={() => setNeedsOnly((on) => !on)}
@@ -376,9 +375,9 @@ export default function CreatorDashboard() {
           <div id="creator-recent" className="scroll-mt-4">
           <Section
             title="Recent posts"
-            subtitle="What you've sent for review"
+            subtitle="What you've sent for feedback"
             action={
-              <div role="tablist" aria-label="Filter posts" className="flex shrink-0 rounded-lg bg-muted p-0.5">
+              <div role="tablist" aria-label="Filter posts" className="flex flex-wrap gap-0.5 rounded-lg bg-muted p-0.5">
                 {FILTERS.map((f) => (
                   <button
                     key={f.v}
@@ -399,7 +398,7 @@ export default function CreatorDashboard() {
             {loading ? (
               <Loading />
             ) : sent.length === 0 ? (
-              <Empty>{filter === "all" ? "Posts you send for review will show here." : "No posts here yet."}</Empty>
+              <Empty>{filter === "all" ? "Posts you send for feedback will show here." : "No posts here yet."}</Empty>
             ) : (
               <>
                 <div className="overflow-x-auto border-t border-border/60">
